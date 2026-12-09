@@ -25,7 +25,8 @@ const HEADINGS: Record<Mode, { title: string; lead: string; submit: string }> = 
 export function AuthForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [mode, setMode] = useState<Mode>("sign-in");
+  // The landing page links to /login?mode=sign-up for its "Create account" button.
+  const [mode, setMode] = useState<Mode>(() => (searchParams.get("mode") === "sign-up" ? "sign-up" : "sign-in"));
   const [notice, setNotice] = useState<Notice>(
     () => ARRIVAL_NOTICES[searchParams.get("error") ?? searchParams.get("notice") ?? ""] ?? null,
   );
