@@ -1,6 +1,6 @@
 # AI Productivity Assistant
 
-**Live:** [ai-productivity-assistant-eta.vercel.app](https://ai-productivity-assistant-eta.vercel.app)
+**Live:** [ai-productivity-assistant-eta.vercel.app](https://ai-productivity-assistant-eta.vercel.app). The home page explains the app without signing in; creating an account is free.
 
 A multi-user planner that turns long-term goals into month, week and day plans, then runs a daily loop. In the morning you check in, the AI drafts today's plan, you do the work, and in the evening you log what got done. The AI then gives feedback that shapes tomorrow. The AI proposes and you confirm: nothing important changes without your say.
 
@@ -24,6 +24,42 @@ A multi-user planner that turns long-term goals into month, week and day plans, 
   - `npm run test:rls` runs a row-level-security regression test with two real accounts against a live Supabase project.
   - A CI workflow applies every migration, in order, to a clean Postgres container.
 
+## How it works
+
+```
+Browser (React 19, Server Components)
+   │  Server Actions / Route Handlers, all on the server
+   ▼
+Next.js on Vercel ──► Supabase Postgres (RLS on every table, user_id filters)
+   │                  └─ Supabase Auth (email + password, confirmation, reset)
+   ├──► Gemini API       AI plans, roadmaps, feedback (server-only key)
+   └──► Google Calendar  OAuth 2.0; tokens stored server-side via the service-role client
+```
+
+An AI request goes through these steps:
+
+1. **Rate limit.** The request is checked against a per-user limit and a global daily cap (`lib/ai/rate-limit.ts`, `AI_GLOBAL_REQUESTS_PER_DAY`).
+2. **Context.** It is built from today's plan, calendar availability, open tasks, goals and recent check-ins (`lib/ai/context.ts`).
+3. **Gemini.** The request goes to `gemini-3.5-flash-lite`, then `gemini-3.5-flash`, then `gemini-3.6-flash`. Each model has a 20 s timeout and an output cap (`lib/gemini.ts`).
+4. **Validation.** The JSON reply is checked against the proposal schema (`lib/ai/validate-proposal.ts`). Invalid output is rejected and never saved.
+5. **Confirmation.** The user previews the proposal and confirms it. Only then does an existing validated Server Action write to the database or Calendar. The model never writes directly.
+
+## Project structure
+
+| Path | What's there |
+|---|---|
+| `app/(app)/` | Signed-in pages: Today, Week, Month, Goals, AI assistant, Review, Settings |
+| `app/page.tsx` | Public landing page (signed-in users go to `/today`) |
+| `app/api/` | Route handlers: AI chat and history, export, auth, time-zone check |
+| `lib/ai/`, `lib/gemini.ts` | Prompt context, proposal schema and validation, rate limits, model fallback |
+| `lib/google/` | OAuth, Calendar reads and planner-event write-back |
+| `lib/{tasks,plans,goals,routines,checkins,review,…}/` | Server Actions and domain logic, each with tests |
+| `lib/supabase/` | Browser, server, middleware and service-role clients |
+| `supabase/migrations/` | 38 SQL migrations: schema, RLS policies, cross-user FK triggers, grants |
+| `scripts/rls-regression-test.mjs` | Two-account RLS check against a live project |
+| `.github/workflows/` | App verification (tests, typecheck, lint, build) and clean-DB migration check |
+| `docs/planning/` | Phase plans, review notes, launch checklist |
+
 ## Tech stack
 
 Next.js 15 (App Router, Server Actions) · React 19 · TypeScript · Supabase (Postgres, Auth, RLS) · Gemini API · Google Calendar API · Tailwind CSS · Vitest · GitHub Actions · Vercel
@@ -43,3 +79,7 @@ npm run test:rls    # needs a Supabase project and two test accounts (see the sc
 ```
 
 Design notes and plans for each phase are in [`docs/planning/`](docs/planning).
+
+## Roadmap
+
+- **Plan tomorrow the evening before** ([#16](https://github.com/devansh9-design/ai-productivity-assistant/issues/16)). Generation and confirmation currently work only on today's date.
