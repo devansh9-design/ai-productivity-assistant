@@ -2,7 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "./env";
 
-const publicPaths = new Set(["/login", "/auth/callback", "/privacy"]);
+// "/" is the public landing page; app/page.tsx sends signed-in users on to /today.
+const publicPaths = new Set(["/", "/login", "/auth/callback", "/privacy"]);
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
