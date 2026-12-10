@@ -284,7 +284,15 @@ and the event loop's internal loopback socket.
    a reviewed alternative persistence adapter. Verify TLS, secrets, backups/restore,
    host identity/goal authorization, quotas, concurrency limits and observability.
    Done when a restart/restore preserves state and two-user isolation remains proven.
-6. **Student pilot and estimate evaluation.** Run realistic weeks with missed days,
+6. **In progress (2026-12-10), real pilot not started: student pilot and estimate
+   evaluation.** `dsa_scheduler.pilot` measures completion, prediction error,
+   revision load and assistance for real students (`report`, numbered not named)
+   and for synthetic students driven through the real planner (`simulate`). The
+   simulation suggests reviews are never scheduled when a day holds one problem,
+   slow students' estimates barely adjust, and missed days aren't made up; these
+   are hypotheses for the real pilot, and no default has been changed. See
+   `PILOT.md` for findings, the runbook and the evidence needed before tuning.
+   Original brief: Run realistic weeks with missed days,
    assisted solves, difficult sessions and shrinking budgets. Measure completion,
    prediction error and revision load. Tune defaults from evidence. A sheet's
    completion count must not be represented as interview readiness or mastery.

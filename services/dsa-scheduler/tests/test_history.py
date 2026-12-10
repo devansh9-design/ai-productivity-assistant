@@ -105,6 +105,17 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(self.store.version("alice", "goal"), 0)
         self.assertEqual(len(self.store.attempts("bob")), 1)
 
+    def test_students_lists_everyone_with_data_once(self):
+        self.store.record("alice", record())
+        self.store.record("alice", record("b"))
+        self.store.save("bob", "goal", {}, proposal(), 0, 0)  # a draft alone counts
+        # The Postgres test database is shared with other tests, so check membership.
+        students = self.store.students()
+        self.assertLessEqual({"alice", "bob"}, set(students))
+        self.assertEqual(len(students), len(set(students)))
+        self.store.delete("alice")
+        self.assertNotIn("alice", self.store.students())
+
 
 @unittest.skipUnless(support.URL, "Set DSA_TEST_DATABASE_URL to run the history tests on Postgres")
 class PostgresHistoryTests(HistoryTests):
