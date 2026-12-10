@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { startTaskSession, stopTaskSession } from "@/lib/task-sessions/actions";
+import { runPendingAction, timerButtonLabel, type TimerPending } from "@/lib/tasks/pending-action";
 import type { TaskSession } from "@/lib/types";
 
 function formatElapsed(startedAt: string, now: number): string {
@@ -16,7 +17,10 @@ export function TaskTimer({ taskId, activeSession }: { taskId: string; activeSes
   const [session, setSession] = useState(activeSession);
   const [now, setNow] = useState(() => Date.now());
   const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  // Plain state, not useTransition: pending ends when the action returns, while a
+  // transition would also wait for the page's re-render to stream in. Next already
+  // applies that re-render in a transition of its own.
+  const [pending, setPending] = useState<TimerPending>(null);
 
   useEffect(() => {
     if (!session) return;
@@ -24,34 +28,29 @@ export function TaskTimer({ taskId, activeSession }: { taskId: string; activeSes
     return () => clearInterval(interval);
   }, [session]);
 
-  function handleStart() {
+  function run<T>(kind: Exclude<TimerPending, null>, action: () => Promise<T>, onSuccess: (result: T) => void, failure: string) {
     setError(null);
+    void runPendingAction(action, {
+      setPending: (isPending) => setPending(isPending ? kind : null),
+      onSuccess,
+      onError: (actionError) => setError(actionError instanceof Error ? actionError.message : failure),
+    });
+  }
+
+  function handleStart() {
     const formData = new FormData();
     formData.set("task_id", taskId);
-    startTransition(async () => {
-      try {
-        const newSession = await startTaskSession(formData);
-        setSession(newSession);
-        setNow(Date.now());
-      } catch (startError) {
-        setError(startError instanceof Error ? startError.message : "Could not start the timer.");
-      }
-    });
+    run("starting", () => startTaskSession(formData), (newSession) => {
+      setSession(newSession);
+      setNow(Date.now());
+    }, "Could not start the timer.");
   }
 
   function handleStop() {
     if (!session) return;
-    setError(null);
     const formData = new FormData();
     formData.set("session_id", session.id);
-    startTransition(async () => {
-      try {
-        await stopTaskSession(formData);
-        setSession(null);
-      } catch (stopError) {
-        setError(stopError instanceof Error ? stopError.message : "Could not stop the timer.");
-      }
-    });
+    run("stopping", () => stopTaskSession(formData), () => setSession(null), "Could not stop the timer.");
   }
 
   return (
@@ -61,21 +60,21 @@ export function TaskTimer({ taskId, activeSession }: { taskId: string; activeSes
           <span className="text-xs font-medium text-indigo-700">Timer running · {formatElapsed(session.started_at, now)}</span>
           <button
             type="button"
-            disabled={isPending}
+            disabled={pending !== null}
             onClick={handleStop}
             className="rounded-lg border border-slate-300 px-2 py-0.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isPending ? "Stopping…" : "Stop timer"}
+            {timerButtonLabel(true, pending)}
           </button>
         </>
       ) : (
         <button
           type="button"
-          disabled={isPending}
+          disabled={pending !== null}
           onClick={handleStart}
           className="rounded-lg border border-slate-300 px-2 py-0.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isPending ? "Starting…" : "Start timer"}
+          {timerButtonLabel(false, pending)}
         </button>
       )}
       {error && <span className="text-xs text-rose-600">{error}</span>}

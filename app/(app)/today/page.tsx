@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { StatusBadge, PriorityBadge, EmptyState, RoutineBadge } from "@/components/status-badge";
 import { TaskActionForm } from "@/components/task-action-form";
@@ -74,6 +75,26 @@ function TaskRow({ task, activeSession }: { task: Task; activeSession: TaskSessi
 
 const ACTIVE_PLAN_STATUSES = ["draft", "publishing", "publication_failed", "confirmed"];
 
+async function loadFeedbackCard(supabase: SupabaseClient, todayISODate: string): Promise<FeedbackCardData> {
+  const [facts, state] = await Promise.all([loadDayFacts(supabase, todayISODate), loadFeedbackState(supabase, todayISODate)]);
+  const today = dayLine(facts);
+  return {
+    source: state.feedback?.source ?? null,
+    summary: state.feedback?.summary ?? null,
+    numbers: [
+      ...(today ? [{ heading: null, lines: [today] }] : []),
+      ...facts.goals.map((goal) => ({
+        heading: goal.title,
+        lines: [...goal.targets.map(targetLine), ...(goal.sessions ? [sessionsLine(goal.sessions)] : [])],
+      })),
+    ],
+    suggestions: (state.feedback?.suggestions ?? []).map((item) => ({
+      id: item.id, description: describeCandidate(item, facts.tomorrow), reason: item.reason, status: item.status,
+    })),
+    needsFeedback: state.needsFeedback,
+  };
+}
+
 export default async function TodayPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const cookieStore = await cookies();
   const timeZone = cookieStore.get(TIMEZONE_COOKIE_NAME)?.value || DEFAULT_TIMEZONE;
@@ -84,19 +105,44 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const planningTomorrow = planDay === "tomorrow";
 
   const supabase = await createClient();
-  // Today's routine sessions become tasks before the page reads them.
-  await materializeRoutineTasks(supabase, todayISODate);
+  // Every read below goes out at once; the page waits for the slowest, not the sum.
+  // Today's routine sessions become tasks first, so only reads that see tasks wait for that.
+  const materialized = materializeRoutineTasks(supabase, todayISODate);
+  const afterMaterialize = <T,>(load: () => PromiseLike<T>): Promise<T> => materialized.then(() => load());
+
+  const plansPromise = Promise.resolve(
+    // Today's plans, and tomorrow's too when that is the day being planned.
+    supabase.from("daily_plans").select("*").in("plan_date", [...new Set([todayISODate, planDate])]).order("version", { ascending: false }).returns<DailyPlan[]>(),
+  );
+  // Blocks and unscheduled tasks follow as soon as the plan ids are known.
+  const planDetailsPromise = plansPromise.then(async ({ data }) => {
+    const planIds = (data ?? []).filter((p) => p.plan_date === planDate).map((p) => p.id);
+    if (planIds.length === 0) return { blocks: [] as PlanBlock[], unscheduled: [] as PlanUnscheduledTask[] };
+    const [{ data: blocks }, { data: unscheduled }] = await Promise.all([
+      supabase.from("plan_blocks").select("*").in("daily_plan_id", planIds).order("start_time").returns<PlanBlock[]>(),
+      supabase.from("plan_unscheduled_tasks").select("*").in("daily_plan_id", planIds).returns<PlanUnscheduledTask[]>(),
+    ]);
+    return { blocks: blocks ?? [], unscheduled: unscheduled ?? [] };
+  });
+
   const [
     { data: tasks, error: tasksError },
     { data: activeSessions },
     { data: recentJournalEntries },
     { data: recentCheckins },
     { data: allPlans },
+    { blocks: allBlocks, unscheduled: allUnscheduled },
     { data: fixedCommitments },
     { data: calendarSwitches },
     { data: morningCheckin },
+    personalization,
+    { data: goalOptions },
+    monthWeeks,
+    weekPlan,
+    eveningLog,
+    feedbackCard,
   ] = await Promise.all([
-    supabase.from("tasks").select("*").order("due_date", { ascending: true }).returns<Task[]>(),
+    afterMaterialize(() => supabase.from("tasks").select("*").order("due_date", { ascending: true }).returns<Task[]>()),
     supabase.from("task_sessions").select("*").is("ended_at", null).returns<TaskSession[]>(),
     supabase
       .from("journal_entries")
@@ -111,58 +157,33 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       .order("checkin_date", { ascending: false })
       .limit(RECENT_REFLECTIONS_LIMIT)
       .returns<Checkin[]>(),
-    // Today's plans, and tomorrow's too when that is the day being planned.
-    supabase.from("daily_plans").select("*").in("plan_date", [...new Set([todayISODate, planDate])]).order("version", { ascending: false }).returns<DailyPlan[]>(),
+    plansPromise,
+    planDetailsPromise,
     supabase.from("fixed_commitments").select("*").eq("commitment_date", planDate).order("start_time").returns<FixedCommitment[]>(),
     // Display only; the plan actions re-read the switches before any Google call.
     supabase.from("integration_status").select("planning_enabled,publishing_enabled").eq("provider", "google_calendar").maybeSingle<{ planning_enabled: boolean; publishing_enabled: boolean }>(),
     supabase.from("checkins").select("*").eq("checkin_date", todayISODate).eq("type", "morning").maybeSingle<Checkin>(),
-  ]);
-
-  const [personalization, { data: goalOptions }, monthWeeks] = await Promise.all([
-    loadPersonalization(supabase, timeZone),
+    afterMaterialize(() => loadPersonalization(supabase, timeZone)),
     supabase.from("goals").select("id,title").eq("status", "active").order("created_at").returns<Array<{ id: string; title: string }>>(),
     // The calendar beside Today; the page still works if it can't load.
-    loadMonth(supabase, monthOf(todayISODate), todayISODate, timeZone).catch((error: unknown): MonthCell[][] | null => {
+    afterMaterialize(() => loadMonth(supabase, monthOf(todayISODate), todayISODate, timeZone)).catch((error: unknown): MonthCell[][] | null => {
       log("error", "today.calendar_failed", errorFields(error));
       return null;
     }),
+    afterMaterialize(() => loadWeeklyPlan(supabase, mondayOf(todayISODate))).catch((error: unknown): SavedWeeklyPlan | null => {
+      log("error", "today.week_priorities_failed", errorFields(error));
+      return null;
+    }),
+    afterMaterialize(() => loadEveningLog(supabase, todayISODate, timeZone)).catch((error: unknown): EveningLogData | null => {
+      log("error", "today.evening_log_failed", errorFields(error));
+      return null;
+    }),
+    // Numbers are worked out here from live data on every load; the stored note never carries them.
+    afterMaterialize(() => loadFeedbackCard(supabase, todayISODate)).catch((error: unknown): FeedbackCardData | null => {
+      log("error", "today.feedback_failed", errorFields(error));
+      return null;
+    }),
   ]);
-  let weekPlan: SavedWeeklyPlan | null = null;
-  try {
-    weekPlan = await loadWeeklyPlan(supabase, mondayOf(todayISODate));
-  } catch (error) {
-    log("error", "today.week_priorities_failed", errorFields(error));
-  }
-  let eveningLog: EveningLogData | null = null;
-  try {
-    eveningLog = await loadEveningLog(supabase, todayISODate, timeZone);
-  } catch (error) {
-    log("error", "today.evening_log_failed", errorFields(error));
-  }
-  // Numbers are worked out here from live data on every load; the stored note never carries them.
-  let feedbackCard: FeedbackCardData | null = null;
-  try {
-    const [facts, state] = await Promise.all([loadDayFacts(supabase, todayISODate), loadFeedbackState(supabase, todayISODate)]);
-    const today = dayLine(facts);
-    feedbackCard = {
-      source: state.feedback?.source ?? null,
-      summary: state.feedback?.summary ?? null,
-      numbers: [
-        ...(today ? [{ heading: null, lines: [today] }] : []),
-        ...facts.goals.map((goal) => ({
-          heading: goal.title,
-          lines: [...goal.targets.map(targetLine), ...(goal.sessions ? [sessionsLine(goal.sessions)] : [])],
-        })),
-      ],
-      suggestions: (state.feedback?.suggestions ?? []).map((item) => ({
-        id: item.id, description: describeCandidate(item, facts.tomorrow), reason: item.reason, status: item.status,
-      })),
-      needsFeedback: state.needsFeedback,
-    };
-  } catch (error) {
-    log("error", "today.feedback_failed", errorFields(error));
-  }
   const calendarPauseNote = [
     calendarSwitches?.planning_enabled === false && "Calendar planning is paused: plans do not include your Google Calendar events.",
     calendarSwitches?.publishing_enabled === false && "Publishing is paused: confirmed plans are not added to Google Calendar.",
@@ -171,23 +192,14 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const activePlan = plans.find((p) => ACTIVE_PLAN_STATUSES.includes(p.status)) ?? null;
   const hasTodayPlan = (allPlans ?? []).some((p) => p.plan_date === todayISODate && ACTIVE_PLAN_STATUSES.includes(p.status));
   const historyPlans = plans.filter((p) => p.status === "superseded" || p.status === "completed");
-  const planIds = plans.map((p) => p.id);
-
-  const [{ data: allBlocks }, { data: allUnscheduled }] = planIds.length > 0
-    ? await Promise.all([
-        supabase.from("plan_blocks").select("*").in("daily_plan_id", planIds).order("start_time").returns<PlanBlock[]>(),
-        supabase.from("plan_unscheduled_tasks").select("*").in("daily_plan_id", planIds).returns<PlanUnscheduledTask[]>(),
-      ])
-    : [{ data: [] as PlanBlock[] }, { data: [] as PlanUnscheduledTask[] }];
-
   const blocksByPlan = new Map<string, PlanBlock[]>();
   const unscheduledByPlan = new Map<string, PlanUnscheduledTask[]>();
-  for (const b of allBlocks ?? []) {
+  for (const b of allBlocks) {
     const list = blocksByPlan.get(b.daily_plan_id) ?? [];
     list.push(b);
     blocksByPlan.set(b.daily_plan_id, list);
   }
-  for (const u of allUnscheduled ?? []) {
+  for (const u of allUnscheduled) {
     const list = unscheduledByPlan.get(u.daily_plan_id) ?? [];
     list.push(u);
     unscheduledByPlan.set(u.daily_plan_id, list);

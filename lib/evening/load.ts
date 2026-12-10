@@ -35,31 +35,38 @@ export interface EveningLogData {
   saved: boolean;
 }
 
-/** Everything the evening log for one day shows, through the student's own RLS-scoped client. */
+/**
+ * Everything the evening log for one day shows, through the student's own RLS-scoped client.
+ * Every read goes out in one round: plan blocks come embedded in the plan, and metrics,
+ * routines and today's readings are read for the whole account (RLS keeps them to this
+ * student) and narrowed here, so nothing waits on an earlier answer.
+ */
 export async function loadEveningLog(supabase: SupabaseClient, date: string, timeZone: string): Promise<EveningLogData> {
-  const [tasksResult, plansResult, itemsResult, goalsResult, checkinResult, journalResult] = await Promise.all([
+  const [tasksResult, plansResult, itemsResult, goalsResult, checkinResult, journalResult, metricsResult, routinesResult, logsResult] = await Promise.all([
     supabase.from("tasks").select("*").returns<Task[]>(),
-    supabase.from("daily_plans").select("id,status,version").eq("plan_date", date)
+    supabase.from("daily_plans").select("id,status,version,plan_blocks(task_id,start_time,end_time,kind)").eq("plan_date", date)
       .in("status", ["draft", "publishing", "publication_failed", "confirmed"])
-      .order("version", { ascending: false }).limit(1).returns<Array<Pick<DailyPlan, "id" | "status" | "version">>>(),
+      .order("version", { ascending: false }).limit(1)
+      .returns<Array<Pick<DailyPlan, "id" | "status" | "version"> & { plan_blocks: Array<Pick<PlanBlock, "task_id" | "start_time" | "end_time" | "kind">> | null }>>(),
     supabase.from("evening_log_items").select("task_id,outcome,reason").eq("log_date", date)
       .returns<Array<{ task_id: string; outcome: LogOutcome; reason: string | null }>>(),
     supabase.from("goals").select("id,title").eq("status", "active").returns<Array<Pick<Goal, "id" | "title">>>(),
     supabase.from("checkins").select("*").eq("checkin_date", date).eq("type", "evening").maybeSingle<Checkin>(),
     supabase.from("journal_entries").select("*").eq("entry_date", date).maybeSingle<JournalEntry>(),
+    supabase.from("goal_metrics").select("*").order("position").returns<GoalMetric[]>(),
+    supabase.from("routines").select("id,goal_metric_id,metric_amount").returns<Array<Pick<Routine, "id" | "goal_metric_id" | "metric_amount">>>(),
+    supabase.from("progress_logs").select("goal_metric_id,value").eq("log_date", date).returns<Array<{ goal_metric_id: string; value: number }>>(),
   ]);
-  const firstError = tasksResult.error ?? plansResult.error ?? itemsResult.error ?? goalsResult.error ?? checkinResult.error ?? journalResult.error;
+  const firstError = tasksResult.error ?? plansResult.error ?? itemsResult.error ?? goalsResult.error ?? checkinResult.error ?? journalResult.error
+    ?? metricsResult.error ?? routinesResult.error ?? logsResult.error;
   if (firstError) throw new Error(firstError.message);
 
-  const plan = plansResult.data?.[0];
-  const blocksResult = plan
-    ? await supabase.from("plan_blocks").select("task_id,start_time,end_time").eq("daily_plan_id", plan.id).eq("kind", "task")
-      .returns<Array<Pick<PlanBlock, "task_id" | "start_time" | "end_time">>>()
-    : { data: [], error: null };
-  if (blocksResult.error) throw new Error(blocksResult.error.message);
+  const blocks = [...(plansResult.data?.[0]?.plan_blocks ?? [])]
+    .filter((block) => block.kind === "task")
+    .sort((a, b) => a.start_time.localeCompare(b.start_time));
   const plannedStart = new Map<string, string>();
   const plannedTime = new Map<string, string>();
-  for (const block of blocksResult.data ?? []) {
+  for (const block of blocks) {
     if (!block.task_id || plannedStart.has(block.task_id)) continue;
     plannedStart.set(block.task_id, block.start_time);
     plannedTime.set(block.task_id, `${block.start_time.slice(0, 5)}-${block.end_time.slice(0, 5)}`);
@@ -76,25 +83,10 @@ export async function loadEveningLog(supabase: SupabaseClient, date: string, tim
 
   const goals = goalsResult.data ?? [];
   const goalTitle = new Map(goals.map((goal) => [goal.id, goal.title]));
-  const routineIds = [...new Set(tasks.map((task) => task.routine_id).filter((id): id is string => id !== null))];
-  const [metricsResult, routinesResult] = await Promise.all([
-    goals.length > 0
-      ? supabase.from("goal_metrics").select("*").in("goal_id", goals.map((goal) => goal.id)).order("position").returns<GoalMetric[]>()
-      : Promise.resolve({ data: [] as GoalMetric[], error: null }),
-    routineIds.length > 0
-      ? supabase.from("routines").select("id,goal_metric_id,metric_amount").in("id", routineIds)
-        .returns<Array<Pick<Routine, "id" | "goal_metric_id" | "metric_amount">>>()
-      : Promise.resolve({ data: [] as Array<Pick<Routine, "id" | "goal_metric_id" | "metric_amount">>, error: null }),
-  ]);
-  if (metricsResult.error ?? routinesResult.error) throw new Error((metricsResult.error ?? routinesResult.error)!.message);
-
-  const metrics = metricsResult.data ?? [];
-  const logsResult = metrics.length > 0
-    ? await supabase.from("progress_logs").select("goal_metric_id,value").eq("log_date", date).in("goal_metric_id", metrics.map((metric) => metric.id))
-      .returns<Array<{ goal_metric_id: string; value: number }>>()
-    : { data: [], error: null };
-  if (logsResult.error) throw new Error(logsResult.error.message);
-  const todayValue = new Map((logsResult.data ?? []).map((log) => [log.goal_metric_id, Number(log.value)]));
+  // Only the active goals' metrics are shown, and only their readings count.
+  const metrics = (metricsResult.data ?? []).filter((metric) => goalTitle.has(metric.goal_id));
+  const metricIds = new Set(metrics.map((metric) => metric.id));
+  const todayValue = new Map((logsResult.data ?? []).filter((log) => metricIds.has(log.goal_metric_id)).map((log) => [log.goal_metric_id, Number(log.value)]));
 
   const routineMetric = new Map((routinesResult.data ?? []).map((routine) => [routine.id, routine]));
   const routineSources: RoutineMetricSource[] = [];

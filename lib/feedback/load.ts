@@ -12,13 +12,18 @@ function check<T>(result: { data: T | null; error: { message: string } | null })
   return result.data as T;
 }
 
-/** The facts for one day's feedback, through the student's own RLS-scoped client. */
+/**
+ * The facts for one day's feedback, through the student's own RLS-scoped client.
+ * One round of reads: task titles come embedded in the log items, and metrics and
+ * the week's readings are read for the whole account (RLS keeps them to this
+ * student) and narrowed to the active goals here.
+ */
 export async function loadDayFacts(supabase: SupabaseClient, date: string): Promise<DayFacts> {
   const weekStart = mondayOf(date);
   const tomorrow = addDaysToISODate(date, 1);
-  const [items, goals, targets, routines, routineTasks, openTasks, tomorrowTasks] = await Promise.all([
-    supabase.from("evening_log_items").select("task_id,outcome,reason").eq("log_date", date)
-      .returns<Array<{ task_id: string; outcome: LogOutcome; reason: string | null }>>(),
+  const [items, goals, targets, routines, routineTasks, openTasks, tomorrowTasks, metrics, weekLogs] = await Promise.all([
+    supabase.from("evening_log_items").select("task_id,outcome,reason,tasks(title)").eq("log_date", date)
+      .returns<Array<{ task_id: string; outcome: LogOutcome; reason: string | null; tasks: { title: string } | Array<{ title: string }> | null }>>(),
     supabase.from("goals").select("id,title").eq("status", "active").order("created_at").returns<Array<{ id: string; title: string }>>(),
     supabase.from("weekly_targets").select("goal_id,title,goal_metric_id,target_value").eq("week_start", weekStart)
       .returns<Array<{ goal_id: string; title: string; goal_metric_id: string | null; target_value: number | null }>>(),
@@ -29,30 +34,21 @@ export async function loadDayFacts(supabase: SupabaseClient, date: string): Prom
     supabase.from("tasks").select("id,title,priority").is("routine_id", null).in("status", ["todo", "in_progress"]).lte("due_date", date)
       .returns<Array<Pick<Task, "id" | "title" | "priority">>>(),
     supabase.from("tasks").select("title").eq("due_date", tomorrow).returns<Array<{ title: string }>>(),
+    supabase.from("goal_metrics").select("*").returns<GoalMetric[]>(),
+    supabase.from("progress_logs").select("goal_metric_id,value").gte("log_date", weekStart).lte("log_date", date)
+      .returns<Array<{ goal_metric_id: string; value: number }>>(),
   ]);
   const itemRows = check(items) ?? [];
   const goalRows = check(goals) ?? [];
   const activeGoalIds = new Set(goalRows.map((goal) => goal.id));
-
-  const taskIds = itemRows.map((item) => item.task_id);
-  const [titles, metrics] = await Promise.all([
-    taskIds.length > 0
-      ? supabase.from("tasks").select("id,title").in("id", taskIds).returns<Array<{ id: string; title: string }>>()
-      : Promise.resolve({ data: [] as Array<{ id: string; title: string }>, error: null }),
-    goalRows.length > 0
-      ? supabase.from("goal_metrics").select("*").in("goal_id", [...activeGoalIds]).returns<GoalMetric[]>()
-      : Promise.resolve({ data: [] as GoalMetric[], error: null }),
-  ]);
-  const titleById = new Map((check(titles) ?? []).map((task) => [task.id, task.title]));
-  const metricRows = check(metrics) ?? [];
-  const logs = metricRows.length > 0
-    ? check(await supabase.from("progress_logs").select("goal_metric_id,value").in("goal_metric_id", metricRows.map((metric) => metric.id))
-      .gte("log_date", weekStart).lte("log_date", date).returns<Array<{ goal_metric_id: string; value: number }>>()) ?? []
-    : [];
+  const metricRows = (check(metrics) ?? []).filter((metric) => activeGoalIds.has(metric.goal_id));
+  const metricIds = new Set(metricRows.map((metric) => metric.id));
+  const logs = (check(weekLogs) ?? []).filter((log) => metricIds.has(log.goal_metric_id));
+  const titleOf = (task: { title: string } | Array<{ title: string }> | null) => (Array.isArray(task) ? task[0]?.title : task?.title) ?? "Task";
 
   return buildDayFacts({
     date,
-    logItems: itemRows.map((item) => ({ taskId: item.task_id, title: titleById.get(item.task_id) ?? "Task", outcome: item.outcome, reason: item.reason })),
+    logItems: itemRows.map((item) => ({ taskId: item.task_id, title: titleOf(item.tasks), outcome: item.outcome, reason: item.reason })),
     goals: goalRows,
     metrics: metricRows.map((metric) => ({ id: metric.id, goalId: metric.goal_id, name: metric.name, unit: metric.unit, aggregation: metric.aggregation })),
     targets: (check(targets) ?? []).filter((target) => activeGoalIds.has(target.goal_id))
