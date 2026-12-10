@@ -23,5 +23,5 @@ foreach ($sourceEntry in $sourceManifest.PSObject.Properties) {
     }
 }
 $env:PYTHONPATH = Join-Path $schedulerRoot 'src'
-python -m dsa_scheduler.sheets --raw $rawFolder --manifest (Join-Path $schedulerRoot 'data/sheet-sources.json') --catalogue (Join-Path $schedulerRoot 'data/leetcode-catalogue.json') --output (Join-Path $schedulerRoot 'data/sheets')
+python -m dsa_scheduler.sheets --raw $rawFolder --manifest (Join-Path $schedulerRoot 'data/sheet-sources.json') --catalogue (Join-Path $schedulerRoot 'data/leetcode-catalogue.json') --access-rules (Join-Path $schedulerRoot 'data/access-rules.json') --reviews (Join-Path $schedulerRoot 'data/source-reviews.json') --output (Join-Path $schedulerRoot 'data/sheets')
 if ($LASTEXITCODE -ne 0) { throw 'Sheet import failed.' }

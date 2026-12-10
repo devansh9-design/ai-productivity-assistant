@@ -1,0 +1,18 @@
+{
+  "version": "source-reviews-v1",
+  "reviewed_at": "2026-12-10",
+  "policy": "Exact, reviewed corrections only: LeetCode renames, links that no longer exist, and source rows that are not exercises. No title matching and no cross-platform equivalence. Each entry names its evidence.",
+  "leetcode_slugs": {
+    "implement-strstr": {
+      "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+      "evidence": "LeetCode renamed problem 28. On 2026-12-10 its public question lookup returned no problem for the old slug and problem 28 for the new one."
+    }
+  },
+  "not_found": {
+    "leetcode-slug:minimum-of-maximum-of-minimum-of-maximum": "No LeetCode problem has this slug (public question lookup, 2026-12-10).",
+    "leetcode-slug:rank-from-stream-lcci": "No leetcode.com problem has this slug; LCCI problems live on leetcode.cn, which could not be checked (2026-12-10)."
+  },
+  "learning_entries": {
+    "love-babbar-450:329": "Links to the sheet author's implemented code on OneDrive, not to an exercise. Kept as a learning item; row 330, 'Create a Graph (for practice)', is the exercise."
+  }
+}

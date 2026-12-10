@@ -30,9 +30,16 @@
       "not_a_problem": 58,
       "source_item": 164,
       "platform_id": 288,
-      "slug_only": 1
+      "reviewed_alias": 1
+    },
+    "access": {
+      "platform_rule": 164,
+      "catalogue": 273
     }
   },
+  "access_rules": "access-rules-v1",
+  "source_reviews": "source-reviews-v1",
+  "not_found": [],
   "entries": [
     {
       "entry_id": "striver-a2z:1",
@@ -7073,8 +7080,8 @@
       ],
       "kind": "practice",
       "source_url": "https://leetcode.com/problems/implement-strstr/",
-      "problem_id": "leetcode-slug:implement-strstr",
-      "identity_resolution": "slug_only"
+      "problem_id": "leetcode:28",
+      "identity_resolution": "reviewed_alias"
     },
     {
       "entry_id": "striver-a2z:505",
@@ -7178,7 +7185,8 @@
       "id": "takeuforward:401",
       "title": "Pattern 1",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7186,7 +7194,8 @@
       "id": "takeuforward:412",
       "title": "Pattern 2",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7194,7 +7203,8 @@
       "id": "takeuforward:416",
       "title": "Pattern 3",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7202,7 +7212,8 @@
       "id": "takeuforward:417",
       "title": "Pattern 4",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7210,7 +7221,8 @@
       "id": "takeuforward:418",
       "title": "Pattern 5",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7218,7 +7230,8 @@
       "id": "takeuforward:419",
       "title": "Pattern 6",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7226,7 +7239,8 @@
       "id": "takeuforward:420",
       "title": "Pattern 7",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7234,7 +7248,8 @@
       "id": "takeuforward:421",
       "title": "Pattern 8",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7242,7 +7257,8 @@
       "id": "takeuforward:422",
       "title": "Pattern 9",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7250,7 +7266,8 @@
       "id": "takeuforward:402",
       "title": "Pattern 10",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7258,7 +7275,8 @@
       "id": "takeuforward:403",
       "title": "Pattern 11",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7266,7 +7284,8 @@
       "id": "takeuforward:404",
       "title": "Pattern 12",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7274,7 +7293,8 @@
       "id": "takeuforward:405",
       "title": "Pattern 13",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7282,7 +7302,8 @@
       "id": "takeuforward:406",
       "title": "Pattern 14",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7290,7 +7311,8 @@
       "id": "takeuforward:407",
       "title": "Pattern 15",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7298,7 +7320,8 @@
       "id": "takeuforward:408",
       "title": "Pattern 16",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7306,7 +7329,8 @@
       "id": "takeuforward:409",
       "title": "Pattern 17",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7314,7 +7338,8 @@
       "id": "takeuforward:410",
       "title": "Pattern 18",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7322,7 +7347,8 @@
       "id": "takeuforward:411",
       "title": "Pattern 19",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7330,7 +7356,8 @@
       "id": "takeuforward:413",
       "title": "Pattern 20",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7338,7 +7365,8 @@
       "id": "takeuforward:414",
       "title": "Pattern 21",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7346,7 +7374,8 @@
       "id": "takeuforward:415",
       "title": "Pattern 22",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7354,7 +7383,8 @@
       "id": "takeuforward:367",
       "title": "Count all Digits of a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7362,7 +7392,8 @@
       "id": "takeuforward:368",
       "title": "Count number of odd digits in a number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7371,6 +7402,7 @@
       "title": "Reverse Integer",
       "url": "https://leetcode.com/problems/reverse-integer/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7379,6 +7411,7 @@
       "title": "Palindrome Number",
       "url": "https://leetcode.com/problems/palindrome-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7386,7 +7419,8 @@
       "id": "takeuforward:375",
       "title": "Return the Largest Digit in a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7394,7 +7428,8 @@
       "id": "takeuforward:371",
       "title": "Factorial of a given number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7403,6 +7438,7 @@
       "title": "Armstrong Number",
       "url": "https://leetcode.com/problems/armstrong-number/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7411,6 +7447,7 @@
       "title": "Perfect Number",
       "url": "https://leetcode.com/problems/perfect-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7418,7 +7455,8 @@
       "id": "takeuforward:365",
       "title": "Check for Prime Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7427,6 +7465,7 @@
       "title": "Count Primes",
       "url": "https://leetcode.com/problems/count-primes/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7434,7 +7473,8 @@
       "id": "takeuforward:372",
       "title": "GCD of Two Numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7442,7 +7482,8 @@
       "id": "takeuforward:373",
       "title": "LCM of two numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7450,7 +7491,8 @@
       "id": "takeuforward:370",
       "title": "Divisors of a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7458,7 +7500,8 @@
       "id": "takeuforward:343",
       "title": "Sum of Array Elements",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7466,7 +7509,8 @@
       "id": "takeuforward:341",
       "title": "Count of odd numbers in Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7474,7 +7518,8 @@
       "id": "takeuforward:340",
       "title": "Check if the Array is Sorted I",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7482,7 +7527,8 @@
       "id": "takeuforward:342",
       "title": "Reverse an array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7491,6 +7537,7 @@
       "title": "Frequency of the Most Frequent Element",
       "url": "https://leetcode.com/problems/frequency-of-the-most-frequent-element/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7498,7 +7545,8 @@
       "id": "takeuforward:345",
       "title": "Second Highest Occurring Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7506,7 +7554,8 @@
       "id": "takeuforward:346",
       "title": "Sum of Highest and Lowest Frequency",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7515,6 +7564,7 @@
       "title": "Reverse String",
       "url": "https://leetcode.com/problems/reverse-string/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7523,6 +7573,7 @@
       "title": "Valid Palindrome",
       "url": "https://leetcode.com/problems/valid-palindrome/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7531,6 +7582,7 @@
       "title": "Largest Odd Number in String",
       "url": "https://leetcode.com/problems/largest-odd-number-in-string/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7539,6 +7591,7 @@
       "title": "Longest Common Prefix",
       "url": "https://leetcode.com/problems/longest-common-prefix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7547,6 +7600,7 @@
       "title": "Isomorphic Strings",
       "url": "https://leetcode.com/problems/isomorphic-strings/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7555,6 +7609,7 @@
       "title": "Rotate String",
       "url": "https://leetcode.com/problems/rotate-string/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7563,6 +7618,7 @@
       "title": "Valid Anagram",
       "url": "https://leetcode.com/problems/valid-anagram/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7571,6 +7627,7 @@
       "title": "Sort Characters By Frequency",
       "url": "https://leetcode.com/problems/sort-characters-by-frequency/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7578,7 +7635,8 @@
       "id": "takeuforward:386",
       "title": "Sum of First N Numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7586,7 +7644,8 @@
       "id": "takeuforward:380",
       "title": "Factorial of a Given Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7594,7 +7653,8 @@
       "id": "takeuforward:384",
       "title": "Sum of Array Elements II",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7602,7 +7662,8 @@
       "id": "takeuforward:377",
       "title": "Check if a Number is Prime or Not",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7610,7 +7671,8 @@
       "id": "takeuforward:382",
       "title": "Reverse an array 2",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7619,6 +7681,7 @@
       "title": "Check if Array Is Sorted and Rotated",
       "url": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7626,7 +7689,8 @@
       "id": "takeuforward:385",
       "title": "Sum of Digits in a Given Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7635,6 +7699,7 @@
       "title": "Fibonacci Number",
       "url": "https://leetcode.com/problems/fibonacci-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7642,7 +7707,8 @@
       "id": "takeuforward:947",
       "title": "Selection Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7650,7 +7716,8 @@
       "id": "takeuforward:943",
       "title": "Bubble Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7658,7 +7725,8 @@
       "id": "takeuforward:944",
       "title": "Insertion Sorting",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7666,7 +7734,8 @@
       "id": "takeuforward:945",
       "title": "Merge Sorting",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7674,7 +7743,8 @@
       "id": "takeuforward:946",
       "title": "Quick Sorting",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7682,7 +7752,8 @@
       "id": "takeuforward:881",
       "title": "Recursive Bubble Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7690,7 +7761,8 @@
       "id": "takeuforward:882",
       "title": "Recursive Insertion Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7698,7 +7770,8 @@
       "id": "takeuforward:41",
       "title": "Linear Search",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7706,7 +7779,8 @@
       "id": "takeuforward:38",
       "title": "Largest Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7714,7 +7788,8 @@
       "id": "takeuforward:43",
       "title": "Second Largest Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7723,6 +7798,7 @@
       "title": "Max Consecutive Ones",
       "url": "https://leetcode.com/problems/max-consecutive-ones/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7731,6 +7807,7 @@
       "title": "Rotate Array",
       "url": "https://leetcode.com/problems/rotate-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7739,6 +7816,7 @@
       "title": "Move Zeroes",
       "url": "https://leetcode.com/problems/move-zeroes/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7747,6 +7825,7 @@
       "title": "Remove Duplicates from Sorted Array",
       "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7755,6 +7834,7 @@
       "title": "Missing Number",
       "url": "https://leetcode.com/problems/missing-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7762,7 +7842,8 @@
       "id": "takeuforward:48",
       "title": "Union of two sorted arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7770,7 +7851,8 @@
       "id": "takeuforward:45",
       "title": "Intersection of two sorted arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7779,6 +7861,7 @@
       "title": "Majority Element",
       "url": "https://leetcode.com/problems/majority-element/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7787,6 +7870,7 @@
       "title": "Buildings With an Ocean View",
       "url": "https://leetcode.com/problems/buildings-with-an-ocean-view/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7795,6 +7879,7 @@
       "title": "Rearrange Array Elements by Sign",
       "url": "https://leetcode.com/problems/rearrange-array-elements-by-sign/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7803,6 +7888,7 @@
       "title": "Spiral Matrix",
       "url": "https://leetcode.com/problems/spiral-matrix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7811,6 +7897,7 @@
       "title": "Pascal's Triangle",
       "url": "https://leetcode.com/problems/pascals-triangle/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7819,6 +7906,7 @@
       "title": "Pascal's Triangle II",
       "url": "https://leetcode.com/problems/pascals-triangle-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7826,7 +7914,8 @@
       "id": "takeuforward:32",
       "title": "Pascal's Triangle III",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7835,6 +7924,7 @@
       "title": "Rotate Image",
       "url": "https://leetcode.com/problems/rotate-image/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7843,6 +7933,7 @@
       "title": "Set Matrix Zeroes",
       "url": "https://leetcode.com/problems/set-matrix-zeroes/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7851,6 +7942,7 @@
       "title": "Two Sum",
       "url": "https://leetcode.com/problems/two-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7859,6 +7951,7 @@
       "title": "3Sum",
       "url": "https://leetcode.com/problems/3sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7867,6 +7960,7 @@
       "title": "4Sum",
       "url": "https://leetcode.com/problems/4sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7875,6 +7969,7 @@
       "title": "Sort Colors",
       "url": "https://leetcode.com/problems/sort-colors/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7883,6 +7978,7 @@
       "title": "Maximum Subarray",
       "url": "https://leetcode.com/problems/maximum-subarray/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7891,6 +7987,7 @@
       "title": "Next Permutation",
       "url": "https://leetcode.com/problems/next-permutation/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7899,6 +7996,7 @@
       "title": "Majority Element II",
       "url": "https://leetcode.com/problems/majority-element-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7906,7 +8004,8 @@
       "id": "takeuforward:21",
       "title": "Find the repeating and missing number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7914,7 +8013,8 @@
       "id": "takeuforward:20",
       "title": "Count Inversions",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7923,6 +8023,7 @@
       "title": "Reverse Pairs",
       "url": "https://leetcode.com/problems/reverse-pairs/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7931,6 +8032,7 @@
       "title": "Maximum Product Subarray",
       "url": "https://leetcode.com/problems/maximum-product-subarray/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7939,6 +8041,7 @@
       "title": "Merge Sorted Array",
       "url": "https://leetcode.com/problems/merge-sorted-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7947,6 +8050,7 @@
       "title": "Longest Consecutive Sequence",
       "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7955,6 +8059,7 @@
       "title": "Maximum Size Subarray Sum Equals k",
       "url": "https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7963,6 +8068,7 @@
       "title": "Subarray Sum Equals K",
       "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7970,7 +8076,8 @@
       "id": "takeuforward:562",
       "title": "Count subarrays with given xor K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7979,6 +8086,7 @@
       "title": "Binary Search",
       "url": "https://leetcode.com/problems/binary-search/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7986,7 +8094,8 @@
       "id": "takeuforward:80",
       "title": "Lower Bound",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7994,7 +8103,8 @@
       "id": "takeuforward:82",
       "title": "Upper Bound",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8003,6 +8113,7 @@
       "title": "Search Insert Position",
       "url": "https://leetcode.com/problems/search-insert-position/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8010,7 +8121,8 @@
       "id": "takeuforward:86",
       "title": "Floor and Ceil in Sorted Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8019,6 +8131,7 @@
       "title": "Find First and Last Position of Element in Sorted Array",
       "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8027,6 +8140,7 @@
       "title": "Search in Rotated Sorted Array",
       "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8035,6 +8149,7 @@
       "title": "Search in Rotated Sorted Array II",
       "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8043,6 +8158,7 @@
       "title": "Find Minimum in Rotated Sorted Array",
       "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8050,7 +8166,8 @@
       "id": "takeuforward:84",
       "title": "Find out how many times the array is rotated",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8059,6 +8176,7 @@
       "title": "Single Element in a Sorted Array",
       "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8066,7 +8184,8 @@
       "id": "takeuforward:229",
       "title": "Count Occurrences in a Sorted Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8075,6 +8194,7 @@
       "title": "Sqrt(x)",
       "url": "https://leetcode.com/problems/sqrtx/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8082,7 +8202,8 @@
       "id": "takeuforward:91",
       "title": "Find Nth root of a number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8091,6 +8212,7 @@
       "title": "Find the Smallest Divisor Given a Threshold",
       "url": "https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8099,6 +8221,7 @@
       "title": "Koko Eating Bananas",
       "url": "https://leetcode.com/problems/koko-eating-bananas/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8107,6 +8230,7 @@
       "title": "Minimum Number of Days to Make m Bouquets",
       "url": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8115,6 +8239,7 @@
       "title": "Capacity To Ship Packages Within D Days",
       "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8123,6 +8248,7 @@
       "title": "Kth Missing Positive Number",
       "url": "https://leetcode.com/problems/kth-missing-positive-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8131,6 +8257,7 @@
       "title": "Split Array Largest Sum",
       "url": "https://leetcode.com/problems/split-array-largest-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8138,7 +8265,8 @@
       "id": "takeuforward:73",
       "title": "Aggressive Cows",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8147,6 +8275,7 @@
       "title": "Find Peak Element",
       "url": "https://leetcode.com/problems/find-peak-element/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8155,6 +8284,7 @@
       "title": "Median of Two Sorted Arrays",
       "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8162,7 +8292,8 @@
       "id": "takeuforward:76",
       "title": "Kth element of 2 sorted arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8171,6 +8302,7 @@
       "title": "Minimize Max Distance to Gas Station",
       "url": "https://leetcode.com/problems/minimize-max-distance-to-gas-station/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8178,7 +8310,8 @@
       "id": "takeuforward:66",
       "title": "Find row with maximum 1's",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8187,6 +8320,7 @@
       "title": "Search a 2D Matrix",
       "url": "https://leetcode.com/problems/search-a-2d-matrix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8195,6 +8329,7 @@
       "title": "Search a 2D Matrix II",
       "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8203,6 +8338,7 @@
       "title": "Find a Peak Element II",
       "url": "https://leetcode.com/problems/find-a-peak-element-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8211,6 +8347,7 @@
       "title": "Median of a Row Wise Sorted Matrix",
       "url": "https://leetcode.com/problems/median-of-a-row-wise-sorted-matrix/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8219,6 +8356,7 @@
       "title": "Remove Outermost Parentheses",
       "url": "https://leetcode.com/problems/remove-outermost-parentheses/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8227,6 +8365,7 @@
       "title": "Maximum Nesting Depth of the Parentheses",
       "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8235,6 +8374,7 @@
       "title": "Roman to Integer",
       "url": "https://leetcode.com/problems/roman-to-integer/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8243,6 +8383,7 @@
       "title": "String to Integer (atoi)",
       "url": "https://leetcode.com/problems/string-to-integer-atoi/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8250,7 +8391,8 @@
       "id": "takeuforward:19364",
       "title": "Count Number of Substrings",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8259,6 +8401,7 @@
       "title": "Longest Palindromic Substring",
       "url": "https://leetcode.com/problems/longest-palindromic-substring/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8267,6 +8410,7 @@
       "title": "Sum of Beauty of All Substrings",
       "url": "https://leetcode.com/problems/sum-of-beauty-of-all-substrings/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8275,6 +8419,7 @@
       "title": "Pow(x, n)",
       "url": "https://leetcode.com/problems/powx-n/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8283,6 +8428,7 @@
       "title": "Generate Parentheses",
       "url": "https://leetcode.com/problems/generate-parentheses/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8291,6 +8437,7 @@
       "title": "Subsets",
       "url": "https://leetcode.com/problems/subsets/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8299,6 +8446,7 @@
       "title": "Count Good Numbers",
       "url": "https://leetcode.com/problems/count-good-numbers/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8306,7 +8454,8 @@
       "id": "takeuforward:901",
       "title": "Reverse a Stack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8314,7 +8463,8 @@
       "id": "takeuforward:879",
       "title": "Check if there exists a subsequence with sum K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8322,7 +8472,8 @@
       "id": "takeuforward:880",
       "title": "Count all subsequences with sum K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8330,7 +8481,8 @@
       "id": "takeuforward:493",
       "title": "Generate Binary Strings Without Consecutive 1s",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8339,6 +8491,7 @@
       "title": "Combination Sum",
       "url": "https://leetcode.com/problems/combination-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8347,6 +8500,7 @@
       "title": "Combination Sum II",
       "url": "https://leetcode.com/problems/combination-sum-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8355,6 +8509,7 @@
       "title": "Subsets II",
       "url": "https://leetcode.com/problems/subsets-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8363,6 +8518,7 @@
       "title": "Combination Sum III",
       "url": "https://leetcode.com/problems/combination-sum-iii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8371,6 +8527,7 @@
       "title": "Letter Combinations of a Phone Number",
       "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8379,6 +8536,7 @@
       "title": "Palindrome Partitioning",
       "url": "https://leetcode.com/problems/palindrome-partitioning/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8387,6 +8545,7 @@
       "title": "Word Search",
       "url": "https://leetcode.com/problems/word-search/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8395,6 +8554,7 @@
       "title": "N-Queens",
       "url": "https://leetcode.com/problems/n-queens/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8402,7 +8562,8 @@
       "id": "takeuforward:872",
       "title": "Rat in a Maze",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8410,7 +8571,8 @@
       "id": "takeuforward:869",
       "title": "M Coloring Problem",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8419,6 +8581,7 @@
       "title": "Sudoku Solver",
       "url": "https://leetcode.com/problems/sudoku-solver/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8427,6 +8590,7 @@
       "title": "Expression Add Operators",
       "url": "https://leetcode.com/problems/expression-add-operators/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8434,7 +8598,8 @@
       "id": "takeuforward:624",
       "title": "Traversal in Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8443,6 +8608,7 @@
       "title": "Delete Node in a Linked List",
       "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8450,7 +8616,8 @@
       "id": "takeuforward:354",
       "title": "Deletion of the tail of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8458,7 +8625,8 @@
       "id": "takeuforward:353",
       "title": "Deletion of the Kth element of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8466,7 +8634,8 @@
       "id": "takeuforward:351",
       "title": "Delete the element with value X",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8474,7 +8643,8 @@
       "id": "takeuforward:356",
       "title": "Insertion at the head of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8482,7 +8652,8 @@
       "id": "takeuforward:358",
       "title": "Insertion at the tail of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8490,7 +8661,8 @@
       "id": "takeuforward:357",
       "title": "Insertion at the Kth position of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8498,7 +8670,8 @@
       "id": "takeuforward:359",
       "title": "Insertion before the value X in Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8506,7 +8679,8 @@
       "id": "takeuforward:470",
       "title": "Find the length of the Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8514,7 +8688,8 @@
       "id": "takeuforward:905",
       "title": "Search in Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8522,7 +8697,8 @@
       "id": "takeuforward:347",
       "title": "Convert Array to Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8530,7 +8706,8 @@
       "id": "takeuforward:350",
       "title": "Delete Tail of Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8538,7 +8715,8 @@
       "id": "takeuforward:349",
       "title": "Delete Kth Element of Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8546,7 +8724,8 @@
       "id": "takeuforward:363",
       "title": "Removing given node in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8554,7 +8733,8 @@
       "id": "takeuforward:361",
       "title": "Insert node before head in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8562,7 +8742,8 @@
       "id": "takeuforward:362",
       "title": "Insert node before tail in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8570,7 +8751,8 @@
       "id": "takeuforward:360",
       "title": "Insert node before (kth node) in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8578,7 +8760,8 @@
       "id": "takeuforward:355",
       "title": "Insert before given node in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8586,7 +8769,8 @@
       "id": "takeuforward:348",
       "title": "Delete head of Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8595,6 +8779,7 @@
       "title": "Reverse Linked List",
       "url": "https://leetcode.com/problems/reverse-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8603,6 +8788,7 @@
       "title": "Add Two Numbers",
       "url": "https://leetcode.com/problems/add-two-numbers/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8611,6 +8797,7 @@
       "title": "Odd Even Linked List",
       "url": "https://leetcode.com/problems/odd-even-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8618,7 +8805,8 @@
       "id": "takeuforward:629",
       "title": "Sort a Linked List of 0's 1's and 2's",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8627,6 +8815,7 @@
       "title": "Remove Nth Node From End of List",
       "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8635,6 +8824,7 @@
       "title": "Plus One Linked List",
       "url": "https://leetcode.com/problems/plus-one-linked-list/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8643,6 +8833,7 @@
       "title": "Middle of the Linked List",
       "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8651,6 +8842,7 @@
       "title": "Delete the Middle Node of a Linked List",
       "url": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8659,6 +8851,7 @@
       "title": "Palindrome Linked List",
       "url": "https://leetcode.com/problems/palindrome-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8667,6 +8860,7 @@
       "title": "Intersection of Two Linked Lists",
       "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8675,6 +8869,7 @@
       "title": "Linked List Cycle",
       "url": "https://leetcode.com/problems/linked-list-cycle/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8683,6 +8878,7 @@
       "title": "Linked List Cycle II",
       "url": "https://leetcode.com/problems/linked-list-cycle-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8690,7 +8886,8 @@
       "id": "takeuforward:623",
       "title": "Length of loop in LL",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8699,6 +8896,7 @@
       "title": "Reverse Nodes in k-Group",
       "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8707,6 +8905,7 @@
       "title": "Rotate List",
       "url": "https://leetcode.com/problems/rotate-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8715,6 +8914,7 @@
       "title": "Merge Two Sorted Lists",
       "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8723,6 +8923,7 @@
       "title": "Merge k Sorted Lists",
       "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8731,6 +8932,7 @@
       "title": "Sort List",
       "url": "https://leetcode.com/problems/sort-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8739,6 +8941,7 @@
       "title": "Copy List with Random Pointer",
       "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8746,7 +8949,8 @@
       "id": "takeuforward:609",
       "title": "Delete all occurrences of a key in DLL",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8754,7 +8958,8 @@
       "id": "takeuforward:610",
       "title": "Remove duplicates from sorted DLL",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8762,7 +8967,8 @@
       "id": "takeuforward:452",
       "title": "Find Pairs with Given Sum in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8770,7 +8976,8 @@
       "id": "takeuforward:177",
       "title": "Check if the i-th bit is Set or Not",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8778,7 +8985,8 @@
       "id": "takeuforward:171",
       "title": "Check if a Number is Odd or Not",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8787,6 +8995,7 @@
       "title": "Power of Two",
       "url": "https://leetcode.com/problems/power-of-two/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8795,6 +9004,7 @@
       "title": "Number of 1 Bits",
       "url": "https://leetcode.com/problems/number-of-1-bits/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8802,7 +9012,8 @@
       "id": "takeuforward:19363",
       "title": "Set the Rightmost Unset Bit",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8810,7 +9021,8 @@
       "id": "takeuforward:1005",
       "title": "Swap Two Numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8819,6 +9031,7 @@
       "title": "Minimum Bit Flips to Convert Number",
       "url": "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8827,6 +9040,7 @@
       "title": "Single Number",
       "url": "https://leetcode.com/problems/single-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8835,6 +9049,7 @@
       "title": "Single Number II",
       "url": "https://leetcode.com/problems/single-number-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8843,6 +9058,7 @@
       "title": "Single Number III",
       "url": "https://leetcode.com/problems/single-number-iii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8851,6 +9067,7 @@
       "title": "Divide Two Integers",
       "url": "https://leetcode.com/problems/divide-two-integers/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8858,7 +9075,8 @@
       "id": "takeuforward:146",
       "title": "XOR of numbers in a given range",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8867,6 +9085,7 @@
       "title": "Assign Cookies",
       "url": "https://leetcode.com/problems/assign-cookies/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8875,6 +9094,7 @@
       "title": "Lemonade Change",
       "url": "https://leetcode.com/problems/lemonade-change/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8882,7 +9102,8 @@
       "id": "takeuforward:489",
       "title": "Fractional Knapsack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8891,6 +9112,7 @@
       "title": "Jump Game",
       "url": "https://leetcode.com/problems/jump-game/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8898,7 +9120,8 @@
       "id": "takeuforward:551",
       "title": "Shortest Job First",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8906,7 +9129,8 @@
       "id": "takeuforward:547",
       "title": "Job sequencing Problem",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8914,7 +9138,8 @@
       "id": "takeuforward:549",
       "title": "N meetings in one room",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8923,6 +9148,7 @@
       "title": "Non-overlapping Intervals",
       "url": "https://leetcode.com/problems/non-overlapping-intervals/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8931,6 +9157,7 @@
       "title": "Insert Interval",
       "url": "https://leetcode.com/problems/insert-interval/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8939,6 +9166,7 @@
       "title": "Merge Intervals",
       "url": "https://leetcode.com/problems/merge-intervals/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8947,6 +9175,7 @@
       "title": "Divide Intervals Into Minimum Number of Groups",
       "url": "https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8955,6 +9184,7 @@
       "title": "Valid Parenthesis String",
       "url": "https://leetcode.com/problems/valid-parenthesis-string/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8963,6 +9193,7 @@
       "title": "Candy",
       "url": "https://leetcode.com/problems/candy/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8971,6 +9202,7 @@
       "title": "Jump Game II",
       "url": "https://leetcode.com/problems/jump-game-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8979,6 +9211,7 @@
       "title": "Maximum Points You Can Obtain from Cards",
       "url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8987,6 +9220,7 @@
       "title": "Longest Substring Without Repeating Characters",
       "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8995,6 +9229,7 @@
       "title": "Max Consecutive Ones III",
       "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9003,6 +9238,7 @@
       "title": "Fruit Into Baskets",
       "url": "https://leetcode.com/problems/fruit-into-baskets/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9011,6 +9247,7 @@
       "title": "Longest Substring with At Most K Distinct Characters",
       "url": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9019,6 +9256,7 @@
       "title": "Longest Repeating Character Replacement",
       "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9027,6 +9265,7 @@
       "title": "Minimum Window Substring",
       "url": "https://leetcode.com/problems/minimum-window-substring/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9035,6 +9274,7 @@
       "title": "Minimum Window Subsequence",
       "url": "https://leetcode.com/problems/minimum-window-subsequence/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9043,6 +9283,7 @@
       "title": "Number of Substrings Containing All Three Characters",
       "url": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9051,6 +9292,7 @@
       "title": "Binary Subarrays With Sum",
       "url": "https://leetcode.com/problems/binary-subarrays-with-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9059,6 +9301,7 @@
       "title": "Count Number of Nice Subarrays",
       "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9067,6 +9310,7 @@
       "title": "Subarrays with K Different Integers",
       "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9074,7 +9318,8 @@
       "id": "takeuforward:390",
       "title": "Implement Stack using Arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9082,7 +9327,8 @@
       "id": "takeuforward:387",
       "title": "Implement Queue using Arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9091,6 +9337,7 @@
       "title": "Implement Stack using Queues",
       "url": "https://leetcode.com/problems/implement-stack-using-queues/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9099,6 +9346,7 @@
       "title": "Implement Queue using Stacks",
       "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9106,7 +9354,8 @@
       "id": "takeuforward:391",
       "title": "Implement stack using Linkedlist",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9114,7 +9363,8 @@
       "id": "takeuforward:388",
       "title": "Implement queue using Linkedlist",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9123,6 +9373,7 @@
       "title": "Valid Parentheses",
       "url": "https://leetcode.com/problems/valid-parentheses/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9130,7 +9381,8 @@
       "id": "takeuforward:586",
       "title": "Infix to Postfix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9138,7 +9390,8 @@
       "id": "takeuforward:587",
       "title": "Infix to Prefix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9146,7 +9399,8 @@
       "id": "takeuforward:848",
       "title": "Prefix to Infix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9154,7 +9408,8 @@
       "id": "takeuforward:849",
       "title": "Prefix to Postfix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9162,7 +9417,8 @@
       "id": "takeuforward:824",
       "title": "Postfix to Infix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9170,7 +9426,8 @@
       "id": "takeuforward:825",
       "title": "Postfix to Prefix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9179,6 +9436,7 @@
       "title": "Next Greater Element I",
       "url": "https://leetcode.com/problems/next-greater-element-i/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9187,6 +9445,7 @@
       "title": "Next Greater Element II",
       "url": "https://leetcode.com/problems/next-greater-element-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9195,6 +9454,7 @@
       "title": "Asteroid Collision",
       "url": "https://leetcode.com/problems/asteroid-collision/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9203,6 +9463,7 @@
       "title": "Sum of Subarray Minimums",
       "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9211,6 +9472,7 @@
       "title": "Sum of Subarray Ranges",
       "url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9219,6 +9481,7 @@
       "title": "Remove K Digits",
       "url": "https://leetcode.com/problems/remove-k-digits/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9226,7 +9489,8 @@
       "id": "takeuforward:768",
       "title": "Next Smaller Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9235,6 +9499,7 @@
       "title": "Min Stack",
       "url": "https://leetcode.com/problems/min-stack/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9243,6 +9508,7 @@
       "title": "Sliding Window Maximum",
       "url": "https://leetcode.com/problems/sliding-window-maximum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9251,6 +9517,7 @@
       "title": "Trapping Rain Water",
       "url": "https://leetcode.com/problems/trapping-rain-water/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9259,6 +9526,7 @@
       "title": "Largest Rectangle in Histogram",
       "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9267,6 +9535,7 @@
       "title": "Maximal Rectangle",
       "url": "https://leetcode.com/problems/maximal-rectangle/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9275,6 +9544,7 @@
       "title": "Online Stock Span",
       "url": "https://leetcode.com/problems/online-stock-span/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9283,6 +9553,7 @@
       "title": "Find the Celebrity",
       "url": "https://leetcode.com/problems/find-the-celebrity/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9291,6 +9562,7 @@
       "title": "LRU Cache",
       "url": "https://leetcode.com/problems/lru-cache/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9299,6 +9571,7 @@
       "title": "LFU Cache",
       "url": "https://leetcode.com/problems/lfu-cache/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9306,7 +9579,8 @@
       "id": "takeuforward:285",
       "title": "Number of Greater Elements to the Right",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9315,6 +9589,7 @@
       "title": "Binary Tree Inorder Traversal",
       "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9323,6 +9598,7 @@
       "title": "Binary Tree Preorder Traversal",
       "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9331,6 +9607,7 @@
       "title": "Binary Tree Postorder Traversal",
       "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9339,6 +9616,7 @@
       "title": "Binary Tree Level Order Traversal",
       "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9346,7 +9624,8 @@
       "id": "takeuforward:136",
       "title": "Pre, Post, Inorder in one traversal",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9355,6 +9634,7 @@
       "title": "Maximum Depth of Binary Tree",
       "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9363,6 +9643,7 @@
       "title": "Same Tree",
       "url": "https://leetcode.com/problems/same-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9371,6 +9652,7 @@
       "title": "Balanced Binary Tree",
       "url": "https://leetcode.com/problems/balanced-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9379,6 +9661,7 @@
       "title": "Diameter of Binary Tree",
       "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9387,6 +9670,7 @@
       "title": "Binary Tree Maximum Path Sum",
       "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9395,6 +9679,7 @@
       "title": "Symmetric Tree",
       "url": "https://leetcode.com/problems/symmetric-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9402,7 +9687,8 @@
       "id": "takeuforward:185",
       "title": "Children Sum Property in Binary Tree",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9411,6 +9697,7 @@
       "title": "Binary Tree Zigzag Level Order Traversal",
       "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9419,6 +9706,7 @@
       "title": "Boundary of Binary Tree",
       "url": "https://leetcode.com/problems/boundary-of-binary-tree/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9427,6 +9715,7 @@
       "title": "Vertical Order Traversal of a Binary Tree",
       "url": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9434,7 +9723,8 @@
       "id": "takeuforward:124",
       "title": "Top View of BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9442,7 +9732,8 @@
       "id": "takeuforward:115",
       "title": "Bottom view of BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9451,6 +9742,7 @@
       "title": "Binary Tree Right Side View",
       "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9458,7 +9750,8 @@
       "id": "takeuforward:122",
       "title": "Print root to leaf path in BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9467,6 +9760,7 @@
       "title": "Lowest Common Ancestor of a Binary Tree",
       "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9475,6 +9769,7 @@
       "title": "Maximum Width of Binary Tree",
       "url": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9483,6 +9778,7 @@
       "title": "All Nodes Distance K in Binary Tree",
       "url": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9490,7 +9786,8 @@
       "id": "takeuforward:120",
       "title": "Minimum time taken to burn the BT from a given Node",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9499,6 +9796,7 @@
       "title": "Count Complete Tree Nodes",
       "url": "https://leetcode.com/problems/count-complete-tree-nodes/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9507,6 +9805,7 @@
       "title": "Flatten Binary Tree to Linked List",
       "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9514,7 +9813,8 @@
       "id": "takeuforward:111",
       "title": "Requirements needed to construct a unique BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9523,6 +9823,7 @@
       "title": "Construct Binary Tree from Preorder and Inorder Traversal",
       "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9531,6 +9832,7 @@
       "title": "Construct Binary Tree from Inorder and Postorder Traversal",
       "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9539,6 +9841,7 @@
       "title": "Serialize and Deserialize Binary Tree",
       "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9547,6 +9850,7 @@
       "title": "Search in a Binary Search Tree",
       "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9554,7 +9858,8 @@
       "id": "takeuforward:107",
       "title": "Floor and Ceil in a BST",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9562,7 +9867,8 @@
       "id": "takeuforward:19365",
       "title": "Minimum and Maximum in BST",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9571,6 +9877,7 @@
       "title": "Insert into a Binary Search Tree",
       "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9579,6 +9886,7 @@
       "title": "Delete Node in a BST",
       "url": "https://leetcode.com/problems/delete-node-in-a-bst/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9587,6 +9895,7 @@
       "title": "Kth Smallest Element in a BST",
       "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9595,6 +9904,7 @@
       "title": "Validate Binary Search Tree",
       "url": "https://leetcode.com/problems/validate-binary-search-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9603,6 +9913,7 @@
       "title": "Lowest Common Ancestor of a Binary Search Tree",
       "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9611,6 +9922,7 @@
       "title": "Construct Binary Search Tree from Preorder Traversal",
       "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9619,6 +9931,7 @@
       "title": "Inorder Successor in BST",
       "url": "https://leetcode.com/problems/inorder-successor-in-bst/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9627,6 +9940,7 @@
       "title": "Binary Search Tree Iterator",
       "url": "https://leetcode.com/problems/binary-search-tree-iterator/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9635,6 +9949,7 @@
       "title": "Two Sum IV - Input is a BST",
       "url": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9643,6 +9958,7 @@
       "title": "Recover Binary Search Tree",
       "url": "https://leetcode.com/problems/recover-binary-search-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9651,6 +9967,7 @@
       "title": "Largest BST Subtree",
       "url": "https://leetcode.com/problems/largest-bst-subtree/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9658,7 +9975,8 @@
       "id": "takeuforward:573",
       "title": "Heapify Algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9666,7 +9984,8 @@
       "id": "takeuforward:570",
       "title": "Build heap from a given Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9674,7 +9993,8 @@
       "id": "takeuforward:576",
       "title": "Implement Min Heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9682,7 +10002,8 @@
       "id": "takeuforward:575",
       "title": "Implement Max Heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9690,7 +10011,8 @@
       "id": "takeuforward:571",
       "title": "Check if an array represents a min heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9698,7 +10020,8 @@
       "id": "takeuforward:572",
       "title": "Convert Min Heap to Max Heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9706,7 +10029,8 @@
       "id": "takeuforward:574",
       "title": "Heap Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9715,6 +10039,7 @@
       "title": "Kth Largest Element in an Array",
       "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9723,6 +10048,7 @@
       "title": "Kth Largest Element in a Stream",
       "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9730,7 +10056,8 @@
       "id": "takeuforward:19361",
       "title": "Sort a K-Sorted Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9739,6 +10066,7 @@
       "title": "Rank Transform of an Array",
       "url": "https://leetcode.com/problems/rank-transform-of-an-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9747,6 +10075,7 @@
       "title": "Task Scheduler",
       "url": "https://leetcode.com/problems/task-scheduler/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9755,6 +10084,7 @@
       "title": "Hand of Straights",
       "url": "https://leetcode.com/problems/hand-of-straights/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9763,6 +10093,7 @@
       "title": "Design Twitter",
       "url": "https://leetcode.com/problems/design-twitter/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9771,6 +10102,7 @@
       "title": "Minimum Cost to Connect Sticks",
       "url": "https://leetcode.com/problems/minimum-cost-to-connect-sticks/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9778,7 +10110,8 @@
       "id": "takeuforward:568",
       "title": "Maximum Sum Combination",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9787,6 +10120,7 @@
       "title": "Find Median from Data Stream",
       "url": "https://leetcode.com/problems/find-median-from-data-stream/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9795,6 +10129,7 @@
       "title": "Top K Frequent Elements",
       "url": "https://leetcode.com/problems/top-k-frequent-elements/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9802,7 +10137,8 @@
       "id": "takeuforward:529",
       "title": "Traversal Techniques",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9811,6 +10147,7 @@
       "title": "Number of Connected Components in an Undirected Graph",
       "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9819,6 +10156,7 @@
       "title": "Number of Provinces",
       "url": "https://leetcode.com/problems/number-of-provinces/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9827,6 +10165,7 @@
       "title": "Number of Islands",
       "url": "https://leetcode.com/problems/number-of-islands/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9835,6 +10174,7 @@
       "title": "Flood Fill",
       "url": "https://leetcode.com/problems/flood-fill/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9843,6 +10183,7 @@
       "title": "Number of Enclaves",
       "url": "https://leetcode.com/problems/number-of-enclaves/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9851,6 +10192,7 @@
       "title": "Rotting Oranges",
       "url": "https://leetcode.com/problems/rotting-oranges/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9859,6 +10201,7 @@
       "title": "01 Matrix",
       "url": "https://leetcode.com/problems/01-matrix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9867,6 +10210,7 @@
       "title": "Surrounded Regions",
       "url": "https://leetcode.com/problems/surrounded-regions/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9875,6 +10219,7 @@
       "title": "Number of Distinct Islands",
       "url": "https://leetcode.com/problems/number-of-distinct-islands/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9883,6 +10228,7 @@
       "title": "Course Schedule",
       "url": "https://leetcode.com/problems/course-schedule/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9891,6 +10237,7 @@
       "title": "Is Graph Bipartite?",
       "url": "https://leetcode.com/problems/is-graph-bipartite/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9898,7 +10245,8 @@
       "id": "takeuforward:502",
       "title": "Topological sort or Kahn's algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9907,6 +10255,7 @@
       "title": "Find Eventual Safe States",
       "url": "https://leetcode.com/problems/find-eventual-safe-states/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9915,6 +10264,7 @@
       "title": "Course Schedule II",
       "url": "https://leetcode.com/problems/course-schedule-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9923,6 +10273,7 @@
       "title": "Alien Dictionary",
       "url": "https://leetcode.com/problems/alien-dictionary/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9930,7 +10281,8 @@
       "id": "takeuforward:507",
       "title": "Shortest path in DAG",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9938,7 +10290,8 @@
       "id": "takeuforward:508",
       "title": "Shortest path in undirected graph with unit weights",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9947,6 +10300,7 @@
       "title": "Word Ladder",
       "url": "https://leetcode.com/problems/word-ladder/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9955,6 +10309,7 @@
       "title": "Word Ladder II",
       "url": "https://leetcode.com/problems/word-ladder-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9962,7 +10317,8 @@
       "id": "takeuforward:520",
       "title": "Dijkstra's algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9970,7 +10326,8 @@
       "id": "takeuforward:526",
       "title": "Print Shortest Path",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9979,6 +10336,7 @@
       "title": "Shortest Path in Binary Matrix",
       "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9987,6 +10345,7 @@
       "title": "Path With Minimum Effort",
       "url": "https://leetcode.com/problems/path-with-minimum-effort/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9995,6 +10354,7 @@
       "title": "Cheapest Flights Within K Stops",
       "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10002,7 +10362,8 @@
       "id": "takeuforward:523",
       "title": "Minimum multiplications to reach end",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10011,6 +10372,7 @@
       "title": "Number of Ways to Arrive at Destination",
       "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10018,7 +10380,8 @@
       "id": "takeuforward:518",
       "title": "Bellman ford algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10026,7 +10389,8 @@
       "id": "takeuforward:522",
       "title": "Floyd warshall algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10035,6 +10399,7 @@
       "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
       "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10043,6 +10408,7 @@
       "title": "Network Delay Time",
       "url": "https://leetcode.com/problems/network-delay-time/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10051,6 +10417,7 @@
       "title": "Swim in Rising Water",
       "url": "https://leetcode.com/problems/swim-in-rising-water/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10058,7 +10425,8 @@
       "id": "takeuforward:516",
       "title": "Disjoint Set",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10067,6 +10435,7 @@
       "title": "Connecting Cities With Minimum Cost",
       "url": "https://leetcode.com/problems/connecting-cities-with-minimum-cost/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10075,6 +10444,7 @@
       "title": "Number of Operations to Make Network Connected",
       "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10083,6 +10453,7 @@
       "title": "Accounts Merge",
       "url": "https://leetcode.com/problems/accounts-merge/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10091,6 +10462,7 @@
       "title": "Number of Islands II",
       "url": "https://leetcode.com/problems/number-of-islands-ii/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10099,6 +10471,7 @@
       "title": "Making A Large Island",
       "url": "https://leetcode.com/problems/making-a-large-island/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10107,6 +10480,7 @@
       "title": "Most Stones Removed with Same Row or Column",
       "url": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10115,6 +10489,7 @@
       "title": "Maximum Number of Non-Overlapping Substrings",
       "url": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10123,6 +10498,7 @@
       "title": "Critical Connections in a Network",
       "url": "https://leetcode.com/problems/critical-connections-in-a-network/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10130,7 +10506,8 @@
       "id": "takeuforward:496",
       "title": "Articulation point in graph",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10139,6 +10516,7 @@
       "title": "Climbing Stairs",
       "url": "https://leetcode.com/problems/climbing-stairs/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10146,7 +10524,8 @@
       "id": "takeuforward:288",
       "title": "Frog Jump",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10154,7 +10533,8 @@
       "id": "takeuforward:289",
       "title": "Frog jump with K distances",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10163,6 +10543,7 @@
       "title": "House Robber",
       "url": "https://leetcode.com/problems/house-robber/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10170,7 +10551,8 @@
       "id": "takeuforward:292",
       "title": "Ninja's training",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10179,6 +10561,7 @@
       "title": "Unique Paths",
       "url": "https://leetcode.com/problems/unique-paths/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10187,6 +10570,7 @@
       "title": "Unique Paths II",
       "url": "https://leetcode.com/problems/unique-paths-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10195,6 +10579,7 @@
       "title": "Minimum Falling Path Sum",
       "url": "https://leetcode.com/problems/minimum-falling-path-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10203,6 +10588,7 @@
       "title": "Triangle",
       "url": "https://leetcode.com/problems/triangle/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10211,6 +10597,7 @@
       "title": "Cherry Pickup II",
       "url": "https://leetcode.com/problems/cherry-pickup-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10219,6 +10606,7 @@
       "title": "Count Square Submatrices with All Ones",
       "url": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10227,6 +10615,7 @@
       "title": "Best Time to Buy and Sell Stock",
       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10235,6 +10624,7 @@
       "title": "Best Time to Buy and Sell Stock II",
       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10243,6 +10633,7 @@
       "title": "Best Time to Buy and Sell Stock III",
       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10251,6 +10642,7 @@
       "title": "Best Time to Buy and Sell Stock IV",
       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10259,6 +10651,7 @@
       "title": "Best Time to Buy and Sell Stock with Transaction Fee",
       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10267,6 +10660,7 @@
       "title": "Best Time to Buy and Sell Stock with Cooldown",
       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10274,7 +10668,8 @@
       "id": "takeuforward:323",
       "title": "Subset sum equals to target",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10283,6 +10678,7 @@
       "title": "Partition Equal Subset Sum",
       "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10291,6 +10687,7 @@
       "title": "Last Stone Weight II",
       "url": "https://leetcode.com/problems/last-stone-weight-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10298,7 +10695,8 @@
       "id": "takeuforward:318",
       "title": "Count subsets with sum K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10306,7 +10704,8 @@
       "id": "takeuforward:317",
       "title": "Count partitions with given difference",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10314,7 +10713,8 @@
       "id": "takeuforward:315",
       "title": "0 and 1 Knapsack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10323,6 +10723,7 @@
       "title": "Coin Change",
       "url": "https://leetcode.com/problems/coin-change/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10331,6 +10732,7 @@
       "title": "Target Sum",
       "url": "https://leetcode.com/problems/target-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10339,6 +10741,7 @@
       "title": "Coin Change II",
       "url": "https://leetcode.com/problems/coin-change-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10346,7 +10749,8 @@
       "id": "takeuforward:325",
       "title": "Unbounded knapsack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10354,7 +10758,8 @@
       "id": "takeuforward:322",
       "title": "Rod cutting problem",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10363,6 +10768,7 @@
       "title": "Longest Increasing Subsequence",
       "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10370,7 +10776,8 @@
       "id": "takeuforward:851",
       "title": "Print Longest Increasing Subsequence",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10379,6 +10786,7 @@
       "title": "Largest Divisible Subset",
       "url": "https://leetcode.com/problems/largest-divisible-subset/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10387,6 +10795,7 @@
       "title": "Longest String Chain",
       "url": "https://leetcode.com/problems/longest-string-chain/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10394,7 +10803,8 @@
       "id": "takeuforward:633",
       "title": "Longest Bitonic Subsequence",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10403,6 +10813,7 @@
       "title": "Number of Longest Increasing Subsequence",
       "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10411,6 +10822,7 @@
       "title": "Longest Common Subsequence",
       "url": "https://leetcode.com/problems/longest-common-subsequence/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10418,7 +10830,8 @@
       "id": "takeuforward:309",
       "title": "Longest common substring",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10427,6 +10840,7 @@
       "title": "Longest Palindromic Subsequence",
       "url": "https://leetcode.com/problems/longest-palindromic-subsequence/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10435,6 +10849,7 @@
       "title": "Minimum Insertion Steps to Make a String Palindrome",
       "url": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10443,6 +10858,7 @@
       "title": "Delete Operation for Two Strings",
       "url": "https://leetcode.com/problems/delete-operation-for-two-strings/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10451,6 +10867,7 @@
       "title": "Shortest Common Supersequence",
       "url": "https://leetcode.com/problems/shortest-common-supersequence/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10459,6 +10876,7 @@
       "title": "Distinct Subsequences",
       "url": "https://leetcode.com/problems/distinct-subsequences/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10467,6 +10885,7 @@
       "title": "Edit Distance",
       "url": "https://leetcode.com/problems/edit-distance/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10475,6 +10894,7 @@
       "title": "Wildcard Matching",
       "url": "https://leetcode.com/problems/wildcard-matching/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10483,6 +10903,7 @@
       "title": "Word Break",
       "url": "https://leetcode.com/problems/word-break/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10491,6 +10912,7 @@
       "title": "Count Palindromic Subsequences",
       "url": "https://leetcode.com/problems/count-palindromic-subsequences/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10498,7 +10920,8 @@
       "id": "takeuforward:327",
       "title": "Matrix chain multiplication",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10507,6 +10930,7 @@
       "title": "Burst Balloons",
       "url": "https://leetcode.com/problems/burst-balloons/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10515,6 +10939,7 @@
       "title": "Palindrome Partitioning II",
       "url": "https://leetcode.com/problems/palindrome-partitioning-ii/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10523,6 +10948,7 @@
       "title": "Partition Array for Maximum Sum",
       "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10531,6 +10957,7 @@
       "title": "Minimum Cost to Cut a Stick",
       "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10539,6 +10966,7 @@
       "title": "Parsing A Boolean Expression",
       "url": "https://leetcode.com/problems/parsing-a-boolean-expression/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10547,6 +10975,7 @@
       "title": "Implement Trie (Prefix Tree)",
       "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10555,6 +10984,7 @@
       "title": "Implement Trie II (Prefix Tree)",
       "url": "https://leetcode.com/problems/implement-trie-ii-prefix-tree/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10563,6 +10993,7 @@
       "title": "Longest Word With All Prefixes",
       "url": "https://leetcode.com/problems/longest-word-with-all-prefixes/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10571,6 +11002,7 @@
       "title": "Number of Distinct Substrings in a String",
       "url": "https://leetcode.com/problems/number-of-distinct-substrings-in-a-string/",
       "paid_only": true,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10579,6 +11011,7 @@
       "title": "Maximum XOR of Two Numbers in an Array",
       "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10587,6 +11020,7 @@
       "title": "Maximum XOR With an Element From Array",
       "url": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10595,6 +11029,7 @@
       "title": "Reverse Words in a String",
       "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10603,6 +11038,7 @@
       "title": "Minimum Add to Make Parentheses Valid",
       "url": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10611,6 +11047,7 @@
       "title": "Count and Say",
       "url": "https://leetcode.com/problems/count-and-say/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10619,6 +11056,7 @@
       "title": "Repeated String Match",
       "url": "https://leetcode.com/problems/repeated-string-match/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10626,16 +11064,18 @@
       "id": "takeuforward:981",
       "title": "Z function",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
     {
-      "id": "leetcode-slug:implement-strstr",
-      "title": "KMP Algorithm or LPS array",
-      "url": "https://leetcode.com/problems/implement-strstr/",
-      "paid_only": null,
-      "identity_resolution": "slug_only",
+      "id": "leetcode:28",
+      "title": "Find the Index of the First Occurrence in a String",
+      "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+      "paid_only": false,
+      "access_basis": "catalogue",
+      "identity_resolution": "reviewed_alias",
       "concepts": []
     },
     {
@@ -10643,6 +11083,7 @@
       "title": "Shortest Palindrome",
       "url": "https://leetcode.com/problems/shortest-palindrome/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10651,6 +11092,7 @@
       "title": "Longest Happy Prefix",
       "url": "https://leetcode.com/problems/longest-happy-prefix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -10658,7 +11100,8 @@
       "id": "takeuforward:653",
       "title": "Print all primes till N",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10666,7 +11109,8 @@
       "id": "takeuforward:652",
       "title": "Prime factorisation of a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "source_item",
       "concepts": []
     }

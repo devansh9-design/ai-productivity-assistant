@@ -13,7 +13,7 @@ import re
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 
-def identify(url, leetcode_by_slug):
+def identify(url, leetcode_by_slug, slug_aliases=None):
     """Return a canonical platform ID where known, otherwise a URL identity."""
     parts = urlsplit(url.strip())
     if parts.scheme not in ("http", "https") or not parts.hostname or parts.username or parts.password:
@@ -24,6 +24,10 @@ def identify(url, leetcode_by_slug):
         match = re.fullmatch(r"/problems/([^/]+)(?:/.*)?", path)
         if match:
             slug = match[1]
+            alias = (slug_aliases or {}).get(slug)
+            if alias and alias["slug"] in leetcode_by_slug:
+                renamed = leetcode_by_slug[alias["slug"]]
+                return renamed["id"], f"https://leetcode.com/problems/{alias['slug']}/", "reviewed_alias"
             known = leetcode_by_slug.get(slug)
             return (known["id"] if known else f"leetcode-slug:{slug}",
                     f"https://leetcode.com/problems/{slug}/", "platform_id" if known else "slug_only")
@@ -52,9 +56,19 @@ def identify(url, leetcode_by_slug):
     return f"url:{hashlib.sha256(normalized.encode()).hexdigest()}", normalized, "url_only"
 
 
+def access_for(url, known, access_rules):
+    """Return (paid_only, basis). The catalogue wins; otherwise a reviewed free host."""
+    if known:
+        return known["paid_only"], "catalogue"
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.") if url else ""
+    if access_rules and host in access_rules["free_hosts"]:
+        return False, "platform_rule"
+    return None, "unverified"
+
+
 class SheetBuilder:
-    def __init__(self, sheet_id, source, catalogue):
-        self.sheet_id, self.source = sheet_id, source
+    def __init__(self, sheet_id, source, catalogue, access_rules=None, reviews=None):
+        self.sheet_id, self.source, self.access_rules, self.reviews = sheet_id, source, access_rules, reviews
         self.by_slug = {p["slug"]: p for p in catalogue["problems"]}
         self.known = {p["id"]: p for p in catalogue["problems"]}
         self.entries, self.problems = [], {}
@@ -62,18 +76,21 @@ class SheetBuilder:
     def add(self, title, group, source_key, url=None, kind="practice", fallback_id=None):
         if not isinstance(title, str) or not title.strip():
             raise ValueError("sheet item is missing a title")
+        if f"{self.sheet_id}:{len(self.entries) + 1}" in (self.reviews or {}).get("learning_entries", {}):
+            kind = "learning"
         identity, normalized, resolution = None, None, "not_a_problem"
         if kind == "practice":
             if url:
-                identity, normalized, resolution = identify(url, self.by_slug)
+                identity, normalized, resolution = identify(url, self.by_slug, (self.reviews or {}).get("leetcode_slugs"))
             elif fallback_id:
                 identity, normalized, resolution = fallback_id, self.source["source_url"], "source_item"
             else:
                 resolution = "missing_url"
             if identity and identity not in self.problems:
                 known = self.known.get(identity)
+                paid_only, access_basis = access_for(normalized, known, self.access_rules)
                 self.problems[identity] = {"id": identity, "title": known["title"] if known else title.strip(),
-                                          "url": normalized, "paid_only": known["paid_only"] if known else None,
+                                          "url": normalized, "paid_only": paid_only, "access_basis": access_basis,
                                           "identity_resolution": resolution, "concepts": []}
         self.entries.append({"entry_id": f"{self.sheet_id}:{len(self.entries) + 1}",
                              "position": len(self.entries) + 1, "source_key": str(source_key),
@@ -87,12 +104,16 @@ class SheetBuilder:
                 "statistics": {"entry_count": len(self.entries), "unique_problem_count": len(set(ids)),
                                "repeated_problem_entries": len(ids) - len(set(ids)),
                                "kinds": dict(Counter(e["kind"] for e in self.entries)),
-                               "identity_resolution": dict(Counter(e["identity_resolution"] for e in self.entries))},
+                               "identity_resolution": dict(Counter(e["identity_resolution"] for e in self.entries)),
+                               "access": dict(Counter(p["access_basis"] for p in self.problems.values()))},
+                "access_rules": self.access_rules["version"] if self.access_rules else None,
+                "source_reviews": self.reviews["version"] if self.reviews else None,
+                "not_found": sorted(i for i in (self.reviews or {}).get("not_found", {}) if i in self.problems),
                 "entries": self.entries, "problems": list(self.problems.values())}
 
 
-def import_babbar(raw, source, catalogue):
-    builder = SheetBuilder("love-babbar-450", source, catalogue)
+def import_babbar(raw, source, catalogue, access_rules=None, reviews=None):
+    builder = SheetBuilder("love-babbar-450", source, catalogue, access_rules, reviews)
     rows = json.loads(raw.decode("utf-8-sig"))["Sheet1"]
     for index, row in enumerate(rows, 1):
         url = row["URL"].strip()
@@ -101,8 +122,8 @@ def import_babbar(raw, source, catalogue):
     return builder.result()
 
 
-def import_cp(files, source, catalogue):
-    builder = SheetBuilder("competitive-programming-roadmap", source, catalogue)
+def import_cp(files, source, catalogue, access_rules=None, reviews=None):
+    builder = SheetBuilder("competitive-programming-roadmap", source, catalogue, access_rules, reviews)
     for filename, raw in sorted(files.items()):
         tier, section = None, None
         for line_number, line in enumerate(raw.decode("utf-8-sig").splitlines(), 1):
@@ -118,7 +139,7 @@ def import_cp(files, source, catalogue):
     return builder.result()
 
 
-def import_striver(raw, source, catalogue):
+def import_striver(raw, source, catalogue, access_rules=None, reviews=None):
     # Read JSON transport data as data; never execute the page's JavaScript.
     syllabi = []
 
@@ -155,7 +176,7 @@ def import_striver(raw, source, catalogue):
             return resolve(target, depth + 1)
         return value
 
-    builder = SheetBuilder("striver-a2z", source, catalogue)
+    builder = SheetBuilder("striver-a2z", source, catalogue, access_rules, reviews)
     visited = set()
 
     def descend(index, groups):
@@ -240,10 +261,14 @@ def main():
     parser.add_argument("--raw", type=Path, default=Path("data/raw/sheets"))
     parser.add_argument("--manifest", type=Path, default=Path("data/sheet-sources.json"))
     parser.add_argument("--catalogue", type=Path, default=Path("data/leetcode-catalogue.json"))
+    parser.add_argument("--access-rules", type=Path, default=Path("data/access-rules.json"))
+    parser.add_argument("--reviews", type=Path, default=Path("data/source-reviews.json"))
     parser.add_argument("--output", type=Path, default=Path("data/sheets"))
     args = parser.parse_args()
     sources = json.loads(args.manifest.read_text(encoding="utf-8"))
     catalogue = json.loads(args.catalogue.read_text(encoding="utf-8"))
+    access_rules = json.loads(args.access_rules.read_text(encoding="utf-8"))
+    reviews = json.loads(args.reviews.read_text(encoding="utf-8"))
     outputs = []
     for kind, source in sources.items():
         files = {}
@@ -259,7 +284,7 @@ def main():
                 raise ValueError(f"source checksum mismatch: {entry['path']}")
             files[entry["path"]] = raw
         importer = {"striver": import_striver, "babbar": import_babbar, "cp": import_cp}[kind]
-        result = importer(files if kind == "cp" else next(iter(files.values())), source, catalogue)
+        result = importer(files if kind == "cp" else next(iter(files.values())), source, catalogue, access_rules, reviews)
         outputs.append(result)
     args.output.mkdir(parents=True, exist_ok=True)
     for result in outputs:

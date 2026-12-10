@@ -7,7 +7,7 @@ grouping. They are source snapshots, not a claim that the named sheets never cha
 | Sheet | Source entries | Practice entries | Unique problems | Other entries |
 | --- | ---: | ---: | ---: | --- |
 | Striver A2Z public syllabus | 511 | 453 | 437 | 42 lessons, 16 contests |
-| Love Babbar community snapshot | 448 | 445 | 417 | 3 theory questions |
+| Love Babbar community snapshot | 448 | 444 | 416 | 3 theory questions, 1 code link |
 | Competitive-programming roadmap | 790 | 790 | 709 | Ten ordered tiers |
 
 ## Sources and interpretation
@@ -23,8 +23,8 @@ the import even after the live page changes. No separate dataset license was
 identified; only metadata/source links are normalized, without problem statements.
 
 288 practice memberships resolve to numeric LeetCode IDs through the existing
-catalogue, one has only a LeetCode slug, and 164 use their official takeUforward
-item IDs. Those official-item records link to the source syllabus, not to an
+catalogue, one more resolves through a reviewed LeetCode rename (`implement-strstr`
+is problem 28), and 164 use their official takeUforward item IDs. Those official-item records link to the source syllabus, not to an
 invented direct exercise URL. Their alternate-platform equivalence is unreviewed.
 
 **Love Babbar:** the structured `450DSA.json` from
@@ -35,6 +35,21 @@ not 450**, across 15 topic groups. Three rows have no exercise URL and are kept
 as theory items. This is explicitly a community snapshot, not a verified
 first-party export or proof of complete 450-question coverage. No repository
 license was identified. We import titles, groups and links only, not solutions.
+
+*Cross-check (2026-12-10).* GeeksforGeeks' independent copy,
+https://www.geeksforgeeks.org/dsa-sheet-by-love-babbar/, has 445 rows in the same
+15 topics. Compared section by section and row by row, it matches this snapshot
+in order except that it lacks three rows we keep: "print all subarrays with 0
+sum" (Searching & Sorting), "Find the first non-repeating character from a
+stream" (LinkedList) and "Create a Graph (for practice)" (Graph). Neither copy
+has 450 rows, so "450" appears to be the sheet's name rather than its exact
+size. The commonly linked Google Drive PDF is only referenced by third-party
+repositories; it has not been verified as Love Babbar's own export, so
+first-party completeness remains unverified.
+
+Row 329, "Create a Graph, print it (implemented code)", links to the author's
+code on OneDrive rather than an exercise. `source-reviews.json` records it as a
+learning item; row 330 is the matching exercise.
 
 **Competitive programming:** the user-selected
 https://github.com/me-jain-anurag/competitive-programming-roadmap at commit
@@ -54,6 +69,14 @@ titles, links, tier and section names are normalized; explanatory prose is not i
   Codeforces, CSES, SPOJ, AtCoder, USACO, Yosupo and GFG problem identities.
 - Unknown LeetCode slugs are marked `slug_only`; other unknown URLs receive a
   stable URL-hash identity marked `url_only`. These are not invented numeric IDs.
+- `source-reviews.json` holds exact, evidenced corrections only: LeetCode slug
+  renames (`implement-strstr` is problem 28, marked `reviewed_alias`), slugs that
+  no longer exist (listed under each sheet's `not_found`), and source rows that
+  are not exercises.
+- Access: the LeetCode catalogue decides premium status. Otherwise a problem is
+  free only when its host is listed in `access-rules.json` (`platform_rule`);
+  anything else stays `unverified` and needs explicit approval. LeetCode is never
+  listed there. Each sheet's statistics count problems by access basis.
 - There is no fuzzy title matching or assumed equivalence between platforms.
   An imported URL is source evidence, not a live availability check.
 - Concept labels and prerequisites remain unreviewed. Topic/tier headings do
