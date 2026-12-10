@@ -88,9 +88,21 @@ export function recordCalendarFailure(supabase: SupabaseClient, userId: string, 
   });
 }
 
-/** Connecting again or disconnecting on purpose ends the "needs reconnecting" state. */
-export function clearCalendarReconnect(supabase: SupabaseClient, userId: string) {
-  return record(supabase, userId, { needs_reconnect: false });
+/**
+ * Connecting again or disconnecting on purpose ends the "needs reconnecting"
+ * state. A recorded "reconnect required" problem is cleared with it, since
+ * its advice no longer applies; other problems stay until a later success.
+ */
+export async function clearCalendarReconnect(supabase: SupabaseClient, userId: string) {
+  await record(supabase, userId, { needs_reconnect: false });
+  try {
+    const { error } = await supabase.from("integration_status")
+      .update({ last_error_at: null, last_error_operation: null, last_error_code: null, last_error_message: null })
+      .eq("user_id", userId).eq("provider", PROVIDER).eq("last_error_code", "reconnect_required");
+    if (error) log("error", "calendar.status_record_failed", { message: error.message });
+  } catch (error) {
+    log("error", "calendar.status_record_failed", errorFields(error));
+  }
 }
 
 /** Saves the pause switches; unlike recording, a failure here is reported to the user. */
