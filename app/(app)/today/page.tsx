@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { StatusBadge, PriorityBadge, EmptyState, RoutineBadge } from "@/components/status-badge";
 import { TaskActionForm } from "@/components/task-action-form";
 import { TaskTimer } from "@/components/task-timer";
+import { TaskRowStatus } from "@/components/task-row-status";
 import { EveningLogForm } from "@/components/evening-log-form";
 import { NewTaskForm } from "@/components/new-task-form";
 import { TodayCalendar } from "@/components/today-calendar";
@@ -40,6 +41,8 @@ const RECENT_REFLECTIONS_LIMIT = 7;
 
 function TaskRow({ task, activeSession }: { task: Task; activeSession: TaskSession | null }) {
   return (
+    // The timer and buttons share a just-saved status, so both update when a save returns.
+    <TaskRowStatus pageStatus={task.status}>
     <article className="card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -70,6 +73,7 @@ function TaskRow({ task, activeSession }: { task: Task; activeSession: TaskSessi
         <TaskActionForm task={task} />
       </div>
     </article>
+    </TaskRowStatus>
   );
 }
 

@@ -41,3 +41,11 @@ export interface SavedStatus {
 export function effectiveStatus(pageStatus: TaskStatus, saved: SavedStatus | null): TaskStatus {
   return saved && saved.from === pageStatus ? saved.to : pageStatus;
 }
+
+/**
+ * Whether a task row still shows its timer. Completing a task stops its timer on
+ * the server, so the timer goes once that save returns, as it does on delete.
+ */
+export function showsTimer(status: TaskStatus, deleted: boolean): boolean {
+  return !deleted && status !== "completed";
+}

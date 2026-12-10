@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { startTaskSession, stopTaskSession } from "@/lib/task-sessions/actions";
-import { runPendingAction, timerButtonLabel, type TimerPending } from "@/lib/tasks/pending-action";
+import { runPendingAction, showsTimer, timerButtonLabel, type TimerPending } from "@/lib/tasks/pending-action";
 import type { TaskSession } from "@/lib/types";
+import { useTaskRowStatus } from "@/components/task-row-status";
 
 function formatElapsed(startedAt: string, now: number): string {
   const elapsedMs = Math.max(0, now - new Date(startedAt).getTime());
@@ -21,6 +22,7 @@ export function TaskTimer({ taskId, activeSession }: { taskId: string; activeSes
   // transition would also wait for the page's re-render to stream in. Next already
   // applies that re-render in a transition of its own.
   const [pending, setPending] = useState<TimerPending>(null);
+  const { status: rowStatus, deleted: rowDeleted } = useTaskRowStatus();
 
   useEffect(() => {
     if (!session) return;
@@ -52,6 +54,9 @@ export function TaskTimer({ taskId, activeSession }: { taskId: string; activeSes
     formData.set("session_id", session.id);
     run("stopping", () => stopTaskSession(formData), () => setSession(null), "Could not stop the timer.");
   }
+
+  // Goes as soon as a Complete or Delete save returns, not when the page's re-render arrives.
+  if (!showsTimer(rowStatus, rowDeleted)) return null;
 
   return (
     <div className="flex items-center gap-2">

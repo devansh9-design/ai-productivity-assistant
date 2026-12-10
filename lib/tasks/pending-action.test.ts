@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { effectiveStatus, runPendingAction, timerButtonLabel } from "@/lib/tasks/pending-action";
+import { effectiveStatus, runPendingAction, showsTimer, timerButtonLabel } from "@/lib/tasks/pending-action";
 
 function recorder() {
   const events: string[] = [];
@@ -62,5 +62,20 @@ describe("effectiveStatus", () => {
     expect(effectiveStatus("completed", { from: "todo", to: "completed" })).toBe("completed");
     // Changed elsewhere after the save: the page wins.
     expect(effectiveStatus("deferred", { from: "todo", to: "completed" })).toBe("deferred");
+  });
+});
+
+describe("showsTimer", () => {
+  it("shows the timer on open tasks", () => {
+    for (const status of ["todo", "in_progress", "deferred", "skipped"] as const) expect(showsTimer(status, false)).toBe(true);
+  });
+
+  it("hides it once the task is completed or deleted", () => {
+    expect(showsTimer("completed", false)).toBe(false);
+    expect(showsTimer("todo", true)).toBe(false);
+  });
+
+  it("hides it as soon as Complete is saved, before the page catches up", () => {
+    expect(showsTimer(effectiveStatus("in_progress", { from: "in_progress", to: "completed" }), false)).toBe(false);
   });
 });

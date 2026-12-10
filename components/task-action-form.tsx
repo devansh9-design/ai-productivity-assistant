@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { deleteTask, updateTaskStatus } from "@/lib/tasks/actions";
-import { effectiveStatus, runPendingAction, type SavedStatus } from "@/lib/tasks/pending-action";
+import { runPendingAction } from "@/lib/tasks/pending-action";
+import { useTaskRowStatus } from "@/components/task-row-status";
 import type { Task, TaskStatus } from "@/lib/types";
 
 type Mode = "idle" | "completing" | "skipping" | "deferring" | "deleting";
@@ -18,10 +19,8 @@ export function TaskActionForm({ task }: { task: Task }) {
   // Plain state, not useTransition: pending ends when the action returns, while a
   // transition would also wait for the page's re-render to stream in.
   const [isPending, setIsPending] = useState(false);
-  // The status just saved, shown until the re-rendered page brings the same.
-  const [saved, setSaved] = useState<SavedStatus | null>(null);
-  const [deleted, setDeleted] = useState(false);
-  const status = effectiveStatus(task.status, saved);
+  // The status just saved, shared with the row's timer until the re-rendered page brings the same.
+  const { status, deleted, markSaved, markDeleted } = useTaskRowStatus();
   const deleteButton = useRef<HTMLButtonElement>(null);
   const confirmDeleteButton = useRef<HTMLButtonElement>(null);
   const wasDeleting = useRef(false);
@@ -48,11 +47,10 @@ export function TaskActionForm({ task }: { task: Task }) {
     if (extra) {
       for (const [key, value] of Object.entries(extra)) formData.set(key, value);
     }
-    const from = task.status;
     void runPendingAction(() => updateTaskStatus(formData), {
       setPending: setIsPending,
       onSuccess: () => {
-        setSaved({ from, to: nextStatus });
+        markSaved(nextStatus);
         reset();
       },
       onError: (submitError) => setError(submitError instanceof Error ? submitError.message : "Could not update the task."),
@@ -68,7 +66,7 @@ export function TaskActionForm({ task }: { task: Task }) {
       onSuccess: (result) => {
         if (result && "error" in result && result.error) setError(result.error);
         else {
-          setDeleted(true);
+          markDeleted();
           reset();
         }
       },
