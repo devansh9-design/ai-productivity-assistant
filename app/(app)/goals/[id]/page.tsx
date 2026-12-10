@@ -56,6 +56,7 @@ export default async function GoalPage({ params }: { params: Promise<{ id: strin
         {goal.weekly_hours && ` · ${goal.weekly_hours} h a week`}
       </p>
       {goal.description && <p className="mt-2 max-w-2xl text-sm text-slate-600">{goal.description}</p>}
+      {goal.status === "active" && <Link href={`/goals/${goal.id}/dsa`} className="mt-4 inline-block btn-secondary">Plan DSA practice</Link>}
 
       <details className="group mt-4">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:underline">

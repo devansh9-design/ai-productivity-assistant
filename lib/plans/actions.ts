@@ -21,6 +21,8 @@ import { validatePlanningProposal } from "@/lib/ai/validate-proposal";
 import type { PlanningProposal } from "@/lib/ai/proposal";
 import { errorFields, log } from "@/lib/log";
 import { materializeRoutineTasks } from "@/lib/routines/materialize";
+import { materializeDSATasks } from "@/lib/dsa/service";
+import { eligibleDSATask } from "@/lib/dsa/tasks";
 import { minutesFromHHMM } from "@/lib/time";
 import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
 import { describePlanFit, morningPolicy, weeklyTargetTaskIds } from "@/lib/checkins/morning";
@@ -63,6 +65,11 @@ export async function generateDraftPlan(formData?: FormData) {
   // Only days before today count as missed, so planning tomorrow leaves
   // today's unfinished routine sessions alone.
   await materializeRoutineTasks(supabase, planDate, day === "tomorrow" ? todayISODate : undefined);
+  // Confirmed DSA sessions become tasks too. The DSA service is optional: if it is
+  // down, the plan is still built from everything else, and the sessions arrive
+  // with the next plan or a Sync from the DSA page.
+  try { await materializeDSATasks(supabase, user.id, planDate); }
+  catch (error) { log("error", "plans.dsa_sessions_failed", errorFields(error)); }
 
   const [{ data: rules, error: rulesError }, { data: commitments, error: commitmentsError }, { data: tasks, error: tasksError }, { data: existingActivePlan }, { data: morningCheckin, error: checkinError }] = await Promise.all([
     supabase.from("availability_rules").select("*").eq("weekday", weekday),
@@ -83,7 +90,7 @@ export async function generateDraftPlan(formData?: FormData) {
 
   const availabilityRules: AvailabilityRuleInput[] = (rules ?? []).map((rule) => ({ weekday: rule.weekday, kind: rule.kind, startTime: rule.start_time, endTime: rule.end_time }));
   const fixedCommitments: FixedCommitmentInput[] = (commitments ?? []).map((c) => ({ id: c.id, date: c.commitment_date, title: c.title, startTime: c.start_time, endTime: c.end_time }));
-  const engineTasks = (tasks ?? []).map((task) => ({ id: task.id, title: task.title, status: task.status, priority: task.priority, urgency: task.urgency, impact: task.impact, mustDo: task.must_do, dueDate: task.due_date, estimatedMinutes: task.estimated_minutes, energyLevel: task.energy_level, createdAt: task.created_at }));
+  const engineTasks = (tasks ?? []).filter(task => eligibleDSATask(task, planDate)).map((task) => ({ id: task.id, title: task.title, status: task.status, priority: task.priority, urgency: task.urgency, impact: task.impact, mustDo: task.must_do, dueDate: task.due_date, estimatedMinutes: task.estimated_minutes, energyLevel: task.energy_level, createdAt: task.created_at }));
 
   // Reading the calendar needs the browser's timezone; without a calendar the
   // plan falls back to the default timezone as before.
@@ -495,7 +502,7 @@ export async function replanToday(formData: FormData) {
   const calendarEvents = calendar.kind === "events" ? calendar.events : [];
 
   const personalization = await loadPersonalization(supabase, timeZone, now);
-  const tasks: SchedulerTask[] = (tasksResult.data ?? []).map((task) => ({ id: task.id, title: task.title, status: task.status, priority: task.priority, urgency: task.urgency, impact: task.impact, mustDo: task.must_do, dueDate: task.due_date, estimatedMinutes: task.estimated_minutes, energyLevel: task.energy_level, createdAt: task.created_at }));
+  const tasks: SchedulerTask[] = (tasksResult.data ?? []).filter(task => eligibleDSATask(task, planDate)).map((task) => ({ id: task.id, title: task.title, status: task.status, priority: task.priority, urgency: task.urgency, impact: task.impact, mustDo: task.must_do, dueDate: task.due_date, estimatedMinutes: task.estimated_minutes, energyLevel: task.energy_level, createdAt: task.created_at }));
   const currentBlocks: ReplanBlock[] = (blocksResult.data ?? []).map((block) => ({ taskId: block.task_id, kind: block.kind, title: block.title, startTime: block.start_time, endTime: block.end_time, isManual: block.is_manual }));
 
   const result = buildReplan({
