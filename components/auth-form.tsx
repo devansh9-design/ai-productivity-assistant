@@ -11,14 +11,14 @@ type Notice = { tone: "error" | "info"; text: string } | null;
 
 /** Messages for the ?error= and ?notice= values other pages send here. */
 const ARRIVAL_NOTICES: Record<string, Notice> = {
-  confirmation_failed: { tone: "error", text: "That email link has expired or was already used. Sign in, or create your account again to get a new link." },
+  confirmation_failed: { tone: "error", text: "That email link has expired or was already used. Try signing in; if your email still needs confirming, you can resend the link." },
   reset_failed: { tone: "error", text: "That reset link has expired or was already used. Ask for a new one below." },
   account_deleted: { tone: "info", text: "Your account and all of its data were deleted." },
 };
 
 const HEADINGS: Record<Mode, { title: string; lead: string; submit: string }> = {
   "sign-in": { title: "Welcome back", lead: "Sign in to continue planning your day.", submit: "Sign in" },
-  "sign-up": { title: "Create your account", lead: "Start planning your work in one private place.", submit: "Create account" },
+  "sign-up": { title: "Create your account", lead: "We'll automatically email you a confirmation link. Open it to verify your email and start planning; no administrator approval is needed.", submit: "Create account" },
   forgot: { title: "Reset your password", lead: "We'll email you a link to choose a new password.", submit: "Send reset link" },
 };
 
@@ -86,7 +86,7 @@ export function AuthForm() {
 
     if (mode === "sign-up" && !result.data.session) {
       setUnconfirmedEmail(email);
-      setNotice({ tone: "info", text: "Check your email to confirm your account, then sign in." });
+      setNotice({ tone: "info", text: "Check your inbox and spam folder for your confirmation link. Open it to verify your email and continue. No administrator approval is needed." });
       return;
     }
 

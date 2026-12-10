@@ -17,7 +17,7 @@ const STATE_BADGES: Record<CalendarState | "unknown", { label: string; className
 const OAUTH_ERRORS: Record<string, string> = {
   oauth_state_mismatch: "Security validation failed. Please try again.",
   token_exchange_failed: "Could not complete authorization. Please try again.",
-  access_denied: `Access was not granted. If Google said the app is blocked or hasn't been verified, your Google account isn't on the beta list yet: email ${CONTACT_EMAIL} from it to be added.`,
+  access_denied: `Access was not granted. If Google says access is blocked, check that the Google account you selected was manually added to the tester list: email ${CONTACT_EMAIL} for help.`,
 };
 
 interface Props {
@@ -58,7 +58,7 @@ export function CalendarStatusCard({ connected, status, timeZone, oauthResult, o
 
       {!connected && (
         <p className="mt-3 rounded-lg bg-slate-50 px-4 py-2 text-sm text-slate-600">
-          Optional. While the app is in beta, Google only lets accounts on its tester list connect; others see an &ldquo;Access blocked&rdquo; page from Google. To join, email <a href={`mailto:${CONTACT_EMAIL}?subject=Google%20Calendar%20beta`} className="font-medium text-indigo-700 hover:text-indigo-900">{CONTACT_EMAIL}</a> from the Google account you want to connect. Everything else works without it.
+          Optional. Google Calendar access is approved manually during beta. Email <a href={`mailto:${CONTACT_EMAIL}?subject=Google%20Calendar%20beta`} className="font-medium text-indigo-700 hover:text-indigo-900">{CONTACT_EMAIL}</a> from the Google account you want to connect, and wait until you are told it has been added to the tester list before selecting Connect. Verifying your app email does not add you to this list. Everything else works without Calendar.
         </p>
       )}
       {oauthResult === "connected" && (
