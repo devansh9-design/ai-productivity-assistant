@@ -141,6 +141,29 @@ describe("confirmPlan publication state machine", () => {
     expect(plannerModule.updatePlannerEvent).not.toHaveBeenCalled();
   });
 
+  it("publishes a plan for tomorrow on tomorrow's date, the evening before (issue #16)", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-07T17:00:00Z")); // 22:30 on 7 Oct in Kolkata
+    try {
+      const tomorrowPlan = { ...plan("publishing"), plan_date: "2026-10-08" };
+      const db = makeDb({ currentPlan: tomorrowPlan, mappings: [] });
+      vi.spyOn(serviceRoleModule, "createServiceRoleClient").mockReturnValue(db.serviceRole as never);
+
+      expect(await confirmPlan(confirmationForm())).toBeUndefined();
+
+      expect(plannerModule.createPlannerEvent).toHaveBeenCalledTimes(2);
+      for (const [, , input] of vi.mocked(plannerModule.createPlannerEvent).mock.calls) {
+        expect(input).toMatchObject({ planDate: "2026-10-08", timeZone: "Asia/Kolkata" });
+      }
+      // Earlier AI Planner mappings are looked up for tomorrow's plans only, so today's events stay.
+      const dailyPlansQuery = db.serviceRole.from.mock.results.find((result) => result.value?.select)?.value.select.mock.results[0].value;
+      expect(dailyPlansQuery.eq).toHaveBeenCalledWith("plan_date", "2026-10-08");
+      expect(db.rpcCalls).toEqual(["begin_daily_plan_publication", "complete_daily_plan_publication"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("marks publication_failed when Google fails before creating an event", async () => {
     const db = makeDb({ mappings: [] });
     vi.spyOn(serviceRoleModule, "createServiceRoleClient").mockReturnValue(db.serviceRole as never);
