@@ -42,7 +42,7 @@ failure to fit work is not a mathematical proof that no arrangement exists.
 | Option | Imported snapshot | Scheduling policy | Known limitation |
 | --- | --- | --- | --- |
 | Striver A2Z | 511 memberships: 453 practice, 42 lessons, 16 contests; 437 unique practice identities | Preserve public syllabus order and grouping | Current public syllabus, not the older 455-question edition; lessons/contests retained but not scheduled |
-| Love Babbar | 448 community-source memberships: 445 practice, 3 theory; 417 unique practice identities | Preserve topic and source order | Incomplete relative to the advertised 450; first-party completeness unverified |
+| Love Babbar | 448 community-source memberships: 444 practice, 3 theory, 1 code link; 416 unique practice identities | Preserve topic and source order | Matches GeeksforGeeks' independent 445-row copy apart from 3 extra rows; no 450-row copy found; first-party completeness unverified |
 | User-selected CP roadmap | 790 memberships across ten tiers; 709 unique identities | Preserve tier and section progression | Community competitive-programming roadmap, not an official ACM syllabus |
 | Custom LeetCode | 3,511 historical metadata records; 711 premium; 71 topic labels | Curated concept coverage, prerequisites and seeded tie-breaking | April 2025 snapshot; 123 reviewed concept mappings in 27 families, 58 more awaiting review, 10 recorded gaps |
 
@@ -249,7 +249,17 @@ and the event loop's internal loopback socket.
    problem/prerequisite mappings beyond the 12 starter problems. Record confidence,
    provenance and gaps. Done when supported targets have explicit reviewed coverage
    and unsupported targets remain visible rather than inferred from topic tags.
-3. **Resolve source gaps.** Verify Babbar against a first-party export; review
+3. **Mostly done (2026-12-10), first-party check pending: resolve source gaps.**
+   Babbar matches GeeksforGeeks' independent copy row for row apart from three
+   extra rows; no 450-row copy exists in either. A reviewed free-host list
+   (`access-rules.json`) settles access for every Babbar and Striver problem, and
+   `source-reviews.json` records the `implement-strstr` rename, two LeetCode slugs
+   in the CP roadmap that no longer exist, and one Babbar code link that is not an
+   exercise. Re-importing the pinned sources reproduces all three sheets exactly,
+   with membership and order unchanged. Remaining: a verified first-party Babbar
+   export, a decision on the two dead CP links, and the 150 Babbar article-only
+   links (no cross-platform aliases are inferred). See `data/SHEETS.md`.
+   Original brief: Verify Babbar against a first-party export; review
    unknown slugs, URL-only identities, access flags and alternate-platform aliases.
    Done when the declared snapshot completeness and resolution status are accurate
    and import regeneration preserves membership/order.

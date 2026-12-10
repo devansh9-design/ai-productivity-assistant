@@ -1,0 +1,25 @@
+{
+  "version": "access-rules-v1",
+  "reviewed_at": "2026-12-10",
+  "policy": "A sheet problem that is not in the LeetCode catalogue is marked free only when its link is on one of these hosts, whose problems and articles are publicly readable without a paid plan. Hosts not listed stay unverified and need explicit approval before planning. LeetCode is never listed: premium status comes only from the catalogue.",
+  "free_hosts": {
+    "geeksforgeeks.org": "Practice problems and articles are free to read and submit.",
+    "practice.geeksforgeeks.org": "Same platform; older practice links redirect to geeksforgeeks.org.",
+    "spoj.com": "Free online judge.",
+    "hackerearth.com": "Practice problems are free with an account.",
+    "hackerrank.com": "Challenges are free with an account.",
+    "codeforces.com": "Free online judge.",
+    "cses.fi": "Free problem set.",
+    "atcoder.jp": "Free online judge.",
+    "usaco.org": "Free training problems.",
+    "judge.yosupo.jp": "Free library checker judge.",
+    "oj.uz": "Free archive judge.",
+    "dmoj.ca": "Free online judge.",
+    "takeuforward.org": "Striver's public syllabus page.",
+    "programiz.com": "Free tutorial article.",
+    "tutorialspoint.com": "Free tutorial article.",
+    "baeldung.com": "Free tutorial article.",
+    "techiedelight.com": "Free tutorial article.",
+    "theoryofprogramming.com": "Free tutorial article."
+  }
+}

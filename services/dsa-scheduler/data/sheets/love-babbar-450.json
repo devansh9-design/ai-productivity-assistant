@@ -19,18 +19,25 @@
   },
   "statistics": {
     "entry_count": 448,
-    "unique_problem_count": 417,
+    "unique_problem_count": 416,
     "repeated_problem_entries": 28,
     "kinds": {
-      "practice": 445,
-      "learning": 3
+      "practice": 444,
+      "learning": 4
     },
     "identity_resolution": {
-      "url_only": 151,
+      "url_only": 150,
       "platform_id": 294,
-      "not_a_problem": 3
+      "not_a_problem": 4
+    },
+    "access": {
+      "platform_rule": 395,
+      "catalogue": 21
     }
   },
+  "access_rules": "access-rules-v1",
+  "source_reviews": "source-reviews-v1",
+  "not_found": [],
   "entries": [
     {
       "entry_id": "love-babbar-450:1",
@@ -4304,10 +4311,10 @@
       "group_path": [
         "Graph"
       ],
-      "kind": "practice",
+      "kind": "learning",
       "source_url": "https://1drv.ms/t/s!AqTOHFO77CqEiRua06v1PATyiFg5",
-      "problem_id": "url:77ad763e106b09f8b6ec00ae05d28963d3dcd6cf6393306b101a9d6f610ec69e",
-      "identity_resolution": "url_only"
+      "problem_id": null,
+      "identity_resolution": "not_a_problem"
     },
     {
       "entry_id": "love-babbar-450:330",
@@ -5862,7 +5869,8 @@
       "id": "url:e0d3ccd7c04892f6c07be8012200a8559389953cc9d49d014c872b5911113617",
       "title": "Reverse the array",
       "url": "https://geeksforgeeks.org/write-a-program-to-reverse-an-array-or-string",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -5870,7 +5878,8 @@
       "id": "url:ac3946561f38e98bfbd9fa9fb69461785ce5d5bf0aa4fb24df77e8834b89879b",
       "title": "Find the maximum and minimum element in an array",
       "url": "https://geeksforgeeks.org/maximum-and-minimum-in-an-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -5878,7 +5887,8 @@
       "id": "geeksforgeeks:kth-smallest-element",
       "title": "Find the \"Kth\" max and min element of an array",
       "url": "https://practice.geeksforgeeks.org/problems/kth-smallest-element/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5886,7 +5896,8 @@
       "id": "geeksforgeeks:sort-an-array-of-0s-1s-and-2s",
       "title": "Given an array which consists of only 0, 1 and 2. Sort the array without using any sorting algo",
       "url": "https://practice.geeksforgeeks.org/problems/sort-an-array-of-0s-1s-and-2s/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5894,7 +5905,8 @@
       "id": "url:3a5ab613c86063ac29a0b3ad8bce02252c1be7f78c3e4278bb6e56b5920b1e14",
       "title": "Move all the negative elements to one side of the array",
       "url": "https://geeksforgeeks.org/move-negative-numbers-beginning-positive-end-constant-extra-space",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -5902,7 +5914,8 @@
       "id": "geeksforgeeks:union-of-two-arrays",
       "title": "Find the Union and Intersection of the two sorted arrays.",
       "url": "https://practice.geeksforgeeks.org/problems/union-of-two-arrays/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5910,7 +5923,8 @@
       "id": "geeksforgeeks:cyclically-rotate-an-array-by-one",
       "title": "Write a program to cyclically rotate an array by one.",
       "url": "https://practice.geeksforgeeks.org/problems/cyclically-rotate-an-array-by-one/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5918,7 +5932,8 @@
       "id": "geeksforgeeks:kadanes-algorithm",
       "title": "find Largest sum contiguous Subarray [V. IMP]",
       "url": "https://practice.geeksforgeeks.org/problems/kadanes-algorithm/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5926,7 +5941,8 @@
       "id": "geeksforgeeks:minimize-the-heights3351",
       "title": "Minimise the maximum difference between heights [V.IMP]",
       "url": "https://practice.geeksforgeeks.org/problems/minimize-the-heights3351/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5934,7 +5950,8 @@
       "id": "geeksforgeeks:minimum-number-of-jumps",
       "title": "Minimum no. of Jumps to reach end of an array",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-number-of-jumps/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5943,6 +5960,7 @@
       "title": "Find the Duplicate Number",
       "url": "https://leetcode.com/problems/find-the-duplicate-number/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5950,7 +5968,8 @@
       "id": "geeksforgeeks:merge-two-sorted-arrays5135",
       "title": "Merge 2 sorted arrays without using Extra space.",
       "url": "https://practice.geeksforgeeks.org/problems/merge-two-sorted-arrays5135/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5959,6 +5978,7 @@
       "title": "Merge Intervals",
       "url": "https://leetcode.com/problems/merge-intervals/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5967,6 +5987,7 @@
       "title": "Next Permutation",
       "url": "https://leetcode.com/problems/next-permutation/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5974,7 +5995,8 @@
       "id": "geeksforgeeks:inversion-of-array",
       "title": "Count Inversion",
       "url": "https://practice.geeksforgeeks.org/problems/inversion-of-array/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5983,6 +6005,7 @@
       "title": "Best Time to Buy and Sell Stock",
       "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5990,7 +6013,8 @@
       "id": "geeksforgeeks:count-pairs-with-given-sum5022",
       "title": "find all pairs on integer array whose sum is equal to given number",
       "url": "https://practice.geeksforgeeks.org/problems/count-pairs-with-given-sum5022/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -5998,7 +6022,8 @@
       "id": "geeksforgeeks:common-elements1132",
       "title": "find common elements In 3 sorted arrays",
       "url": "https://practice.geeksforgeeks.org/problems/common-elements1132/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6006,7 +6031,8 @@
       "id": "url:83a8c069cc70e6d0b9f27b067077655ea9633862974e50a5e86d8d2907780f22",
       "title": "Rearrange the array in alternating positive and negative items with O(1) extra space",
       "url": "https://geeksforgeeks.org/rearrange-array-alternating-positive-negative-items-o1-extra-space",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6014,7 +6040,8 @@
       "id": "geeksforgeeks:subarray-with-0-sum",
       "title": "Find if there is any subarray with sum equal to 0",
       "url": "https://practice.geeksforgeeks.org/problems/subarray-with-0-sum/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6022,7 +6049,8 @@
       "id": "geeksforgeeks:factorials-of-large-numbers",
       "title": "Find factorial of a large number",
       "url": "https://practice.geeksforgeeks.org/problems/factorials-of-large-numbers/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6030,7 +6058,8 @@
       "id": "geeksforgeeks:maximum-product-subarray3604",
       "title": "find maximum product subarray",
       "url": "https://practice.geeksforgeeks.org/problems/maximum-product-subarray3604/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6038,7 +6067,8 @@
       "id": "geeksforgeeks:longest-consecutive-subsequence",
       "title": "Find longest coinsecutive subsequence",
       "url": "https://practice.geeksforgeeks.org/problems/longest-consecutive-subsequence/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6046,7 +6076,8 @@
       "id": "url:fc2b45bec8cf497a2a158a5487409df31957757d251d3b897069d2f06aedd36e",
       "title": "Given an array of size n and a number k, fin all elements that appear more than \" n/k \" times.",
       "url": "https://geeksforgeeks.org/given-an-array-of-of-size-n-finds-all-the-elements-that-appear-more-than-nk-times",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6054,7 +6085,8 @@
       "id": "url:470c2c072a606a7c35d8a5dfd6e9a901398d4333e7a273999e610153a2be9523",
       "title": "Maximum profit by buying and selling a share atmost twice",
       "url": "https://geeksforgeeks.org/maximum-profit-by-buying-and-selling-a-share-at-most-twice",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6062,7 +6094,8 @@
       "id": "geeksforgeeks:array-subset-of-another-array",
       "title": "Find whether an array is a subset of another array",
       "url": "https://practice.geeksforgeeks.org/problems/array-subset-of-another-array/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6070,7 +6103,8 @@
       "id": "geeksforgeeks:triplet-sum-in-array",
       "title": "Find the triplet that sum to a given value",
       "url": "https://practice.geeksforgeeks.org/problems/triplet-sum-in-array/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6078,7 +6112,8 @@
       "id": "geeksforgeeks:trapping-rain-water",
       "title": "Trapping Rain water problem",
       "url": "https://practice.geeksforgeeks.org/problems/trapping-rain-water/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6086,7 +6121,8 @@
       "id": "geeksforgeeks:chocolate-distribution-problem",
       "title": "Chocolate Distribution problem",
       "url": "https://practice.geeksforgeeks.org/problems/chocolate-distribution-problem/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6094,7 +6130,8 @@
       "id": "geeksforgeeks:smallest-subarray-with-sum-greater-than-x",
       "title": "Smallest Subarray with sum greater than a given value",
       "url": "https://practice.geeksforgeeks.org/problems/smallest-subarray-with-sum-greater-than-x/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6102,7 +6139,8 @@
       "id": "geeksforgeeks:three-way-partitioning",
       "title": "Three way partitioning of an array around a given value",
       "url": "https://practice.geeksforgeeks.org/problems/three-way-partitioning/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6110,7 +6148,8 @@
       "id": "geeksforgeeks:minimum-swaps-required-to-bring-all-elements-less-than-or-equal-to-k-together",
       "title": "Minimum swaps required bring elements less equal K together",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-swaps-required-to-bring-all-elements-less-than-or-equal-to-k-together/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6118,7 +6157,8 @@
       "id": "geeksforgeeks:palindromic-array",
       "title": "Minimum no. of operations required to make an array palindrome",
       "url": "https://practice.geeksforgeeks.org/problems/palindromic-array/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6126,7 +6166,8 @@
       "id": "geeksforgeeks:find-the-median0527",
       "title": "Median of 2 sorted arrays of equal size",
       "url": "https://practice.geeksforgeeks.org/problems/find-the-median0527/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6134,7 +6175,8 @@
       "id": "url:8eb0b7487a5f9f5f9c615445ee8c56b490457b45b764a04c1661cb347fb76ffa",
       "title": "Median of 2 sorted arrays of different size",
       "url": "https://geeksforgeeks.org/median-of-two-sorted-arrays-of-different-sizes",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6142,7 +6184,8 @@
       "id": "geeksforgeeks:spirally-traversing-a-matrix",
       "title": "Spiral traversal on a Matrix",
       "url": "https://practice.geeksforgeeks.org/problems/spirally-traversing-a-matrix/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6151,6 +6194,7 @@
       "title": "Search a 2D Matrix",
       "url": "https://leetcode.com/problems/search-a-2d-matrix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6158,7 +6202,8 @@
       "id": "geeksforgeeks:median-in-a-row-wise-sorted-matrix1527",
       "title": "Find median in a row wise sorted matrix",
       "url": "https://practice.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6166,7 +6211,8 @@
       "id": "geeksforgeeks:row-with-max-1s0023",
       "title": "Find row with maximum no. of 1's",
       "url": "https://practice.geeksforgeeks.org/problems/row-with-max-1s0023/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6174,7 +6220,8 @@
       "id": "geeksforgeeks:sorted-matrix",
       "title": "Print elements in sorted order using row-column wise sorted matrix",
       "url": "https://practice.geeksforgeeks.org/problems/sorted-matrix/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6182,7 +6229,8 @@
       "id": "geeksforgeeks:max-rectangle",
       "title": "Maximum size rectangle",
       "url": "https://practice.geeksforgeeks.org/problems/max-rectangle/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6190,7 +6238,8 @@
       "id": "url:e6ab634179a0b697af8b7934b57cc217d0aaf1171e52bd13ad42ba1f75b5fb00",
       "title": "Find a specific pair in matrix",
       "url": "https://geeksforgeeks.org/find-a-specific-pair-in-matrix",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6198,7 +6247,8 @@
       "id": "url:4729d12896176f0b9f7a4b75b92ad1d4595b62ac6ba49b86ad89873472a475c7",
       "title": "Rotate matrix by 90 degrees",
       "url": "https://geeksforgeeks.org/rotate-a-matrix-by-90-degree-in-clockwise-direction-without-using-any-extra-space",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6206,7 +6256,8 @@
       "id": "geeksforgeeks:kth-element-in-matrix",
       "title": "Kth smallest element in a row-cpumn wise sorted matrix",
       "url": "https://practice.geeksforgeeks.org/problems/kth-element-in-matrix/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6214,7 +6265,8 @@
       "id": "url:92cf4d38e9afc6bb9b16e900f6513c153c4ea96d26029c7116fe3f24e3a94991",
       "title": "Common elements in all rows of a given matrix",
       "url": "https://geeksforgeeks.org/common-elements-in-all-rows-of-a-given-matrix",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6223,6 +6275,7 @@
       "title": "Reverse String",
       "url": "https://leetcode.com/problems/reverse-string/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6230,7 +6283,8 @@
       "id": "geeksforgeeks:palindrome-string0817",
       "title": "Check whether a String is Palindrome or not",
       "url": "https://practice.geeksforgeeks.org/problems/palindrome-string0817/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6238,7 +6292,8 @@
       "id": "url:b439bdd8909cdf88044eafefae0f27b532be933c8fd46af060140db47ea17391",
       "title": "Find Duplicate characters in a string",
       "url": "https://geeksforgeeks.org/print-all-the-duplicates-in-the-input-string",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6246,7 +6301,8 @@
       "id": "url:80c0f081384a54145d35be5e9de30ab6a7969e7d87afc5ded4095358e0754704",
       "title": "Write a Code to check whether one string is a rotation of another",
       "url": "https://geeksforgeeks.org/a-program-to-check-if-strings-are-rotations-of-each-other",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6254,7 +6310,8 @@
       "id": "url:476cd7c449276988973568f1d579fcaf9013970dd40793259c30d2ee5c39b994",
       "title": "Write a Program to check whether a string is a valid shuffle of two strings or not",
       "url": "https://programiz.com/java-programming/examples/check-valid-shuffle-of-strings",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6263,6 +6320,7 @@
       "title": "Count and Say",
       "url": "https://leetcode.com/problems/count-and-say/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6270,7 +6328,8 @@
       "id": "geeksforgeeks:longest-palindrome-in-a-string",
       "title": "Write a program to find the longest Palindrome in a string.[ Longest palindromic Substring]",
       "url": "https://practice.geeksforgeeks.org/problems/longest-palindrome-in-a-string/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6278,7 +6337,8 @@
       "id": "geeksforgeeks:longest-repeating-subsequence",
       "title": "Find Longest Recurring Subsequence in String",
       "url": "https://practice.geeksforgeeks.org/problems/longest-repeating-subsequence/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6286,7 +6346,8 @@
       "id": "url:16f6595b4a92ad9d59c504f8f4abfc84e1546d1b45c37818ac04ce61004a22b0",
       "title": "Print all Subsequences of a string.",
       "url": "https://geeksforgeeks.org/print-subsequences-string",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6294,7 +6355,8 @@
       "id": "geeksforgeeks:permutations-of-a-given-string",
       "title": "Print all the permutations of the given string",
       "url": "https://practice.geeksforgeeks.org/problems/permutations-of-a-given-string/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6302,7 +6364,8 @@
       "id": "url:15c88c20c92ddec95c16db6e2f20cbb5670870d751a2067dfcb7d61773c83bf6",
       "title": "Split the Binary string into two substring with equal 0’s and 1’s",
       "url": "https://geeksforgeeks.org/split-the-binary-string-into-substrings-with-equal-number-of-0s-and-1s",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6310,7 +6373,8 @@
       "id": "geeksforgeeks:word-wrap",
       "title": "Word Wrap Problem [VERY IMP].",
       "url": "https://practice.geeksforgeeks.org/problems/word-wrap/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6318,7 +6382,8 @@
       "id": "geeksforgeeks:edit-distance3702",
       "title": "EDIT Distance [Very Imp]",
       "url": "https://practice.geeksforgeeks.org/problems/edit-distance3702/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6326,7 +6391,8 @@
       "id": "geeksforgeeks:next-permutation",
       "title": "Find next greater number with same set of digits. [Very Very IMP]",
       "url": "https://practice.geeksforgeeks.org/problems/next-permutation/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6334,7 +6400,8 @@
       "id": "geeksforgeeks:parenthesis-checker",
       "title": "Balanced Parenthesis problem.[Imp]",
       "url": "https://practice.geeksforgeeks.org/problems/parenthesis-checker/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6342,7 +6409,8 @@
       "id": "geeksforgeeks:word-break",
       "title": "Word break Problem[ Very Imp]",
       "url": "https://practice.geeksforgeeks.org/problems/word-break/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6350,7 +6418,8 @@
       "id": "url:0aec05722e1663ce8bc09d5672d26295820c7354bf0641009aa1ffdf92274a95",
       "title": "Rabin Karp Algo",
       "url": "https://geeksforgeeks.org/rabin-karp-algorithm-for-pattern-searching",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6358,7 +6427,8 @@
       "id": "geeksforgeeks:longest-prefix-suffix2527",
       "title": "KMP Algo",
       "url": "https://practice.geeksforgeeks.org/problems/longest-prefix-suffix2527/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6366,7 +6436,8 @@
       "id": "geeksforgeeks:convert-a-sentence-into-its-equivalent-mobile-numeric-keypad-sequence0547",
       "title": "Convert a Sentence into its equivalent mobile numeric keypad sequence.",
       "url": "https://practice.geeksforgeeks.org/problems/convert-a-sentence-into-its-equivalent-mobile-numeric-keypad-sequence0547/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6374,7 +6445,8 @@
       "id": "geeksforgeeks:count-the-reversals",
       "title": "Minimum number of bracket reversals needed to make an expression balanced.",
       "url": "https://practice.geeksforgeeks.org/problems/count-the-reversals/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6382,7 +6454,8 @@
       "id": "geeksforgeeks:count-palindromic-subsequences",
       "title": "Count All Palindromic Subsequence in a given String.",
       "url": "https://practice.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6390,7 +6463,8 @@
       "id": "geeksforgeeks:count-occurences-of-a-given-word-in-a-2-d-array",
       "title": "Count of number of given string in 2D character array",
       "url": "https://practice.geeksforgeeks.org/problems/count-occurences-of-a-given-word-in-a-2-d-array/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6398,7 +6472,8 @@
       "id": "geeksforgeeks:find-the-string-in-grid",
       "title": "Search a Word in a 2D Grid of characters.",
       "url": "https://practice.geeksforgeeks.org/problems/find-the-string-in-grid/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6406,7 +6481,8 @@
       "id": "url:15c50fffb3f1b37b6749cceaa265c2820ef4c329f009fcb07159c940c03018cc",
       "title": "Boyer Moore Algorithm for Pattern Searching.",
       "url": "https://geeksforgeeks.org/boyer-moore-algorithm-for-pattern-searching",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6414,7 +6490,8 @@
       "id": "geeksforgeeks:roman-number-to-integer",
       "title": "Converting Roman Numerals to Decimal",
       "url": "https://practice.geeksforgeeks.org/problems/roman-number-to-integer/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6423,6 +6500,7 @@
       "title": "Longest Common Prefix",
       "url": "https://leetcode.com/problems/longest-common-prefix/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6430,7 +6508,8 @@
       "id": "geeksforgeeks:min-number-of-flips",
       "title": "Number of flips to make binary string alternate",
       "url": "https://practice.geeksforgeeks.org/problems/min-number-of-flips/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6438,7 +6517,8 @@
       "id": "geeksforgeeks:second-most-repeated-string-in-a-sequence",
       "title": "Find the first repeated word in string.",
       "url": "https://practice.geeksforgeeks.org/problems/second-most-repeated-string-in-a-sequence/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6446,7 +6526,8 @@
       "id": "geeksforgeeks:minimum-swaps-for-bracket-balancing",
       "title": "Minimum number of swaps for bracket balancing.",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-swaps-for-bracket-balancing/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6454,7 +6535,8 @@
       "id": "geeksforgeeks:longest-common-subsequence",
       "title": "Find the longest common subsequence between two strings.",
       "url": "https://practice.geeksforgeeks.org/problems/longest-common-subsequence/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6462,7 +6544,8 @@
       "id": "geeksforgeeks:generate-ip-addresses",
       "title": "Program to generate all possible valid IP addresses from given  string.",
       "url": "https://practice.geeksforgeeks.org/problems/generate-ip-addresses/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6470,7 +6553,8 @@
       "id": "geeksforgeeks:smallest-distant-window",
       "title": "Write a program to find the smallest window that contains all characters of string itself.",
       "url": "https://practice.geeksforgeeks.org/problems/smallest-distant-window/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6478,7 +6562,8 @@
       "id": "geeksforgeeks:rearrange-characters",
       "title": "Rearrange characters in a string such that no two adjacent are same",
       "url": "https://practice.geeksforgeeks.org/problems/rearrange-characters/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6486,7 +6571,8 @@
       "id": "url:7efb99928f6b857b1599b3471d13a6b975045bc1e6e19e64d8c4ae0febbb3ce0",
       "title": "Minimum characters to be added at front to make string palindrome",
       "url": "https://geeksforgeeks.org/minimum-characters-added-front-make-string-palindrome",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6494,7 +6580,8 @@
       "id": "geeksforgeeks:k-anagrams-1",
       "title": "Given a sequence of words, print all anagrams together",
       "url": "https://practice.geeksforgeeks.org/problems/k-anagrams-1/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6502,7 +6589,8 @@
       "id": "geeksforgeeks:smallest-window-in-a-string-containing-all-the-characters-of-another-string",
       "title": "Find the smallest window in a string containing all characters of another string",
       "url": "https://practice.geeksforgeeks.org/problems/smallest-window-in-a-string-containing-all-the-characters-of-another-string/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6510,7 +6598,8 @@
       "id": "geeksforgeeks:consecutive-elements",
       "title": "Recursively remove all adjacent duplicates",
       "url": "https://practice.geeksforgeeks.org/problems/consecutive-elements/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6518,7 +6607,8 @@
       "id": "geeksforgeeks:wildcard-string-matching",
       "title": "String matching where one string contains wildcard characters",
       "url": "https://practice.geeksforgeeks.org/problems/wildcard-string-matching/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6526,7 +6616,8 @@
       "id": "url:cd523b82411c0a0be8efffa43aa4bbee3d8e384dee31fcdaddfddb7812f463f7",
       "title": "Function to find Number of customers who could not get a computer",
       "url": "https://geeksforgeeks.org/function-to-find-number-of-customers-who-could-not-get-a-computer",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6534,7 +6625,8 @@
       "id": "url:fb62843e0b8636fb183f15d2e0ce6deae76bee5ad1a7a1bf159cd2e9e825c892",
       "title": "Transform One String to Another using Minimum Number of Given Operation",
       "url": "https://geeksforgeeks.org/transform-one-string-to-another-using-minimum-number-of-given-operation",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6542,7 +6634,8 @@
       "id": "geeksforgeeks:isomorphic-strings",
       "title": "Check if two given strings are isomorphic to each other",
       "url": "https://practice.geeksforgeeks.org/problems/isomorphic-strings/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6550,7 +6643,8 @@
       "id": "url:90120169f7a088d8e34f068d25712960f9a7274b425d29d4c5f77c8fcde92dd6",
       "title": "Recursively print all sentences that can be formed from list of word lists",
       "url": "https://geeksforgeeks.org/recursively-print-all-sentences-that-can-be-formed-from-list-of-word-lists",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6558,7 +6652,8 @@
       "id": "geeksforgeeks:first-and-last-occurrences-of-x",
       "title": "Find first and last positions of an element in a sorted array",
       "url": "https://practice.geeksforgeeks.org/problems/first-and-last-occurrences-of-x/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6566,7 +6661,8 @@
       "id": "geeksforgeeks:value-equal-to-index-value1330",
       "title": "Find a Fixed Point (Value equal to index) in a given array",
       "url": "https://practice.geeksforgeeks.org/problems/value-equal-to-index-value1330/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6575,6 +6671,7 @@
       "title": "Search in Rotated Sorted Array",
       "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6582,7 +6679,8 @@
       "id": "geeksforgeeks:square-root",
       "title": "square root of an integer",
       "url": "https://practice.geeksforgeeks.org/problems/square-root/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6590,7 +6688,8 @@
       "id": "geeksforgeeks:middle-of-three2926",
       "title": "Maximum and minimum of an array using minimum number of comparisons",
       "url": "https://practice.geeksforgeeks.org/problems/middle-of-three2926/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6598,7 +6697,8 @@
       "id": "url:2f80431ad509f7162cfbe740c9c099a8865e6fb9d451b24676f564988fd4885f",
       "title": "Optimum location of point to minimize total distance",
       "url": "https://geeksforgeeks.org/optimum-location-point-minimize-total-distance",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6606,7 +6706,8 @@
       "id": "geeksforgeeks:find-missing-and-repeating2512",
       "title": "Find the repeating and the missing",
       "url": "https://practice.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6614,7 +6715,8 @@
       "id": "geeksforgeeks:majority-element",
       "title": "find majority element",
       "url": "https://practice.geeksforgeeks.org/problems/majority-element/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6622,7 +6724,8 @@
       "id": "geeksforgeeks:searching-in-an-array-where-adjacent-differ-by-at-most-k0456",
       "title": "Searching in an array where adjacent differ by at most k",
       "url": "https://practice.geeksforgeeks.org/problems/searching-in-an-array-where-adjacent-differ-by-at-most-k0456/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6630,7 +6733,8 @@
       "id": "geeksforgeeks:find-pair-given-difference",
       "title": "find a pair with a given difference",
       "url": "https://practice.geeksforgeeks.org/problems/find-pair-given-difference/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6638,7 +6742,8 @@
       "id": "geeksforgeeks:find-all-four-sum-numbers",
       "title": "find four elements that sum to a given value",
       "url": "https://practice.geeksforgeeks.org/problems/find-all-four-sum-numbers/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6646,7 +6751,8 @@
       "id": "geeksforgeeks:stickler-theif",
       "title": "maximum sum such that no 2 elements are adjacent",
       "url": "https://practice.geeksforgeeks.org/problems/stickler-theif/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6654,7 +6760,8 @@
       "id": "geeksforgeeks:count-triplets-with-sum-smaller-than-x5549",
       "title": "Count triplet with sum smaller than a given value",
       "url": "https://practice.geeksforgeeks.org/problems/count-triplets-with-sum-smaller-than-x5549/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6662,7 +6769,8 @@
       "id": "geeksforgeeks:zero-sum-subarrays",
       "title": "print all subarrays with 0 sum",
       "url": "https://practice.geeksforgeeks.org/problems/zero-sum-subarrays/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6670,7 +6778,8 @@
       "id": "geeksforgeeks:product-array-puzzle",
       "title": "Product array Puzzle",
       "url": "https://practice.geeksforgeeks.org/problems/product-array-puzzle/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6678,7 +6787,8 @@
       "id": "geeksforgeeks:sort-by-set-bit-count",
       "title": "Sort array according to count of set bits",
       "url": "https://practice.geeksforgeeks.org/problems/sort-by-set-bit-count/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6686,7 +6796,8 @@
       "id": "geeksforgeeks:minimum-swaps",
       "title": "minimum no. of swaps required to sort the array",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-swaps/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6694,7 +6805,8 @@
       "id": "url:e7ee5153bd62bd61df45466da4a2034344e012d699cc8b3a769684497d06b003",
       "title": "Bishu and Soldiers",
       "url": "https://hackerearth.com/practice/algorithms/searching/binary-search/practice-problems/algorithm/bishu-and-soldiers",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6702,7 +6814,8 @@
       "id": "url:242ba1b3d1065643f186a214ebfb08cef372bff051930895131c78d92108eeb9",
       "title": "Rasta and Kheshtak",
       "url": "https://hackerearth.com/practice/algorithms/searching/binary-search/practice-problems/algorithm/rasta-and-kheshtak",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6710,7 +6823,8 @@
       "id": "url:30db6d0da869befef270d08cd7d466b76b4970e120853ecea4ead863d85b31a3",
       "title": "Kth smallest number again",
       "url": "https://hackerearth.com/practice/algorithms/searching/binary-search/practice-problems/algorithm/kth-smallest-number-again-2",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6718,7 +6832,8 @@
       "id": "url:e38269fd567238413a1f359e4579bdecabc62ed6a7c26ae27fb0035a5ddfaecc",
       "title": "Find pivot element in a sorted array",
       "url": "https://theoryofprogramming.com/2017/12/16/find-pivot-element-sorted-rotated-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6726,7 +6841,8 @@
       "id": "geeksforgeeks:k-th-element-of-two-sorted-array",
       "title": "K-th Element of Two Sorted Arrays",
       "url": "https://practice.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6734,7 +6850,8 @@
       "id": "spoj:AGGRCOW",
       "title": "Aggressive cows",
       "url": "https://spoj.com/problems/AGGRCOW",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6742,7 +6859,8 @@
       "id": "geeksforgeeks:allocate-minimum-number-of-pages",
       "title": "Book Allocation Problem",
       "url": "https://practice.geeksforgeeks.org/problems/allocate-minimum-number-of-pages/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6750,7 +6868,8 @@
       "id": "spoj:EKO",
       "title": "EKOSPOJ:",
       "url": "https://spoj.com/problems/EKO",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6758,7 +6877,8 @@
       "id": "url:faf9b2a9961abe3e783b32b6b6e1157b75299c59d2e6464df8b0350e5eaba498",
       "title": "Job Scheduling Algo",
       "url": "https://geeksforgeeks.org/weighted-job-scheduling-log-n-time",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6766,7 +6886,8 @@
       "id": "geeksforgeeks:arithmetic-number",
       "title": "Missing Number in AP",
       "url": "https://practice.geeksforgeeks.org/problems/arithmetic-number/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6774,7 +6895,8 @@
       "id": "geeksforgeeks:smallest-factorial-number5929",
       "title": "Smallest number with atleastn trailing zeroes infactorial",
       "url": "https://practice.geeksforgeeks.org/problems/smallest-factorial-number5929/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6782,7 +6904,8 @@
       "id": "spoj:PRATA",
       "title": "ROTI-Prata SPOJ",
       "url": "https://spoj.com/problems/PRATA",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6790,7 +6913,8 @@
       "id": "spoj:ANARC05B",
       "title": "DoubleHelix SPOJ",
       "url": "https://spoj.com/problems/ANARC05B",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6798,7 +6922,8 @@
       "id": "spoj:SUBSUMS",
       "title": "Subset Sums",
       "url": "https://spoj.com/problems/SUBSUMS",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6806,7 +6931,8 @@
       "id": "url:8c728a58fd89b042ee694a5b3223f3d8fe93bfca2a16be926255efab6d2d54f8",
       "title": "Implement Merge-sort in-place",
       "url": "https://geeksforgeeks.org/in-place-merge-sort",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6814,7 +6940,8 @@
       "id": "url:5e559da9a66d8292fb59034479bafd2593e7df5c725e510f4249e18deb90604d",
       "title": "Partitioning and Sorting Arrays with Many Repeated Entries",
       "url": "https://baeldung.com/java-sorting-arrays-with-repeated-entries",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6822,7 +6949,8 @@
       "id": "url:f6d06c18a41fceebb6ff99e2c24e2d92ca796675bcd870a7e1ba1e5a5ef65be0",
       "title": "Write a Program to reverse the Linked List. (Both Iterative and recursive)",
       "url": "https://geeksforgeeks.org/reverse-a-linked-list",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6830,7 +6958,8 @@
       "id": "geeksforgeeks:reverse-a-linked-list-in-groups-of-given-size",
       "title": "Reverse a Linked List in group of Given Size. [Very Imp]",
       "url": "https://practice.geeksforgeeks.org/problems/reverse-a-linked-list-in-groups-of-given-size/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6838,7 +6967,8 @@
       "id": "geeksforgeeks:detect-loop-in-linked-list",
       "title": "Write a program to Detect loop in a linked list.",
       "url": "https://practice.geeksforgeeks.org/problems/detect-loop-in-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6846,7 +6976,8 @@
       "id": "geeksforgeeks:remove-loop-in-linked-list",
       "title": "Write a program to Delete loop in a linked list.",
       "url": "https://practice.geeksforgeeks.org/problems/remove-loop-in-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6854,7 +6985,8 @@
       "id": "url:4dacaea10113045d701f5b9dcc0fde4164e9ba7415e87b6d3747c8b51ccab436",
       "title": "Find the starting point of the loop.",
       "url": "https://geeksforgeeks.org/find-first-node-of-loop-in-a-linked-list",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6862,7 +6994,8 @@
       "id": "geeksforgeeks:remove-duplicate-element-from-sorted-linked-list",
       "title": "Remove Duplicates in a sorted Linked List.",
       "url": "https://practice.geeksforgeeks.org/problems/remove-duplicate-element-from-sorted-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6870,7 +7003,8 @@
       "id": "geeksforgeeks:remove-duplicates-from-an-unsorted-linked-list",
       "title": "Remove Duplicates in a Un-sorted Linked List.",
       "url": "https://practice.geeksforgeeks.org/problems/remove-duplicates-from-an-unsorted-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6878,7 +7012,8 @@
       "id": "url:9e7c9244c0e669316317989fb56e93e83fd098567ad7bd910dc936ebb07dba4f",
       "title": "Write a Program to Move the last element to Front in a Linked List.",
       "url": "https://geeksforgeeks.org/move-last-element-to-front-of-a-given-linked-list",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6886,7 +7021,8 @@
       "id": "geeksforgeeks:add-1-to-a-number-represented-as-linked-list",
       "title": "Add “1” to a number represented as a Linked List.",
       "url": "https://practice.geeksforgeeks.org/problems/add-1-to-a-number-represented-as-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6894,7 +7030,8 @@
       "id": "geeksforgeeks:add-two-numbers-represented-by-linked-lists",
       "title": "Add two numbers represented by linked lists.",
       "url": "https://practice.geeksforgeeks.org/problems/add-two-numbers-represented-by-linked-lists/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6902,7 +7039,8 @@
       "id": "geeksforgeeks:intersection-of-two-sorted-linked-lists",
       "title": "Intersection of two Sorted Linked List.",
       "url": "https://practice.geeksforgeeks.org/problems/intersection-of-two-sorted-linked-lists/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6910,7 +7048,8 @@
       "id": "geeksforgeeks:intersection-point-in-y-shapped-linked-lists",
       "title": "Intersection Point of two Linked Lists.",
       "url": "https://practice.geeksforgeeks.org/problems/intersection-point-in-y-shapped-linked-lists/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6918,7 +7057,8 @@
       "id": "geeksforgeeks:sort-a-linked-list",
       "title": "Merge Sort For Linked lists.[Very Important]",
       "url": "https://practice.geeksforgeeks.org/problems/sort-a-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6926,7 +7066,8 @@
       "id": "geeksforgeeks:quick-sort-on-linked-list",
       "title": "Quicksort for Linked Lists.[Very Important]",
       "url": "https://practice.geeksforgeeks.org/problems/quick-sort-on-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6935,6 +7076,7 @@
       "title": "Middle of the Linked List",
       "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6942,7 +7084,8 @@
       "id": "geeksforgeeks:circular-linked-list",
       "title": "Check if a linked list is a circular linked list.",
       "url": "https://practice.geeksforgeeks.org/problems/circular-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6950,7 +7093,8 @@
       "id": "geeksforgeeks:split-a-circular-linked-list-into-two-halves",
       "title": "Split a Circular linked list into two halves.",
       "url": "https://practice.geeksforgeeks.org/problems/split-a-circular-linked-list-into-two-halves/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6958,7 +7102,8 @@
       "id": "geeksforgeeks:check-if-linked-list-is-pallindrome",
       "title": "Write a Program to check whether the Singly Linked list is a palindrome or not.",
       "url": "https://practice.geeksforgeeks.org/problems/check-if-linked-list-is-pallindrome/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6966,7 +7111,8 @@
       "id": "url:a4f393a8883c6ecf4aaa3d472cd3ba2329d13a651beea40d360c89ab67951f79",
       "title": "Deletion from a Circular Linked List.",
       "url": "https://geeksforgeeks.org/deletion-circular-linked-list",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6974,7 +7120,8 @@
       "id": "geeksforgeeks:reverse-a-doubly-linked-list",
       "title": "Reverse a Doubly Linked list.",
       "url": "https://practice.geeksforgeeks.org/problems/reverse-a-doubly-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -6982,7 +7129,8 @@
       "id": "url:1873e326ec78d4d5c2a7da2a6dbe7cb34907dab4b21815f79f280c56e64354ac",
       "title": "Find pairs with a given sum in a DLL.",
       "url": "https://geeksforgeeks.org/find-pairs-given-sum-doubly-linked-list",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6990,7 +7138,8 @@
       "id": "url:d013ac60631dc5a6241e221bf2eb9ce59666389b63e51858d621ca959cf8c203",
       "title": "Count triplets in a sorted DLL whose sum is equal to given value “X”.",
       "url": "https://geeksforgeeks.org/count-triplets-sorted-doubly-linked-list-whose-sum-equal-given-value-x",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -6998,7 +7147,8 @@
       "id": "url:1b0f6faa21153def269e845970fdb0adcd0c7ba84796e2b885e94358ace5ffbe",
       "title": "Sort a “k”sorted Doubly Linked list.[Very IMP]",
       "url": "https://geeksforgeeks.org/sort-k-sorted-doubly-linked-list",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7006,7 +7156,8 @@
       "id": "url:e62835dffd9ba4baa85cd4b5bb47a633d2870a736766a010573615fc5810e3dd",
       "title": "Rotate DoublyLinked list by N nodes.",
       "url": "https://geeksforgeeks.org/rotate-doubly-linked-list-n-nodes",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7014,7 +7165,8 @@
       "id": "url:2f8b7acae234cdeb9043261f3c710f1581eabc40614aa7ad35059fd47b741299",
       "title": "Rotate a Doubly Linked list in group of Given Size.[Very IMP]",
       "url": "https://geeksforgeeks.org/reverse-doubly-linked-list-groups-given-size",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7022,7 +7174,8 @@
       "id": "geeksforgeeks:flattening-a-linked-list",
       "title": "Flatten a Linked List",
       "url": "https://practice.geeksforgeeks.org/problems/flattening-a-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7030,7 +7183,8 @@
       "id": "geeksforgeeks:given-a-linked-list-of-0s-1s-and-2s-sort-it",
       "title": "Sort a LL of 0's, 1's and 2's",
       "url": "https://practice.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7038,7 +7192,8 @@
       "id": "geeksforgeeks:clone-a-linked-list-with-next-and-random-pointer",
       "title": "Clone a linked list with next and random pointer",
       "url": "https://practice.geeksforgeeks.org/problems/clone-a-linked-list-with-next-and-random-pointer/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7046,7 +7201,8 @@
       "id": "geeksforgeeks:merge-k-sorted-linked-lists",
       "title": "Merge K sorted Linked list",
       "url": "https://practice.geeksforgeeks.org/problems/merge-k-sorted-linked-lists/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7054,7 +7210,8 @@
       "id": "geeksforgeeks:multiply-two-linked-lists",
       "title": "Multiply 2 no. represented by LL",
       "url": "https://practice.geeksforgeeks.org/problems/multiply-two-linked-lists/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7062,7 +7219,8 @@
       "id": "geeksforgeeks:delete-nodes-having-greater-value-on-right",
       "title": "Delete nodes which have a greater value on right side",
       "url": "https://practice.geeksforgeeks.org/problems/delete-nodes-having-greater-value-on-right/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7070,7 +7228,8 @@
       "id": "geeksforgeeks:segregate-even-and-odd-nodes-in-a-linked-list",
       "title": "Segregate even and odd nodes in a Linked List",
       "url": "https://practice.geeksforgeeks.org/problems/segregate-even-and-odd-nodes-in-a-linked-list/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7078,7 +7237,8 @@
       "id": "geeksforgeeks:nth-node-from-end-of-linked-list",
       "title": "Program for n’th node from the end of a Linked List",
       "url": "https://practice.geeksforgeeks.org/problems/nth-node-from-end-of-linked-list/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7086,7 +7246,8 @@
       "id": "geeksforgeeks:first-non-repeating-character-in-a-stream",
       "title": "Find the first non-repeating character from a stream of characters",
       "url": "https://practice.geeksforgeeks.org/problems/first-non-repeating-character-in-a-stream/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7094,7 +7255,8 @@
       "id": "geeksforgeeks:level-order-traversal",
       "title": "level order traversal",
       "url": "https://practice.geeksforgeeks.org/problems/level-order-traversal/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7102,7 +7264,8 @@
       "id": "geeksforgeeks:reverse-level-order-traversal",
       "title": "Reverse Level Order traversal",
       "url": "https://practice.geeksforgeeks.org/problems/reverse-level-order-traversal/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7110,7 +7273,8 @@
       "id": "geeksforgeeks:height-of-binary-tree",
       "title": "Height of a tree",
       "url": "https://practice.geeksforgeeks.org/problems/height-of-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7118,7 +7282,8 @@
       "id": "geeksforgeeks:diameter-of-binary-tree",
       "title": "Diameter of a tree",
       "url": "https://practice.geeksforgeeks.org/problems/diameter-of-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7126,7 +7291,8 @@
       "id": "url:94b4142dee56e7298a1a0d07d90033d7b4d855f1098f91a77ea1a86bbbe7d861",
       "title": "Mirror of a tree",
       "url": "https://geeksforgeeks.org/create-a-mirror-tree-from-the-given-binary-tree",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7134,7 +7300,8 @@
       "id": "url:d757720dbc3e002526acbdefb261f474c1b3eebc0d4bc7ff58ecca4f3d41e423",
       "title": "Inorder Traversal of a tree both using recursion and Iteration",
       "url": "https://techiedelight.com/inorder-tree-traversal-iterative-recursive",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7142,7 +7309,8 @@
       "id": "url:211f47c542033c9742c95f5ee8540af44749c62cc618aa80a2e4658904135d01",
       "title": "Preorder Traversal of a tree both using recursion and Iteration",
       "url": "https://techiedelight.com/preorder-tree-traversal-iterative-recursive",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7150,7 +7318,8 @@
       "id": "url:bcf89c1969dc67ded7c28cc1ec22bca4af02744e3b67596803a4ec91bb4db908",
       "title": "Postorder Traversal of a tree both using recursion and Iteration",
       "url": "https://techiedelight.com/postorder-tree-traversal-iterative-recursive",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7158,7 +7327,8 @@
       "id": "geeksforgeeks:left-view-of-binary-tree",
       "title": "Left View of a tree",
       "url": "https://practice.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7166,7 +7336,8 @@
       "id": "geeksforgeeks:right-view-of-binary-tree",
       "title": "Right View of Tree",
       "url": "https://practice.geeksforgeeks.org/problems/right-view-of-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7174,7 +7345,8 @@
       "id": "geeksforgeeks:top-view-of-binary-tree",
       "title": "Top View of a tree",
       "url": "https://practice.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7182,7 +7354,8 @@
       "id": "geeksforgeeks:bottom-view-of-binary-tree",
       "title": "Bottom View of a tree",
       "url": "https://practice.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7190,7 +7363,8 @@
       "id": "geeksforgeeks:zigzag-tree-traversal",
       "title": "Zig-Zag traversal of a binary tree",
       "url": "https://practice.geeksforgeeks.org/problems/zigzag-tree-traversal/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7198,7 +7372,8 @@
       "id": "geeksforgeeks:check-for-balanced-tree",
       "title": "Check if a tree is balanced or not",
       "url": "https://practice.geeksforgeeks.org/problems/check-for-balanced-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7206,7 +7381,8 @@
       "id": "url:7c8e5fe6c204ce80d75677f8b013970441fd1a03a572682b075a410a9b2e95f0",
       "title": "Diagonal Traversal of a Binary tree",
       "url": "https://geeksforgeeks.org/diagonal-traversal-of-binary-tree",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7214,7 +7390,8 @@
       "id": "geeksforgeeks:boundary-traversal-of-binary-tree",
       "title": "Boundary traversal of a Binary tree",
       "url": "https://practice.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7222,7 +7399,8 @@
       "id": "geeksforgeeks:construct-binary-tree-from-string-with-bracket-representation",
       "title": "Construct Binary Tree from String with Bracket Representation",
       "url": "https://practice.geeksforgeeks.org/problems/construct-binary-tree-from-string-with-bracket-representation/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7230,7 +7408,8 @@
       "id": "geeksforgeeks:binary-tree-to-dll",
       "title": "Convert Binary tree into Doubly Linked List",
       "url": "https://practice.geeksforgeeks.org/problems/binary-tree-to-dll/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7238,7 +7417,8 @@
       "id": "geeksforgeeks:transform-to-sum-tree",
       "title": "Convert Binary tree into Sum tree",
       "url": "https://practice.geeksforgeeks.org/problems/transform-to-sum-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7246,7 +7426,8 @@
       "id": "geeksforgeeks:construct-tree-1",
       "title": "Construct Binary tree from Inorder and preorder traversal",
       "url": "https://practice.geeksforgeeks.org/problems/construct-tree-1/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7254,7 +7435,8 @@
       "id": "url:0f3de836bcc86bfa453529f712dc4294f8aaf50384a5c6931ab140987cede685",
       "title": "Find minimum swaps required to convert a Binary tree into BST",
       "url": "https://geeksforgeeks.org/minimum-swap-required-convert-binary-tree-binary-search-tree",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7262,7 +7444,8 @@
       "id": "geeksforgeeks:sum-tree",
       "title": "Check if Binary tree is Sum tree or not",
       "url": "https://practice.geeksforgeeks.org/problems/sum-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7270,7 +7453,8 @@
       "id": "geeksforgeeks:leaf-at-same-level",
       "title": "Check if all leaf nodes are at same level or not",
       "url": "https://practice.geeksforgeeks.org/problems/leaf-at-same-level/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7278,7 +7462,8 @@
       "id": "geeksforgeeks:duplicate-subtree-in-binary-tree",
       "title": "Check if a Binary Tree contains duplicate subtrees of size 2 or more [ IMP ]",
       "url": "https://practice.geeksforgeeks.org/problems/duplicate-subtree-in-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7286,7 +7471,8 @@
       "id": "geeksforgeeks:check-mirror-in-n-ary-tree",
       "title": "Check if 2 trees are mirror or not",
       "url": "https://practice.geeksforgeeks.org/problems/check-mirror-in-n-ary-tree/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7294,7 +7480,8 @@
       "id": "geeksforgeeks:sum-of-the-longest-bloodline-of-a-tree",
       "title": "Sum of Nodes on the Longest path from root to leaf node",
       "url": "https://practice.geeksforgeeks.org/problems/sum-of-the-longest-bloodline-of-a-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7302,7 +7489,8 @@
       "id": "url:95a40b49856eae3dda3f39d6e9c422cb91072aaa025991f8194c963a849c9a53",
       "title": "Check if given graph is tree or not.  [ IMP ]",
       "url": "https://geeksforgeeks.org/check-given-graph-tree",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7310,7 +7498,8 @@
       "id": "url:0e6f9ecaccc17999a327b9782a5de4c2718ba148be76506b300ad4e9985cfd6d",
       "title": "Find Largest subtree sum in a tree",
       "url": "https://geeksforgeeks.org/find-largest-subtree-sum-tree",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7318,7 +7507,8 @@
       "id": "url:0578fb961f8ea5a054a98b17bcdca4356a13fe35977956f2f029326b39382fd3",
       "title": "Maximum Sum of nodes in Binary tree such that no two are adjacent",
       "url": "https://geeksforgeeks.org/maximum-sum-nodes-binary-tree-no-two-adjacent",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7326,7 +7516,8 @@
       "id": "url:497c52e930ff4074ae96c7371d122afe309406f80d5f6e96f7f9b400b2482aa8",
       "title": "Print all \"K\" Sum paths in a Binary tree",
       "url": "https://geeksforgeeks.org/print-k-sum-paths-binary-tree",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7334,7 +7525,8 @@
       "id": "geeksforgeeks:lowest-common-ancestor-in-a-binary-tree",
       "title": "Find LCA in a Binary tree",
       "url": "https://practice.geeksforgeeks.org/problems/lowest-common-ancestor-in-a-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7342,7 +7534,8 @@
       "id": "geeksforgeeks:min-distance-between-two-given-nodes-of-a-binary-tree",
       "title": "Find distance between 2 nodes in a Binary tree",
       "url": "https://practice.geeksforgeeks.org/problems/min-distance-between-two-given-nodes-of-a-binary-tree/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7350,7 +7543,8 @@
       "id": "url:5f2eeb3acf473a4cd5e2b45c8cfb44dceb19ef9c4c399e7e1e3aab73992b2698",
       "title": "Kth Ancestor of node in a Binary tree",
       "url": "https://geeksforgeeks.org/kth-ancestor-node-binary-tree-set-2",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7358,7 +7552,8 @@
       "id": "geeksforgeeks:duplicate-subtrees",
       "title": "Find all Duplicate subtrees in a Binary tree [ IMP ]",
       "url": "https://practice.geeksforgeeks.org/problems/duplicate-subtrees/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7366,7 +7561,8 @@
       "id": "geeksforgeeks:check-if-tree-is-isomorphic",
       "title": "Tree Isomorphism Problem",
       "url": "https://practice.geeksforgeeks.org/problems/check-if-tree-is-isomorphic/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7374,7 +7570,8 @@
       "id": "url:9c3178914f42ba4eebd519eb16d68314f456fb72c6de2219b719dcbfe4fccbf0",
       "title": "Fina a value in a BST",
       "url": "https://geeksforgeeks.org/binary-search-tree-set-1-search-and-insertion",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7383,6 +7580,7 @@
       "title": "Delete Node in a BST",
       "url": "https://leetcode.com/problems/delete-node-in-a-bst/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7390,7 +7588,8 @@
       "id": "geeksforgeeks:minimum-element-in-bst",
       "title": "Find min and max value in a BST",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-element-in-bst/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7398,7 +7597,8 @@
       "id": "geeksforgeeks:predecessor-and-successor",
       "title": "Find inorder successor and inorder predecessor in a BST",
       "url": "https://practice.geeksforgeeks.org/problems/predecessor-and-successor/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7406,7 +7606,8 @@
       "id": "geeksforgeeks:check-for-bst",
       "title": "Check if a tree is a BST or not",
       "url": "https://practice.geeksforgeeks.org/problems/check-for-bst/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7414,7 +7615,8 @@
       "id": "geeksforgeeks:populate-inorder-successor-for-all-nodes",
       "title": "Populate Inorder successor of all nodes",
       "url": "https://practice.geeksforgeeks.org/problems/populate-inorder-successor-for-all-nodes/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7422,7 +7624,8 @@
       "id": "geeksforgeeks:lowest-common-ancestor-in-a-bst",
       "title": "Find LCA  of 2 nodes in a BST",
       "url": "https://practice.geeksforgeeks.org/problems/lowest-common-ancestor-in-a-bst/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7430,7 +7633,8 @@
       "id": "url:1948879441dd030070a7cd97180bb2c071dd0bf14649cfad99729eb2e198c8c9",
       "title": "Construct BST from preorder traversal",
       "url": "https://geeksforgeeks.org/construct-bst-from-given-preorder-traversa",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7438,7 +7642,8 @@
       "id": "geeksforgeeks:binary-tree-to-bst",
       "title": "Convert Binary tree into BST",
       "url": "https://practice.geeksforgeeks.org/problems/binary-tree-to-bst/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7446,7 +7651,8 @@
       "id": "url:e7ae79600129bef5c94c05d294d020b36e09f657799ec7d1f5493429230ec6dd",
       "title": "Convert a normal BST into a Balanced BST",
       "url": "https://geeksforgeeks.org/convert-normal-bst-balanced-bst",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7454,7 +7660,8 @@
       "id": "url:de80f5c6da9a324c71cc1ab72be8642580992dd6770571646da971d2a78f66a7",
       "title": "Merge two BST [ V.V.V>IMP ]",
       "url": "https://geeksforgeeks.org/merge-two-balanced-binary-search-trees",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7462,7 +7669,8 @@
       "id": "geeksforgeeks:kth-largest-element-in-bst",
       "title": "Find Kth largest element in a BST",
       "url": "https://practice.geeksforgeeks.org/problems/kth-largest-element-in-bst/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7470,7 +7678,8 @@
       "id": "geeksforgeeks:find-k-th-smallest-element-in-bst",
       "title": "Find Kth smallest element in a BST",
       "url": "https://practice.geeksforgeeks.org/problems/find-k-th-smallest-element-in-bst/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7478,7 +7687,8 @@
       "id": "geeksforgeeks:brothers-from-different-root",
       "title": "Count pairs from 2 BST whose sum is equal to given value \"X\"",
       "url": "https://practice.geeksforgeeks.org/problems/brothers-from-different-root/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7486,7 +7696,8 @@
       "id": "url:c697249a5181dc10a95f558ad16c40152c2c6451876c93f31d4eef76bf251107",
       "title": "Find the median of BST in O(n) time and O(1) space",
       "url": "https://geeksforgeeks.org/find-median-bst-time-o1-space",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7494,7 +7705,8 @@
       "id": "geeksforgeeks:count-bst-nodes-that-lie-in-a-given-range",
       "title": "Count BST ndoes that lie in a given range",
       "url": "https://practice.geeksforgeeks.org/problems/count-bst-nodes-that-lie-in-a-given-range/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7502,7 +7714,8 @@
       "id": "url:9020250ab51e9df7f12d683038251334f673a6d6330e570f0150ad509589925e",
       "title": "Replace every element with the least greater element on its right",
       "url": "https://geeksforgeeks.org/replace-every-element-with-the-least-greater-element-on-its-right",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7510,7 +7723,8 @@
       "id": "url:77a525526fda2357f82a626f8bfcc8be7c131e4fc31cd8e22b7efce3a82323f6",
       "title": "Given \"n\" appointments, find the conflicting appointments",
       "url": "https://geeksforgeeks.org/given-n-appointments-find-conflicting-appointments",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7518,7 +7732,8 @@
       "id": "geeksforgeeks:preorder-to-postorder",
       "title": "Check preorder is valid or not",
       "url": "https://practice.geeksforgeeks.org/problems/preorder-to-postorder/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7526,7 +7741,8 @@
       "id": "geeksforgeeks:check-whether-bst-contains-dead-end",
       "title": "Check whether BST contains Dead end",
       "url": "https://practice.geeksforgeeks.org/problems/check-whether-bst-contains-dead-end/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7534,7 +7750,8 @@
       "id": "geeksforgeeks:largest-bst",
       "title": "Largest BST in a Binary Tree [ V.V.V.V.V IMP ]",
       "url": "https://practice.geeksforgeeks.org/problems/largest-bst/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7542,7 +7759,8 @@
       "id": "url:fd5c30cc0fba054ca73a39eb17ce45a441766b254277e0782de5da0deaf42c71",
       "title": "Flatten BST to sorted list",
       "url": "https://geeksforgeeks.org/flatten-bst-to-sorted-list-increasing-order",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7550,7 +7768,8 @@
       "id": "geeksforgeeks:activity-selection-1587115620",
       "title": "Activity Selection Problem",
       "url": "https://practice.geeksforgeeks.org/problems/activity-selection-1587115620/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7558,7 +7777,8 @@
       "id": "geeksforgeeks:job-sequencing-problem",
       "title": "Job SequencingProblem",
       "url": "https://practice.geeksforgeeks.org/problems/job-sequencing-problem/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7566,7 +7786,8 @@
       "id": "geeksforgeeks:huffman-encoding",
       "title": "Huffman Coding",
       "url": "https://practice.geeksforgeeks.org/problems/huffman-encoding/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7574,7 +7795,8 @@
       "id": "geeksforgeeks:water-connection-problem",
       "title": "Water Connection Problem",
       "url": "https://practice.geeksforgeeks.org/problems/water-connection-problem/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7582,7 +7804,8 @@
       "id": "geeksforgeeks:fractional-knapsack",
       "title": "Fractional Knapsack Problem",
       "url": "https://practice.geeksforgeeks.org/problems/fractional-knapsack/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7590,7 +7813,8 @@
       "id": "geeksforgeeks:coin-piles",
       "title": "Greedy Algorithm to find Minimum number of Coins",
       "url": "https://practice.geeksforgeeks.org/problems/coin-piles/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7598,7 +7822,8 @@
       "id": "url:68288dc1c04d55ee8207efffe2064a3d0b4e6820aedcf6657b485443a3bc9753",
       "title": "Maximum trains for which stoppage can be provided",
       "url": "https://geeksforgeeks.org/maximum-trains-stoppage-can-provided",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7606,7 +7831,8 @@
       "id": "geeksforgeeks:minimum-platforms",
       "title": "Minimum Platforms Problem",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-platforms/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7614,7 +7840,8 @@
       "id": "url:25e8a77606d6afa2f6c5a1e195270f9a97308f4ed9d7fd05eee307e66df7e30e",
       "title": "Buy Maximum Stocks if i stocks can be bought on i-th day",
       "url": "https://geeksforgeeks.org/buy-maximum-stocks-stocks-can-bought-th-day",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7622,7 +7849,8 @@
       "id": "geeksforgeeks:shop-in-candy-store",
       "title": "Find the minimum and maximum amount to buy all N candies",
       "url": "https://practice.geeksforgeeks.org/problems/shop-in-candy-store/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7630,7 +7858,8 @@
       "id": "url:1430c5cc5aa8c37bcd8ef4960ee2b5c2c4fa50939881a6b6e942bc564ff42c57",
       "title": "Minimize Cash Flow among a given set of friends who have borrowed money from each other",
       "url": "https://geeksforgeeks.org/minimize-cash-flow-among-given-set-friends-borrowed-money",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7638,7 +7867,8 @@
       "id": "url:69ff82bdc6967410f529cfec6a0b093ca8a1d924a06756ea924b5ab1ff241886",
       "title": "Minimum Cost to cut a board into squares",
       "url": "https://geeksforgeeks.org/minimum-cost-cut-board-squares",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7646,7 +7876,8 @@
       "id": "url:fd48051cc9fed4d77796338631df2a8d83d41b8213702bc53293fcefb92037c7",
       "title": "Check if it is possible to survive on Island",
       "url": "https://geeksforgeeks.org/survival",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7654,7 +7885,8 @@
       "id": "url:ee71162771356d97e1578621da77ea3ab1674bacaa7af925341621edf6a700e6",
       "title": "Find maximum meetings in one room",
       "url": "https://geeksforgeeks.org/find-maximum-meetings-in-one-room",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7662,7 +7894,8 @@
       "id": "url:eb1d8bd4fedca4de9d9ba7c24184cf9e5b9720d58db0ec1ac97360be5f9fa954",
       "title": "Maximum product subset of an array",
       "url": "https://geeksforgeeks.org/maximum-product-subset-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7670,7 +7903,8 @@
       "id": "geeksforgeeks:maximize-sum-after-k-negations",
       "title": "Maximize array sum after K negations",
       "url": "https://practice.geeksforgeeks.org/problems/maximize-sum-after-k-negations/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7678,7 +7912,8 @@
       "id": "geeksforgeeks:maximize-arrii-of-an-array",
       "title": "Maximize the sum of arr[i]*i",
       "url": "https://practice.geeksforgeeks.org/problems/maximize-arrii-of-an-array/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7686,7 +7921,8 @@
       "id": "url:99548e81641cb3b11a51a6a826f8d1bbaf5c91d380a7e1c295fbe2c3a177e819",
       "title": "Maximum sum of absolute difference of an array",
       "url": "https://geeksforgeeks.org/maximum-sum-absolute-difference-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7694,7 +7930,8 @@
       "id": "geeksforgeeks:swap-and-maximize",
       "title": "Maximize sum of consecutive differences in a circular array",
       "url": "https://practice.geeksforgeeks.org/problems/swap-and-maximize/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7702,7 +7939,8 @@
       "id": "url:fbb1704e407a3e1d23fff3624b6d1e772ae25df6743846d4fdb17e7581a0cb70",
       "title": "Minimum sum of absolute difference of pairs of two arrays",
       "url": "https://geeksforgeeks.org/minimum-sum-absolute-difference-pairs-two-arrays",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7710,7 +7948,8 @@
       "id": "url:d174c86a7701d7524ba9ba891fd2f7c93d1b8b5b7a37d47391155e45792232a6",
       "title": "Program for Shortest Job First (or SJF) CPU Scheduling",
       "url": "https://geeksforgeeks.org/program-for-shortest-job-first-or-sjf-cpu-scheduling-set-1-non-preemptive",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7718,7 +7957,8 @@
       "id": "geeksforgeeks:page-faults-in-lru",
       "title": "Program for Least Recently Used (LRU) Page Replacement algorithm",
       "url": "https://practice.geeksforgeeks.org/problems/page-faults-in-lru/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7726,7 +7966,8 @@
       "id": "url:64321454a433b53798147ed80d84ce05a2894a9c8c1ce2db52d6cbfbcfee25a7",
       "title": "Smallest subset with sum greater than all other elements",
       "url": "https://geeksforgeeks.org/smallest-subset-sum-greater-elements",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7734,7 +7975,8 @@
       "id": "spoj:DEFKIN",
       "title": "DEFKIN -Defense of a Kingdom",
       "url": "https://spoj.com/problems/DEFKIN",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7742,7 +7984,8 @@
       "id": "spoj:DIEHARD",
       "title": "DIEHARD -DIE HARD",
       "url": "https://spoj.com/problems/DIEHARD",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7750,7 +7993,8 @@
       "id": "spoj:GERGOVIA",
       "title": "GERGOVIA -Wine trading in Gergovia",
       "url": "https://spoj.com/problems/GERGOVIA",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7758,7 +8002,8 @@
       "id": "spoj:GCJ101BB",
       "title": "Picking Up Chicks",
       "url": "https://spoj.com/problems/GCJ101BB",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7766,7 +8011,8 @@
       "id": "spoj:CHOCOLA",
       "title": "CHOCOLA –Chocolate",
       "url": "https://spoj.com/problems/CHOCOLA",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7774,7 +8020,8 @@
       "id": "spoj:ARRANGE",
       "title": "ARRANGE -Arranging Amplifiers",
       "url": "https://spoj.com/problems/ARRANGE",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7782,7 +8029,8 @@
       "id": "url:fca631bdf9b34ddd914aef089652889938e4cc5988914fff3cdeb4e32b776c5f",
       "title": "K Centers Problem",
       "url": "https://geeksforgeeks.org/k-centers-problem-set-1-greedy-approximate-algorithm",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7790,7 +8038,8 @@
       "id": "geeksforgeeks:minimum-cost-of-ropes",
       "title": "Minimum Cost of ropes",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-cost-of-ropes/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7798,7 +8047,8 @@
       "id": "geeksforgeeks:smallest-number5829",
       "title": "Find smallest number with given number of digits and sum of digits",
       "url": "https://practice.geeksforgeeks.org/problems/smallest-number5829/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7806,7 +8056,8 @@
       "id": "url:2c44d446c111d58d4c2fa00ca9717603d5ff45f6eea3cf820f6158233ec31f66",
       "title": "Find maximum sum possible equal sum of three stacks",
       "url": "https://geeksforgeeks.org/find-maximum-sum-possible-equal-sum-three-stacks",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7814,7 +8065,8 @@
       "id": "geeksforgeeks:rat-in-a-maze-problem",
       "title": "Rat in a maze Problem",
       "url": "https://practice.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7822,7 +8074,8 @@
       "id": "url:6a9c1d880bed34ec43ada3d0bc51bb26aa2f63af73a07f76cf76148ddc32531a",
       "title": "Printing all solutions in N-Queen Problem",
       "url": "https://geeksforgeeks.org/printing-solutions-n-queen-problem",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7830,7 +8083,8 @@
       "id": "geeksforgeeks:word-break-part-2",
       "title": "Word Break Problem using Backtracking",
       "url": "https://practice.geeksforgeeks.org/problems/word-break-part-2/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7839,6 +8093,7 @@
       "title": "Remove Invalid Parentheses",
       "url": "https://leetcode.com/problems/remove-invalid-parentheses/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7846,7 +8101,8 @@
       "id": "geeksforgeeks:solve-the-sudoku",
       "title": "Sudoku Solver",
       "url": "https://practice.geeksforgeeks.org/problems/solve-the-sudoku/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7854,7 +8110,8 @@
       "id": "geeksforgeeks:m-coloring-problem",
       "title": "m Coloring Problem",
       "url": "https://practice.geeksforgeeks.org/problems/m-coloring-problem/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7862,7 +8119,8 @@
       "id": "url:d48089ff411e2b8f612152e440d469b57ca5405017b638786908df623ab30a54",
       "title": "Print all palindromic partitions of a string",
       "url": "https://geeksforgeeks.org/given-a-string-print-all-possible-palindromic-partition",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7870,7 +8128,8 @@
       "id": "geeksforgeeks:subset-sum-problem2014",
       "title": "Subset Sum Problem",
       "url": "https://practice.geeksforgeeks.org/problems/subset-sum-problem2014/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7878,7 +8137,8 @@
       "id": "url:c4fcd98e3690ffec9544170decb44eb676d2b944b921bf484b08540980f57277",
       "title": "The Knight’s tour problem",
       "url": "https://geeksforgeeks.org/the-knights-tour-problem-backtracking-1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7886,7 +8146,8 @@
       "id": "url:a7ac9a0f914e4fb03cd60280647ed3a914f021334c6a75e712a4f9f1a42772f4",
       "title": "Tug of War",
       "url": "https://geeksforgeeks.org/tug-of-war",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7894,7 +8155,8 @@
       "id": "url:429a1f05a4708a3a10c0f3f88e74bd5e45f602d5d73c5292c36cae144caf2261",
       "title": "Find shortest safe route in a path with landmines",
       "url": "https://geeksforgeeks.org/find-shortest-safe-route-in-a-path-with-landmines",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7902,7 +8164,8 @@
       "id": "geeksforgeeks:combination-sum",
       "title": "Combinational Sum",
       "url": "https://practice.geeksforgeeks.org/problems/combination-sum/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7910,7 +8173,8 @@
       "id": "geeksforgeeks:largest-number-in-k-swaps",
       "title": "Find Maximum number possible by doing at-most K swaps",
       "url": "https://practice.geeksforgeeks.org/problems/largest-number-in-k-swaps/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7918,7 +8182,8 @@
       "id": "url:ab18f45ebe4d3dcb6a157226c3e698bb95dedb49f13c0c7eaa7dada646c6eff8",
       "title": "Find if there is a path of more than k length from a source",
       "url": "https://geeksforgeeks.org/find-if-there-is-a-path-of-more-than-k-length-from-a-source",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7926,7 +8191,8 @@
       "id": "url:0e8372bb3e028357e397d7c963d14d6435336618b9804800f17ea64128f9da8e",
       "title": "Longest Possible Route in a Matrix with Hurdles",
       "url": "https://geeksforgeeks.org/longest-possible-route-in-a-matrix-with-hurdles",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7934,7 +8200,8 @@
       "id": "url:a71a9aa6f980b98cad621e75d646d04364aadc26d94714df6c2aae7df3d9bdf0",
       "title": "Print all possible paths from top left to bottom right of a mXn matrix",
       "url": "https://geeksforgeeks.org/print-all-possible-paths-from-top-left-to-bottom-right-of-a-mxn-matrix",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7942,7 +8209,8 @@
       "id": "geeksforgeeks:partition-array-to-k-subsets",
       "title": "Partition of a set intoK subsets with equal sum",
       "url": "https://practice.geeksforgeeks.org/problems/partition-array-to-k-subsets/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7950,7 +8218,8 @@
       "id": "url:330d6184f9ed2a217ace5a34e6dc0979b223c0b73633faf5d466c772a836d59a",
       "title": "Find the K-th Permutation Sequence of first N natural numbers",
       "url": "https://geeksforgeeks.org/find-the-k-th-permutation-sequence-of-first-n-natural-numbers",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7958,7 +8227,8 @@
       "id": "url:47657d6bfc86ff34aa0cf583173c1fceb79a2179dbb8f307d383b061904e6b0e",
       "title": "Implement Stack from Scratch",
       "url": "https://tutorialspoint.com/javaexamples/data_stack.htm",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7966,7 +8236,8 @@
       "id": "url:2fc5cdd6521c6d3e6d1a03b41c2df6c08907ccfc41fdc63bd1846e8790fa82b4",
       "title": "Implement Queue from Scratch",
       "url": "https://geeksforgeeks.org/queue-set-1introduction-and-array-implementation",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7974,7 +8245,8 @@
       "id": "geeksforgeeks:implement-two-stacks-in-an-array",
       "title": "Implement 2 stack in an array",
       "url": "https://practice.geeksforgeeks.org/problems/implement-two-stacks-in-an-array/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -7982,7 +8254,8 @@
       "id": "url:70a5ecb3b7fa938caddb16254d181d6d10b3e911d4c352c71dbf16dbc9f0144c",
       "title": "find the middle element of a stack",
       "url": "https://geeksforgeeks.org/design-a-stack-with-find-middle-operation",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7990,7 +8263,8 @@
       "id": "url:749e07e17af9712be84251960c339ffcb9156c936d1165e60f1cfb49e8bf2a68",
       "title": "Implement \"N\" stacks in an Array",
       "url": "https://geeksforgeeks.org/efficiently-implement-k-stacks-single-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -7998,7 +8272,8 @@
       "id": "geeksforgeeks:reverse-a-string-using-stack",
       "title": "Reverse a String using Stack",
       "url": "https://practice.geeksforgeeks.org/problems/reverse-a-string-using-stack/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8006,7 +8281,8 @@
       "id": "geeksforgeeks:special-stack",
       "title": "Design a Stack that supports getMin() in O(1) time and O(1) extra space.",
       "url": "https://practice.geeksforgeeks.org/problems/special-stack/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8014,7 +8290,8 @@
       "id": "geeksforgeeks:next-larger-element",
       "title": "Find the next Greater element",
       "url": "https://practice.geeksforgeeks.org/problems/next-larger-element/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8022,7 +8299,8 @@
       "id": "geeksforgeeks:the-celebrity-problem",
       "title": "The celebrity Problem",
       "url": "https://practice.geeksforgeeks.org/problems/the-celebrity-problem/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8030,7 +8308,8 @@
       "id": "url:6a7d237f9db4f5578f60815030e2cf9a698114c55e5664378f55be2954014759",
       "title": "Arithmetic Expression evaluation",
       "url": "https://geeksforgeeks.org/arithmetic-expression-evalution",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8038,7 +8317,8 @@
       "id": "geeksforgeeks:evaluation-of-postfix-expression",
       "title": "Evaluation of Postfix expression",
       "url": "https://practice.geeksforgeeks.org/problems/evaluation-of-postfix-expression/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8046,7 +8326,8 @@
       "id": "url:b5f9b1cd35f3f59cfe929130f22a865961d6788bea36eaa7abf675527a2ccbeb",
       "title": "Implement a method to insert an element at its bottom without using any other data structure.",
       "url": "https://geeksforgeeks.org/program-to-insert-an-element-at-the-bottom-of-a-stack",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8054,7 +8335,8 @@
       "id": "url:e0b5cb35f2ee7181241c3e6414d472889b322c470e378590d0cf53c440e27532",
       "title": "Reverse a stack using recursion",
       "url": "https://geeksforgeeks.org/reverse-a-stack-using-recursion",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8062,7 +8344,8 @@
       "id": "geeksforgeeks:sort-a-stack",
       "title": "Sort a Stack using recursion",
       "url": "https://practice.geeksforgeeks.org/problems/sort-a-stack/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8070,7 +8353,8 @@
       "id": "geeksforgeeks:overlapping-intervals",
       "title": "Merge Overlapping Intervals",
       "url": "https://practice.geeksforgeeks.org/problems/overlapping-intervals/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8078,7 +8362,8 @@
       "id": "geeksforgeeks:maximum-rectangular-area-in-a-histogram",
       "title": "Largest rectangular Area in Histogram",
       "url": "https://practice.geeksforgeeks.org/problems/maximum-rectangular-area-in-a-histogram/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8086,7 +8371,8 @@
       "id": "geeksforgeeks:valid-substring0624",
       "title": "Length of the Longest Valid Substring",
       "url": "https://practice.geeksforgeeks.org/problems/valid-substring0624/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8094,7 +8380,8 @@
       "id": "url:6927d5a2ad1adeb81074c39bf1134279f24d18709cd4479f49c8fae943835732",
       "title": "Expression contains redundant bracket or not",
       "url": "https://geeksforgeeks.org/expression-contains-redundant-bracket-not",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8102,7 +8389,8 @@
       "id": "geeksforgeeks:stack-using-two-queues",
       "title": "Implement Stack using Queue",
       "url": "https://practice.geeksforgeeks.org/problems/stack-using-two-queues/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8110,7 +8398,8 @@
       "id": "url:19520c644b6cd7a49f097ae161d3d46a62831edb558d90daf071c30146b9fb01",
       "title": "Implement Stack using Deque",
       "url": "https://geeksforgeeks.org/implement-stack-queue-using-deque",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8118,7 +8407,8 @@
       "id": "url:eaa09f96d11d1e1a75f64a71d3a2c724feab49c11ce3a1845111568612357bb0",
       "title": "Stack Permutations (Check if an array is stack permutation of other)",
       "url": "https://geeksforgeeks.org/stack-permutations-check-if-an-array-is-stack-permutation-of-other",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8126,7 +8416,8 @@
       "id": "geeksforgeeks:queue-using-two-stacks",
       "title": "Implement Queue using Stack",
       "url": "https://practice.geeksforgeeks.org/problems/queue-using-two-stacks/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8134,7 +8425,8 @@
       "id": "url:87ff8287e03664f7fb4a4408fd38dfc14fba6461e679534119902bfc562e9045",
       "title": "Implement \"n\" queue in an array",
       "url": "https://geeksforgeeks.org/efficiently-implement-k-queues-single-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8142,7 +8434,8 @@
       "id": "url:9948cfdde4d3faf44ee685731c06f22b55b846181615146dd010fbd47a5b1457",
       "title": "Implement a Circular queue",
       "url": "https://geeksforgeeks.org/circular-queue-set-1-introduction-array-implementation",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8150,7 +8443,8 @@
       "id": "geeksforgeeks:lru-cache",
       "title": "LRU Cache Implementationa",
       "url": "https://practice.geeksforgeeks.org/problems/lru-cache/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8158,7 +8452,8 @@
       "id": "geeksforgeeks:queue-reversal",
       "title": "Reverse a Queue using recursion",
       "url": "https://practice.geeksforgeeks.org/problems/queue-reversal/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8166,7 +8461,8 @@
       "id": "geeksforgeeks:reverse-first-k-elements-of-queue",
       "title": "Reverse the first “K” elements of a queue",
       "url": "https://practice.geeksforgeeks.org/problems/reverse-first-k-elements-of-queue/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8174,7 +8470,8 @@
       "id": "url:3126b9fcb48c091aceadb2dc1b82747a6e28e3c3b89da4dd60e5ea4a16c2d2a6",
       "title": "Interleave the first half of the queue with second half",
       "url": "https://geeksforgeeks.org/interleave-first-half-queue-second-half",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8182,7 +8479,8 @@
       "id": "geeksforgeeks:circular-tour",
       "title": "Find the first circular tour that visits all Petrol Pumps",
       "url": "https://practice.geeksforgeeks.org/problems/circular-tour/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8190,7 +8488,8 @@
       "id": "geeksforgeeks:rotten-oranges",
       "title": "Minimum time required to rot all oranges",
       "url": "https://practice.geeksforgeeks.org/problems/rotten-oranges/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8198,7 +8497,8 @@
       "id": "geeksforgeeks:distance-of-nearest-cell-having-1",
       "title": "Distance of nearest cell having 1 in a binary matrix",
       "url": "https://practice.geeksforgeeks.org/problems/distance-of-nearest-cell-having-1/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8206,7 +8506,8 @@
       "id": "geeksforgeeks:first-negative-integer-in-every-window-of-size-k",
       "title": "First negative integer in every window of size “k”",
       "url": "https://practice.geeksforgeeks.org/problems/first-negative-integer-in-every-window-of-size-k/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8214,7 +8515,8 @@
       "id": "url:1e64ef36440ccbe1aed24ef276ed6971c6fe00fe2d0777ad3c3c2ad9664231ac",
       "title": "Check if all levels of two trees are anagrams or not.",
       "url": "https://geeksforgeeks.org/check-if-all-levels-of-two-trees-are-anagrams-or-not",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8222,7 +8524,8 @@
       "id": "url:877dce79f7f8ac492e039663bbcab5f64a17be452fec4668a17945774a0f4ad7",
       "title": "Sum of minimum and maximum elements of all subarrays of size “k”.",
       "url": "https://geeksforgeeks.org/sum-minimum-maximum-elements-subarrays-size-k",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8230,7 +8533,8 @@
       "id": "geeksforgeeks:game-with-string",
       "title": "Minimum sum of squares of character counts in a given string after removing “k” characters.",
       "url": "https://practice.geeksforgeeks.org/problems/game-with-string/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8238,7 +8542,8 @@
       "id": "url:1e44fca17d68f467b195639a758d5c24c6135824fa46b37080176d468e35dcf7",
       "title": "Next Smaller Element",
       "url": "https://geeksforgeeks.org/next-smaller-element",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8246,7 +8551,8 @@
       "id": "url:0b14cd988010e850cc9aa05e31dd9301a40597d2d7c6c06e5d0c9df96ff03a23",
       "title": "Implement a Maxheap/MinHeap using arrays and recursion.",
       "url": "https://geeksforgeeks.org/building-heap-from-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8254,7 +8560,8 @@
       "id": "url:2186481bfcfefd8548bf6bb919c73dad23589faab28fc28e21bf4907cdf1d918",
       "title": "Sort an Array using heap. (HeapSort)",
       "url": "https://geeksforgeeks.org/heap-sort",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8262,7 +8569,8 @@
       "id": "url:f5ebe046a7bf9ba182e12b2b8daf153ca834b320ece8b7f666ba9b8b95e0388d",
       "title": "Maximum of all subarrays of size k.",
       "url": "https://geeksforgeeks.org/sliding-window-maximum-maximum-of-all-subarrays-of-size-k",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8270,7 +8578,8 @@
       "id": "geeksforgeeks:k-largest-elements4206",
       "title": "“k” largest element in an array",
       "url": "https://practice.geeksforgeeks.org/problems/k-largest-elements4206/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8278,7 +8587,8 @@
       "id": "url:f5832fd6d9b17e2cec006009961e0e3b1aa35de13b4f44c248788b5d686ae0d0",
       "title": "Kth smallest and largest element in an unsorted array",
       "url": "https://geeksforgeeks.org/kth-smallestlargest-element-unsorted-array",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8286,7 +8596,8 @@
       "id": "geeksforgeeks:merge-k-sorted-arrays",
       "title": "Merge “K” sorted arrays. [ IMP ]",
       "url": "https://practice.geeksforgeeks.org/problems/merge-k-sorted-arrays/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8294,7 +8605,8 @@
       "id": "geeksforgeeks:merge-two-binary-max-heap",
       "title": "Merge 2 Binary Max Heaps",
       "url": "https://practice.geeksforgeeks.org/problems/merge-two-binary-max-heap/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8302,7 +8614,8 @@
       "id": "url:4fd65368d297b3dae2d9825218ad82d75f555e177f1041a0a4b413aeec0a1dd8",
       "title": "Kth largest sum continuous subarrays",
       "url": "https://geeksforgeeks.org/k-th-largest-sum-contiguous-subarray",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8311,6 +8624,7 @@
       "title": "Reorganize String",
       "url": "https://leetcode.com/problems/reorganize-string/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8318,7 +8632,8 @@
       "id": "geeksforgeeks:find-smallest-range-containing-elements-from-k-lists",
       "title": "Smallest range in “K” Lists",
       "url": "https://practice.geeksforgeeks.org/problems/find-smallest-range-containing-elements-from-k-lists/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8326,7 +8641,8 @@
       "id": "geeksforgeeks:find-median-in-a-stream",
       "title": "Median in a stream of Integers",
       "url": "https://practice.geeksforgeeks.org/problems/find-median-in-a-stream/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8334,7 +8650,8 @@
       "id": "geeksforgeeks:is-binary-tree-heap",
       "title": "Check if a Binary Tree is Heap",
       "url": "https://practice.geeksforgeeks.org/problems/is-binary-tree-heap/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8342,7 +8659,8 @@
       "id": "url:329394368a235a000da3de93f2dedb40ee1163e9871d8958c993c067a6a7cf7d",
       "title": "Convert BST to Min Heap",
       "url": "https://geeksforgeeks.org/convert-bst-min-heap",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8350,7 +8668,8 @@
       "id": "url:a544102b9b72d1ee3eaa363f1058025e63cf79d50a2bce02bd721977f266177c",
       "title": "Convert min heap to max heap",
       "url": "https://geeksforgeeks.org/convert-min-heap-to-max-heap",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8358,23 +8677,17 @@
       "id": "geeksforgeeks:minimum-sum4058",
       "title": "Minimum sum of two numbers formed from digits of an array",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-sum4058/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
-      "concepts": []
-    },
-    {
-      "id": "url:77ad763e106b09f8b6ec00ae05d28963d3dcd6cf6393306b101a9d6f610ec69e",
-      "title": "Create a Graph, print it (implemented code)",
-      "url": "https://1drv.ms/t/s!AqTOHFO77CqEiRua06v1PATyiFg5",
-      "paid_only": null,
-      "identity_resolution": "url_only",
       "concepts": []
     },
     {
       "id": "geeksforgeeks:print-adjacency-list-1587115620",
       "title": "Create a Graph (for practice)",
       "url": "https://practice.geeksforgeeks.org/problems/print-adjacency-list-1587115620/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8382,7 +8695,8 @@
       "id": "geeksforgeeks:bfs-traversal-of-graph",
       "title": "Implement BFS algorithm",
       "url": "https://practice.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8390,7 +8704,8 @@
       "id": "geeksforgeeks:depth-first-traversal-for-a-graph",
       "title": "Implement DFS Algo",
       "url": "https://practice.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8398,7 +8713,8 @@
       "id": "geeksforgeeks:detect-cycle-in-a-directed-graph",
       "title": "Detect Cycle in Directed Graph using BFS/DFS Algo",
       "url": "https://practice.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8406,7 +8722,8 @@
       "id": "geeksforgeeks:detect-cycle-in-an-undirected-graph",
       "title": "Detect Cycle in UnDirected Graph using BFS/DFS Algo",
       "url": "https://practice.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8414,7 +8731,8 @@
       "id": "geeksforgeeks:steps-by-knight",
       "title": "Minimum Step by Knight",
       "url": "https://practice.geeksforgeeks.org/problems/steps-by-knight/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8423,6 +8741,7 @@
       "title": "Flood Fill",
       "url": "https://leetcode.com/problems/flood-fill/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8431,6 +8750,7 @@
       "title": "Clone Graph",
       "url": "https://leetcode.com/problems/clone-graph/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8439,6 +8759,7 @@
       "title": "Number of Operations to Make Network Connected",
       "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8447,6 +8768,7 @@
       "title": "Word Ladder",
       "url": "https://leetcode.com/problems/word-ladder/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8454,7 +8776,8 @@
       "id": "url:39cd3772db43c22919aeb96ee42bf80b0b1487ff4b0ae2a46b56a8c5118cfb52",
       "title": "Dijkstra algo",
       "url": "https://geeksforgeeks.org/dijkstras-shortest-path-algorithm-greedy-algo-7",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8462,7 +8785,8 @@
       "id": "geeksforgeeks:topological-sort",
       "title": "Implement Topological Sort",
       "url": "https://practice.geeksforgeeks.org/problems/topological-sort/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8470,7 +8794,8 @@
       "id": "url:09e0ec205784668571104faa80d1982c734f028f0802f882a334f456ba9276f5",
       "title": "Minimum time taken by each job to be completed given by a Directed Acyclic Graph",
       "url": "https://geeksforgeeks.org/minimum-time-taken-by-each-job-to-be-completed-given-by-a-directed-acyclic-graph",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8478,7 +8803,8 @@
       "id": "url:cd3d592f0fc3b1774fd2c4f21fe4e56d98588c9e21e04f5fbe07394785cd32de",
       "title": "Find whether it is possible to finish all tasks or not from given dependencies",
       "url": "https://geeksforgeeks.org/find-whether-it-is-possible-to-finish-all-tasks-or-not-from-given-dependencies",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8486,7 +8812,8 @@
       "id": "geeksforgeeks:find-the-number-of-islands",
       "title": "Find the no. of Islands",
       "url": "https://practice.geeksforgeeks.org/problems/find-the-number-of-islands/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8494,7 +8821,8 @@
       "id": "geeksforgeeks:alien-dictionary",
       "title": "Given a sorted Dictionary of an Alien Language, find order of characters",
       "url": "https://practice.geeksforgeeks.org/problems/alien-dictionary/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8502,7 +8830,8 @@
       "id": "url:8fddedcb6dada9301c8d940c353b23328252f1e8d34d1508883feacbf02a8e65",
       "title": "Implement Kruksal’sAlgorithm",
       "url": "https://geeksforgeeks.org/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8510,7 +8839,8 @@
       "id": "url:4577bbbed4ad32798705b7278e84119ea93265daa7fa4b354f8bd2e7f8ac710e",
       "title": "Implement Prim’s Algorithm",
       "url": "https://geeksforgeeks.org/prims-minimum-spanning-tree-mst-greedy-algo-5",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8518,7 +8848,8 @@
       "id": "url:6aa35f434be12b3d2cfcf8554899da4eedba487298bb0d81b7272485901ed3ae",
       "title": "Total no. of Spanning tree in a graph",
       "url": "https://geeksforgeeks.org/total-number-spanning-trees-graph",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8526,7 +8857,8 @@
       "id": "geeksforgeeks:negative-weight-cycle",
       "title": "Implement Bellman Ford Algorithm",
       "url": "https://practice.geeksforgeeks.org/problems/negative-weight-cycle/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8534,7 +8866,8 @@
       "id": "geeksforgeeks:implementing-floyd-warshall",
       "title": "Implement Floyd warshallAlgorithm",
       "url": "https://practice.geeksforgeeks.org/problems/implementing-floyd-warshall/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8542,7 +8875,8 @@
       "id": "url:7848f5fca27b9ef5efab00af5cf8f61ffda57980ad125c95d34e4d2919017e45",
       "title": "Travelling Salesman Problem",
       "url": "https://geeksforgeeks.org/travelling-salesman-problem-set-1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8550,7 +8884,8 @@
       "id": "url:44881ac8c09a68ade52a5fd4ee979b3426f0c7d6337b7dd914c83aa88e410357",
       "title": "Graph ColouringProblem",
       "url": "https://geeksforgeeks.org/graph-coloring-applications",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8559,6 +8894,7 @@
       "title": "Snakes and Ladders",
       "url": "https://leetcode.com/problems/snakes-and-ladders/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8566,7 +8902,8 @@
       "id": "url:4eff89a0b3c94eea3c61d16643dfeba54061a243894c3eb08c1fa2c71032c5a8",
       "title": "Find bridge in a graph",
       "url": "https://geeksforgeeks.org/bridge-in-a-graph",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8574,7 +8911,8 @@
       "id": "geeksforgeeks:strongly-connected-components-kosarajus-algo",
       "title": "Count Strongly connected Components(Kosaraju Algo)",
       "url": "https://practice.geeksforgeeks.org/problems/strongly-connected-components-kosarajus-algo/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8582,7 +8920,8 @@
       "id": "url:2cfa5e0ecd6d752ecda1af3a2ca23e4b1e2266915face70cbb8a90bb2c221824",
       "title": "Check whether a graph is Bipartite or Not",
       "url": "https://geeksforgeeks.org/bipartite-graph",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8590,7 +8929,8 @@
       "id": "url:0c26db08e5c89496d202a0e3746de8623da9256893d2d5702136b9e91ae03af2",
       "title": "Detect Negative cycle in a graph",
       "url": "https://geeksforgeeks.org/detect-negative-cycle-graph-bellman-ford",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8598,7 +8938,8 @@
       "id": "url:87e07948958843b73e12877759e4d716836e9386b8213a2f236e60a62232cb9d",
       "title": "Longest path in a Directed Acyclic Graph",
       "url": "https://geeksforgeeks.org/find-longest-path-directed-acyclic-graph",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8606,7 +8947,8 @@
       "id": "url:51c010c7e97f0985ef22f5a31648676a343e00e54313864c9b22713f2c850f13",
       "title": "Journey to the Moon",
       "url": "https://hackerrank.com/challenges/journey-to-the-moon/problem",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8615,6 +8957,7 @@
       "title": "Cheapest Flights Within K Stops",
       "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8622,7 +8965,8 @@
       "id": "url:5f751ec771c6f7de66f2df62f9f0a51db5a16ffb488bde1fdd1ebcc405b6ca6b",
       "title": "Oliver and the Game",
       "url": "https://hackerearth.com/practice/algorithms/graphs/topological-sort/practice-problems/algorithm/oliver-and-the-game-3",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8630,7 +8974,8 @@
       "id": "url:3144c95e00823e0cd93ce457f1e59ce38b97cb848f05d18b5dc13505e4892611",
       "title": "Water Jug problem using BFS",
       "url": "https://geeksforgeeks.org/water-jug-problem-using-bfs",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8638,7 +8983,8 @@
       "id": "url:092aeaf325b24351b9984eeda7877fb784cab1c5bded1e3b737a191383bfec41",
       "title": "Minimum edges to reverse o make path from source to destination",
       "url": "https://geeksforgeeks.org/minimum-edges-reverse-make-path-source-destination",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8646,7 +8992,8 @@
       "id": "url:440046e7cbd42ee9cc61c390ba4bb79d91713b89a40dc045a16450cc134b25f9",
       "title": "Paths to travel each nodes using each edge(Seven Bridges)",
       "url": "https://geeksforgeeks.org/paths-travel-nodes-using-edgeseven-bridges-konigsberg",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8654,7 +9001,8 @@
       "id": "url:eb1c83e19919106db8486f8fa781c6843d5b35ef72704719fdfb0be449465da5",
       "title": "Vertex Cover Problem",
       "url": "https://geeksforgeeks.org/vertex-cover-problem-set-1-introduction-approximate-algorithm-2",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8662,7 +9010,8 @@
       "id": "url:b205985a98edcdf088ff86debc52bb4fd31aa5d3ded4e9de1662a2cfaa39e587",
       "title": "Chinese Postman or Route Inspection",
       "url": "https://geeksforgeeks.org/chinese-postman-route-inspection-set-1-introduction",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8670,7 +9019,8 @@
       "id": "url:152bdc0a2c890fafd2fff0cc14b318edfcf312e972369519bd96d6e2647edd58",
       "title": "Number of Triangles in a Directed and Undirected Graph",
       "url": "https://geeksforgeeks.org/number-of-triangles-in-directed-and-undirected-graphs",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8678,7 +9028,8 @@
       "id": "url:d97d490e3badcf79cc8f28615e5b68346649207e2f31182f6a11a7bc802b387d",
       "title": "Two Clique Problem",
       "url": "https://geeksforgeeks.org/two-clique-problem-check-graph-can-divided-two-cliques",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8686,7 +9037,8 @@
       "id": "url:acd8ddfdd77d12dad7aa55bef2a15dca1fd7dc810cf221d929b21199d9055ad7",
       "title": "Construct a trie from scratch",
       "url": "https://geeksforgeeks.org/trie-insert-and-search",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8694,7 +9046,8 @@
       "id": "url:c872732970d4b7ded2f5d0930f02fa6281b99665bcd81b9420714ef26b311e64",
       "title": "Find shortest unique prefix for every word in a given list",
       "url": "https://geeksforgeeks.org/find-all-shortest-unique-prefixes-to-represent-each-word-in-a-given-list",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8702,7 +9055,8 @@
       "id": "url:f75b1e72a44b444612a24f0b00f86038a7f3cd5ff24aeea1ac01f65d9dbfdb3b",
       "title": "Word Break Problem | (Trie solution)",
       "url": "https://geeksforgeeks.org/word-break-problem-trie-solution",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8710,7 +9064,8 @@
       "id": "geeksforgeeks:phone-directory",
       "title": "Implement a Phone Directory",
       "url": "https://practice.geeksforgeeks.org/problems/phone-directory/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8718,7 +9073,8 @@
       "id": "geeksforgeeks:unique-rows-in-boolean-matrix",
       "title": "Print unique rows in a given boolean matrix",
       "url": "https://practice.geeksforgeeks.org/problems/unique-rows-in-boolean-matrix/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8726,7 +9082,8 @@
       "id": "geeksforgeeks:coin-change2448",
       "title": "Coin ChangeProblem",
       "url": "https://practice.geeksforgeeks.org/problems/coin-change2448/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8734,7 +9091,8 @@
       "id": "geeksforgeeks:0-1-knapsack-problem",
       "title": "Knapsack Problem",
       "url": "https://practice.geeksforgeeks.org/problems/0-1-knapsack-problem/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8742,7 +9100,8 @@
       "id": "geeksforgeeks:ncr1019",
       "title": "Binomial CoefficientProblem",
       "url": "https://practice.geeksforgeeks.org/problems/ncr1019/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8750,7 +9109,8 @@
       "id": "url:c01c294caa1af7f9854c00e7eca828bc1df081a7203ad518cad12531c1f5c5d9",
       "title": "Permutation CoefficientProblem",
       "url": "https://geeksforgeeks.org/permutation-coefficient",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8758,7 +9118,8 @@
       "id": "url:f15683f4e40defdaec84062531be7c99d955a4b99cbff68ad22914d04d1ea5e0",
       "title": "Program for nth Catalan Number",
       "url": "https://geeksforgeeks.org/program-nth-catalan-number",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8766,7 +9127,8 @@
       "id": "url:6f54552eacdf79d6bc278a9cf002baea51266a151f506cbd1f001e8aebd603c3",
       "title": "Matrix Chain Multiplication",
       "url": "https://geeksforgeeks.org/matrix-chain-multiplication-dp-8",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8774,7 +9136,8 @@
       "id": "geeksforgeeks:friends-pairing-problem5425",
       "title": "Friends Pairing Problem",
       "url": "https://practice.geeksforgeeks.org/problems/friends-pairing-problem5425/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8782,7 +9145,8 @@
       "id": "url:cdc59a34989153318f93c35f5e1e876ecce8421b8bf4f623499307736b69ec17",
       "title": "Gold Mine Problem",
       "url": "https://geeksforgeeks.org/gold-mine-problem",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8790,7 +9154,8 @@
       "id": "url:c36005798db5d3817e3a6b22d563c78b8f75310014b014d7122c54b565f210d6",
       "title": "Assembly Line SchedulingProblem",
       "url": "https://geeksforgeeks.org/assembly-line-scheduling-dp-34",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8798,7 +9163,8 @@
       "id": "geeksforgeeks:painting-the-fence3727",
       "title": "Painting the Fenceproblem",
       "url": "https://practice.geeksforgeeks.org/problems/painting-the-fence3727/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8806,7 +9172,8 @@
       "id": "geeksforgeeks:cutted-segments",
       "title": "Maximize The Cut Segments",
       "url": "https://practice.geeksforgeeks.org/problems/cutted-segments/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8814,7 +9181,8 @@
       "id": "geeksforgeeks:longest-increasing-subsequence",
       "title": "Longest Increasing Subsequence",
       "url": "https://practice.geeksforgeeks.org/problems/longest-increasing-subsequence/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8822,7 +9190,8 @@
       "id": "url:9112dc58ad113645dd8a2786f3b8d64271eab773d018e2c4860976a8d640ebc2",
       "title": "Space Optimized Solution of LCS",
       "url": "https://geeksforgeeks.org/space-optimized-solution-lcs",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8830,7 +9199,8 @@
       "id": "geeksforgeeks:lcs-of-three-strings",
       "title": "LCS (Longest Common Subsequence) of three strings",
       "url": "https://practice.geeksforgeeks.org/problems/lcs-of-three-strings/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8838,7 +9208,8 @@
       "id": "geeksforgeeks:maximum-sum-increasing-subsequence4749",
       "title": "Maximum Sum Increasing Subsequence",
       "url": "https://practice.geeksforgeeks.org/problems/maximum-sum-increasing-subsequence4749/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8846,7 +9217,8 @@
       "id": "url:2acdf901b3bb7ade35bdc450d4d0936dccfeea4c31a674625cff8198d09f8180",
       "title": "Count all subsequences having product less than K",
       "url": "https://geeksforgeeks.org/count-subsequences-product-less-k",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8854,7 +9226,8 @@
       "id": "geeksforgeeks:longest-subsequence-such-that-difference-between-adjacents-is-one4724",
       "title": "Longest subsequence such that difference between adjacent is one",
       "url": "https://practice.geeksforgeeks.org/problems/longest-subsequence-such-that-difference-between-adjacents-is-one4724/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8862,7 +9235,8 @@
       "id": "url:0bfac95a08d0ae956569b7e86e7ffea141a82fc945085e3de66054e4ad5341e1",
       "title": "Maximum subsequence sum such that no three are consecutive",
       "url": "https://geeksforgeeks.org/maximum-subsequence-sum-such-that-no-three-are-consecutive",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8870,7 +9244,8 @@
       "id": "geeksforgeeks:egg-dropping-puzzle",
       "title": "Egg Dropping Problem",
       "url": "https://practice.geeksforgeeks.org/problems/egg-dropping-puzzle/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8878,7 +9253,8 @@
       "id": "geeksforgeeks:max-length-chain",
       "title": "Maximum Length Chain of Pairs",
       "url": "https://practice.geeksforgeeks.org/problems/max-length-chain/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8886,7 +9262,8 @@
       "id": "geeksforgeeks:largest-square-formed-in-a-matrix",
       "title": "Maximum size square sub-matrix with all 1s",
       "url": "https://practice.geeksforgeeks.org/problems/largest-square-formed-in-a-matrix/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8894,7 +9271,8 @@
       "id": "geeksforgeeks:pairs-with-specific-difference",
       "title": "Maximum sum of pairs with specific difference",
       "url": "https://practice.geeksforgeeks.org/problems/pairs-with-specific-difference/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8902,7 +9280,8 @@
       "id": "geeksforgeeks:path-in-matrix3805",
       "title": "Min Cost PathProblem",
       "url": "https://practice.geeksforgeeks.org/problems/path-in-matrix3805/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8910,7 +9289,8 @@
       "id": "geeksforgeeks:maximum-difference-of-zeros-and-ones-in-binary-string4111",
       "title": "Maximum difference of zeros and ones in binary string",
       "url": "https://practice.geeksforgeeks.org/problems/maximum-difference-of-zeros-and-ones-in-binary-string4111/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8918,7 +9298,8 @@
       "id": "geeksforgeeks:minimum-cost-to-fill-given-weight-in-a-bag1956",
       "title": "Minimum cost to fill given weight in a bag",
       "url": "https://practice.geeksforgeeks.org/problems/minimum-cost-to-fill-given-weight-in-a-bag1956/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8926,7 +9307,8 @@
       "id": "url:364fc8c432d82a5c60ed8a9133c8c1a91a3cfcac36d99675a67e24c2decdbffc",
       "title": "Minimum removals from array to make max –min <= K",
       "url": "https://geeksforgeeks.org/minimum-removals-array-make-max-min-k",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8934,7 +9316,8 @@
       "id": "geeksforgeeks:longest-common-substring",
       "title": "Longest Common Substring",
       "url": "https://practice.geeksforgeeks.org/problems/longest-common-substring/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8942,7 +9325,8 @@
       "id": "geeksforgeeks:reach-a-given-score",
       "title": "Count number of ways to reacha given score in a game",
       "url": "https://practice.geeksforgeeks.org/problems/reach-a-given-score/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8950,7 +9334,8 @@
       "id": "geeksforgeeks:bbt-counter",
       "title": "Count Balanced Binary Trees of Height h",
       "url": "https://practice.geeksforgeeks.org/problems/bbt-counter/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8958,7 +9343,8 @@
       "id": "url:990539d8e32f73b2cd3a42a4771ef57dba90060598a5ae52adeb3ac0c852b9fa",
       "title": "Smallest sum contiguous subarray",
       "url": "https://geeksforgeeks.org/smallest-sum-contiguous-subarray",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8966,7 +9352,8 @@
       "id": "geeksforgeeks:knapsack-with-duplicate-items4201",
       "title": "Unbounded Knapsack (Repetition of items allowed)",
       "url": "https://practice.geeksforgeeks.org/problems/knapsack-with-duplicate-items4201/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8974,7 +9361,8 @@
       "id": "url:580c9cce36d91b640e2ef505cfb9a8a96e94d569157de0c2570433529e004f56",
       "title": "Largest Independent Set Problem",
       "url": "https://geeksforgeeks.org/largest-independent-set-problem-dp-26",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8982,7 +9370,8 @@
       "id": "url:d72c1121eb7ab71a493a064cb542ac47986a2a8b6ba75eed75f6fc9ea6c07f27",
       "title": "Longest Palindromic Subsequence",
       "url": "https://geeksforgeeks.org/longest-palindromic-subsequence-dp-12",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -8991,6 +9380,7 @@
       "title": "Longest Palindromic Substring",
       "url": "https://leetcode.com/problems/longest-palindromic-substring/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -8998,7 +9388,8 @@
       "id": "geeksforgeeks:longest-alternating-subsequence",
       "title": "Longest alternating subsequence",
       "url": "https://practice.geeksforgeeks.org/problems/longest-alternating-subsequence/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9006,7 +9397,8 @@
       "id": "url:cfddc0dd7604e842d48d73e66d72ec5024b0ffa8b9160691f12a7bbde58c3f11",
       "title": "Weighted Job Scheduling",
       "url": "https://geeksforgeeks.org/weighted-job-scheduling",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9014,7 +9406,8 @@
       "id": "url:e2dfc2be61cb87e501d7a8cdb46aef16259551a0062bfebf060b9e9c2f305390",
       "title": "Coin game winner where every player has three choices",
       "url": "https://geeksforgeeks.org/coin-game-winner-every-player-three-choices",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9022,7 +9415,8 @@
       "id": "url:71c80cc53528022c0acc1d275c7df90b45c67e4f3a771c605f85e9d51d5ab1ad",
       "title": "Count Derangements (Permutation such that no element appears in its original position) [ IMPORTANT ]",
       "url": "https://geeksforgeeks.org/count-derangements-permutation-such-that-no-element-appears-in-its-original-position",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9030,7 +9424,8 @@
       "id": "geeksforgeeks:optimal-strategy-for-a-game",
       "title": "Optimal Strategy for a Game",
       "url": "https://practice.geeksforgeeks.org/problems/optimal-strategy-for-a-game/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9038,7 +9433,8 @@
       "id": "url:dad85709d0556576a73dfa66411ce176655d6dae38d1f6aea6e71e3cdd59404f",
       "title": "Optimal Binary Search Tree",
       "url": "https://geeksforgeeks.org/optimal-binary-search-tree-dp-24",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9046,7 +9442,8 @@
       "id": "geeksforgeeks:palindromic-patitioning4845",
       "title": "Palindrome PartitioningProblem",
       "url": "https://practice.geeksforgeeks.org/problems/palindromic-patitioning4845/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9054,7 +9451,8 @@
       "id": "geeksforgeeks:mobile-numeric-keypad5456",
       "title": "Mobile Numeric Keypad Problem [ IMP ]",
       "url": "https://practice.geeksforgeeks.org/problems/mobile-numeric-keypad5456/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9062,7 +9460,8 @@
       "id": "geeksforgeeks:boolean-parenthesization",
       "title": "Boolean Parenthesization Problem",
       "url": "https://practice.geeksforgeeks.org/problems/boolean-parenthesization/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9070,7 +9469,8 @@
       "id": "url:511fd2a6a29ff7a9864a5de7e8d82f8cd0f1eefb1593d0de6e6a0bebb95a02e1",
       "title": "Largest rectangular sub-matrix whose sum is 0",
       "url": "https://geeksforgeeks.org/largest-rectangular-sub-matrix-whose-sum-0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9078,7 +9478,8 @@
       "id": "url:fb3085a677ab240224dba71f61364e0eee3f6a12f5cd57cd6f7bf08e0c5370d6",
       "title": "Largest area rectangular sub-matrix with equal number of 1’s and 0’s [ IMP ]",
       "url": "https://geeksforgeeks.org/largest-area-rectangular-sub-matrix-equal-number-1s-0s",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9086,7 +9487,8 @@
       "id": "geeksforgeeks:maximum-sum-rectangle",
       "title": "Maximum sum rectangle in a 2D matrix",
       "url": "https://practice.geeksforgeeks.org/problems/maximum-sum-rectangle/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9094,7 +9496,8 @@
       "id": "geeksforgeeks:maximum-profit4657",
       "title": "Maximum profit by buying and selling a share at most k times",
       "url": "https://practice.geeksforgeeks.org/problems/maximum-profit4657/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9102,7 +9505,8 @@
       "id": "geeksforgeeks:interleaved-strings",
       "title": "Find if a string is interleaved of two other strings",
       "url": "https://practice.geeksforgeeks.org/problems/interleaved-strings/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9111,6 +9515,7 @@
       "title": "Maximum Length of Pair Chain",
       "url": "https://leetcode.com/problems/maximum-length-of-pair-chain/",
       "paid_only": false,
+      "access_basis": "catalogue",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9118,7 +9523,8 @@
       "id": "geeksforgeeks:set-bits0143",
       "title": "Count set bits in an integer",
       "url": "https://practice.geeksforgeeks.org/problems/set-bits0143/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9126,7 +9532,8 @@
       "id": "geeksforgeeks:finding-the-numbers0215",
       "title": "Find the two non-repeating elements in an array of repeating elements",
       "url": "https://practice.geeksforgeeks.org/problems/finding-the-numbers0215/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9134,7 +9541,8 @@
       "id": "geeksforgeeks:bit-difference",
       "title": "Count number of bits to be flipped to convert A to B",
       "url": "https://practice.geeksforgeeks.org/problems/bit-difference/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9142,7 +9550,8 @@
       "id": "geeksforgeeks:count-total-set-bits",
       "title": "Count total set bits in all numbers from 1 to n",
       "url": "https://practice.geeksforgeeks.org/problems/count-total-set-bits/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9150,7 +9559,8 @@
       "id": "geeksforgeeks:power-of-2",
       "title": "Program to find whether a no is power of two",
       "url": "https://practice.geeksforgeeks.org/problems/power-of-2/0",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9158,7 +9568,8 @@
       "id": "geeksforgeeks:find-position-of-set-bit3706",
       "title": "Find position of the only set bit",
       "url": "https://practice.geeksforgeeks.org/problems/find-position-of-set-bit3706/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     },
@@ -9166,7 +9577,8 @@
       "id": "url:76024b0e29e2f0474fb961c81543036a7a3888106315debdf0a53eb56ecbe19d",
       "title": "Copy set bits in a range",
       "url": "https://geeksforgeeks.org/copy-set-bits-in-a-range",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9174,7 +9586,8 @@
       "id": "url:d031fb5491b13f13224c9955769fc36bccc77a3c0b96d7de48a675c2a189152a",
       "title": "Divide two integers without using multiplication, division and mod operator",
       "url": "https://geeksforgeeks.org/divide-two-integers-without-using-multiplication-division-mod-operator",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9182,7 +9595,8 @@
       "id": "url:1fad1ef9e84b2e80ed737845df007199a80bdc0898a7a80ef48b1ee746018eda",
       "title": "Calculate square of a number without using *, / and pow()",
       "url": "https://geeksforgeeks.org/calculate-square-of-a-number-without-using-and-pow",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "url_only",
       "concepts": []
     },
@@ -9190,7 +9604,8 @@
       "id": "geeksforgeeks:power-set4302",
       "title": "Power Set",
       "url": "https://practice.geeksforgeeks.org/problems/power-set4302/1",
-      "paid_only": null,
+      "paid_only": false,
+      "access_basis": "platform_rule",
       "identity_resolution": "platform_id",
       "concepts": []
     }

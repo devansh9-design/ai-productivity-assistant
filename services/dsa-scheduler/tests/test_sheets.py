@@ -12,6 +12,11 @@ SOURCE = {"source_url": "https://example.org/sheet", "version": "fixture-v1"}
 CATALOGUE = {"problems": [{"id": "leetcode:1", "slug": "two-sum", "title": "Two Sum", "paid_only": False}]}
 
 
+def reviewed_inputs():
+    return (json.loads((ROOT / "data/access-rules.json").read_text(encoding="utf-8")),
+            json.loads((ROOT / "data/source-reviews.json").read_text(encoding="utf-8")))
+
+
 class SheetTests(unittest.TestCase):
     def test_canonical_platform_identities(self):
         known = {p["slug"]: p for p in CATALOGUE["problems"]}
@@ -43,6 +48,57 @@ class SheetTests(unittest.TestCase):
         self.assertEqual([e["title"] for e in sheet["entries"]], ["A", "Theory"])
         self.assertEqual(sheet["entries"][1]["kind"], "learning")
         self.assertIsNone(sheet["entries"][1]["problem_id"])
+
+    def test_access_comes_from_catalogue_then_reviewed_free_hosts(self):
+        rules = {"version": "rules-test", "free_hosts": {"geeksforgeeks.org": "free", "practice.geeksforgeeks.org": "free"}}
+        raw = json.dumps({"Sheet1": [
+            {"Topic:": "A", "Problem: ": "Known", "URL": "https://leetcode.com/problems/two-sum/"},
+            {"Topic:": "A", "Problem: ": "Practice", "URL": "https://practice.geeksforgeeks.org/problems/x/1"},
+            {"Topic:": "A", "Problem: ": "Article", "URL": "https://www.geeksforgeeks.org/some-article/"},
+            {"Topic:": "A", "Problem: ": "Unlisted", "URL": "https://example.org/problem"},
+            {"Topic:": "A", "Problem: ": "New LC", "URL": "https://leetcode.com/problems/brand-new/"}]}).encode()
+        sheet = import_babbar(raw, SOURCE, CATALOGUE, rules)
+        access = [(p["paid_only"], p["access_basis"]) for p in sheet["problems"]]
+        self.assertEqual(access, [(False, "catalogue"), (False, "platform_rule"), (False, "platform_rule"),
+                                  (None, "unverified"), (None, "unverified")])
+        self.assertEqual(sheet["access_rules"], "rules-test")
+        self.assertEqual(sheet["statistics"]["access"], {"catalogue": 1, "platform_rule": 2, "unverified": 2})
+        # Without rules, everything outside the catalogue stays unverified.
+        self.assertEqual(import_babbar(raw, SOURCE, CATALOGUE)["statistics"]["access"],
+                         {"catalogue": 1, "unverified": 4})
+
+    def test_reviewed_slug_renames_and_learning_rows(self):
+        catalogue = {"problems": CATALOGUE["problems"] + [
+            {"id": "leetcode:28", "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+             "title": "Find the Index of the First Occurrence in a String", "paid_only": False}]}
+        reviews = {"version": "reviews-test",
+                   "leetcode_slugs": {"implement-strstr": {"slug": "find-the-index-of-the-first-occurrence-in-a-string"}},
+                   "not_found": {"leetcode-slug:gone": "checked"},
+                   "learning_entries": {"love-babbar-450:2": "code link, not an exercise"}}
+        raw = json.dumps({"Sheet1": [
+            {"Topic:": "S", "Problem: ": "strStr", "URL": "https://leetcode.com/problems/implement-strstr/"},
+            {"Topic:": "G", "Problem: ": "Code", "URL": "https://1drv.ms/t/s!abc"},
+            {"Topic:": "G", "Problem: ": "Gone", "URL": "https://leetcode.com/problems/gone/"}]}).encode()
+        sheet = import_babbar(raw, SOURCE, catalogue, None, reviews)
+        first, code, gone = sheet["entries"]
+        self.assertEqual((first["problem_id"], first["identity_resolution"]), ("leetcode:28", "reviewed_alias"))
+        self.assertEqual(first["source_url"], "https://leetcode.com/problems/implement-strstr/")
+        self.assertEqual(sheet["problems"][0]["url"], "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/")
+        self.assertEqual((code["kind"], code["problem_id"]), ("learning", None))
+        self.assertEqual(code["source_url"], "https://1drv.ms/t/s!abc")
+        self.assertEqual(gone["problem_id"], "leetcode-slug:gone")
+        self.assertEqual(sheet["not_found"], ["leetcode-slug:gone"])
+        self.assertEqual(sheet["source_reviews"], "reviews-test")
+        # An alias whose target is not in the catalogue is ignored rather than invented.
+        self.assertEqual(identify("https://leetcode.com/problems/implement-strstr/", {},
+                                  reviews["leetcode_slugs"])[0], "leetcode-slug:implement-strstr")
+
+    def test_committed_babbar_snapshot_needs_no_unverified_access(self):
+        sheet = json.loads((ROOT / "data/sheets/love-babbar-450.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(p["access_basis"] in ("catalogue", "platform_rule") for p in sheet["problems"]))
+        self.assertEqual(sheet["statistics"]["kinds"], {"practice": 444, "learning": 4})
+        rules = json.loads((ROOT / "data/access-rules.json").read_text(encoding="utf-8"))
+        self.assertNotIn("leetcode.com", rules["free_hosts"])
 
     def test_cp_preserves_tier_and_section_and_repeated_memberships(self):
         text = "# Tier 1\n## Arrays\n| 1 | [One](https://leetcode.com/problems/two-sum/) | LC |\n| 2 | [Again](https://leetcode.com/problems/two-sum/) | LC |\n"
@@ -119,9 +175,30 @@ class SheetTests(unittest.TestCase):
         raw = gzip.decompress(snapshot.read_bytes())
         self.assertEqual(hashlib.sha256(raw).hexdigest(), source["files"][0]["sha256"])
         catalogue = json.loads((ROOT / "data/leetcode-catalogue.json").read_text(encoding="utf-8"))
-        imported = import_striver(raw, source, catalogue)
+        imported = import_striver(raw, source, catalogue, *reviewed_inputs())
         saved = json.loads((ROOT / "data/sheets/striver-a2z.json").read_text(encoding="utf-8"))
         self.assertEqual(imported, saved)
+
+    def test_pinned_community_sources_reproduce_babbar_and_cp_snapshots(self):
+        # data/raw is ignored; scripts/fetch-sheets.ps1 downloads the pinned,
+        # checksummed files. Regeneration must keep membership and order.
+        manifest = json.loads((ROOT / "data/sheet-sources.json").read_text(encoding="utf-8"))
+        catalogue = json.loads((ROOT / "data/leetcode-catalogue.json").read_text(encoding="utf-8"))
+        raw_folder = ROOT / "data/raw/sheets"
+        for kind, sheet_id in (("babbar", "love-babbar-450"), ("cp", "competitive-programming-roadmap")):
+            with self.subTest(sheet=sheet_id):
+                files = {}
+                for entry in manifest[kind]["files"]:
+                    path = raw_folder / entry["path"]
+                    if not path.exists():
+                        self.skipTest("pinned raw sources not downloaded; run scripts/fetch-sheets.ps1")
+                    files[entry["path"]] = path.read_bytes()
+                    self.assertEqual(hashlib.sha256(files[entry["path"]]).hexdigest(), entry["sha256"])
+                raw = files if kind == "cp" else next(iter(files.values()))
+                importer = import_cp if kind == "cp" else import_babbar
+                imported = importer(raw, manifest[kind], catalogue, *reviewed_inputs())
+                saved = json.loads((ROOT / f"data/sheets/{sheet_id}.json").read_text(encoding="utf-8"))
+                self.assertEqual(imported, saved)
 
     def test_real_sheet_example_reports_explicit_single_problem_scope(self):
         sheet = json.loads((ROOT / "data/sheets/competitive-programming-roadmap.json").read_text(encoding="utf-8"))
