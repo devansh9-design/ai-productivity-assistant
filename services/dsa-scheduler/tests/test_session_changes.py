@@ -11,6 +11,7 @@ if find_spec("fastapi") is None or find_spec("httpx") is None:
 
 from fastapi.testclient import TestClient
 from dsa_scheduler.api import create_app
+from support import store
 
 ROOT = Path(__file__).parents[1]
 KEY = "local-session-change-test-key-32-chars"
@@ -21,7 +22,7 @@ class SessionChangeTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.path = Path(self.temp.name) / "history.sqlite"
-        self.client = TestClient(create_app(data_dir=ROOT / "data", api_key=KEY, db_path=self.path))
+        self.client = TestClient(create_app(data_dir=ROOT / "data", api_key=KEY, **store(self.path)))
         self.headers = {"Authorization": f"Bearer {KEY}", "X-Student-ID": str(uuid4())}
         self.goal = str(uuid4())
         self.today = datetime.now(ZoneInfo(TZ)).date()

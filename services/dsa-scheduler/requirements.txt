@@ -1,0 +1,6 @@
+# Hosted (Vercel) dependencies. Keep in step with the api and postgres extras
+# in pyproject.toml.
+fastapi==0.136.1
+pydantic==2.13.3
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4

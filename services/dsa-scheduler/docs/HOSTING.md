@@ -1,0 +1,101 @@
+# Hosting the DSA scheduler
+
+The scheduler runs as its own Vercel project (a Python function, region
+`bom1` next to the Supabase project in `ap-south-1`) and keeps its data in the
+app's Supabase Postgres, in a separate `dsa` schema. It has no disk of its
+own, so restarts and redeploys lose nothing.
+
+```
+browser ──► app (Vercel, Next.js) /api/dsa ──HTTPS + bearer key──► scheduler (Vercel, Python)
+                 │ Supabase auth, goal ownership                        │ role dsa_scheduler
+                 ▼                                                       ▼
+            public schema (RLS)                                   dsa schema (scheduler only)
+```
+
+## What protects the data
+
+- The `dsa` schema is not exposed through Supabase's Data API, and `anon` and
+  `authenticated` have no privileges on it (checked in CI by
+  `scripts/db-tests/dsa-scheduler.sql`).
+- The scheduler connects as `dsa_scheduler`, a login role that can only read
+  and write the `dsa` tables. It cannot see app tables, bypass RLS or create
+  roles. It has a 15-second statement timeout.
+- Every `/v1` call needs the shared `DSA_API_KEY`. The app adds the student's
+  id from Supabase auth; students never call the scheduler directly.
+- Writes for one student take a per-student transaction lock, so retries and
+  double clicks cannot double-count or confirm twice.
+- With `VERCEL` set and no `DSA_DATABASE_URL`, the scheduler refuses to start
+  rather than write to a disk that resets.
+
+## One-time setup
+
+Secrets below are created and pasted by the owner only. Never commit them.
+
+1. **Apply the migration** `supabase/migrations/*_dsa_scheduler_storage.sql`
+   to the Supabase project. It creates the `dsa` schema and the
+   `dsa_scheduler` role with no password, so the role cannot log in yet.
+
+2. **Give the role a password.** Generate one locally:
+
+   ```powershell
+   python -c "import secrets; print(secrets.token_urlsafe(32))"
+   ```
+
+   Then, in the Supabase dashboard's SQL editor:
+
+   ```sql
+   alter role dsa_scheduler with password '<the generated password>';
+   ```
+
+3. **Build the connection string.** In the Supabase dashboard, open
+   **Connect → Transaction pooler** and copy the URI. Replace the user
+   `postgres.<project-ref>` with `dsa_scheduler.<project-ref>` and put the
+   password from step 2 in place of `[YOUR-PASSWORD]`. It looks like:
+
+   ```
+   postgresql://dsa_scheduler.<project-ref>:<password>@aws-<n>-ap-south-1.pooler.supabase.com:6543/postgres
+   ```
+
+4. **Create the scheduler's Vercel project** from this repository with
+   **Root Directory** `services/dsa-scheduler` (framework: FastAPI). Set these
+   Production environment variables:
+
+   | Variable | Value |
+   | --- | --- |
+   | `DSA_API_KEY` | A new value from the same `secrets.token_urlsafe(32)` command |
+   | `DSA_DATABASE_URL` | The connection string from step 3 |
+   | `DSA_ALLOWED_HOSTS` | The project's production domain, e.g. `dsa-scheduler-xyz.vercel.app` |
+
+   Redeploy after setting them.
+
+5. **Point the app at it.** In the app's Vercel project, set Production
+   `DSA_SERVICE_URL` to `https://<that domain>` and `DSA_API_KEY` to the same
+   key as step 4, then redeploy the app.
+
+6. **Check it.** `https://<that domain>/health` should return
+   `{"status":"ok","planning_configured":true,"storage":"postgres"}`, and the
+   DSA page under a goal should load without "not connected".
+
+## Rotating secrets
+
+- **API key:** set a new `DSA_API_KEY` on both projects, then redeploy both.
+  Requests fail with 401 between the two redeploys.
+- **Database password:** run `alter role dsa_scheduler with password '…'`,
+  update `DSA_DATABASE_URL` on the scheduler project, and redeploy it.
+
+## Backups and restore
+
+Scheduler data is ordinary Postgres data in the Supabase project, so it is
+covered by whatever backups that project's plan provides. Check the
+project's **Database → Backups** page for what your plan includes. For a copy you
+control, run `pg_dump --schema=dsa` with a database connection string. A
+single student's data can also be exported through the app (Settings → export,
+which includes the DSA history) or `GET /v1/student-data`.
+
+## Local use is unchanged
+
+Without `DSA_DATABASE_URL`, the scheduler uses a SQLite file as before
+(`DSA_DB_PATH`, default `data/runtime/history.sqlite`). To run the tests on
+Postgres, set `DSA_TEST_DATABASE_URL` to a database where the migrations are
+applied, connecting as `dsa_scheduler`; CI does this on every change
+(`.github/workflows/dsa-scheduler.yml`).

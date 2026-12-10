@@ -259,7 +259,12 @@ and the event loop's internal loopback socket.
    completed history, reconcile daily tasks and reject stale concurrent changes.
    Done when a confirmed assignment can change only through an explicit, auditable
    action with stable history and no accidental calendar edits.
-5. **Production readiness.** Choose hosting with durable SQLite storage or implement
+5. **In progress (2026-12-10): production readiness.** Chosen: a Postgres adapter
+   storing data in the app's Supabase project (`dsa` schema, `dsa_scheduler` role)
+   and the service as its own Vercel Python project. See `HOSTING.md`. Account
+   deletion now deletes the student's scheduler data first. Remaining: owner
+   sets the secrets, then verify the live service.
+   Original brief: Choose hosting with durable SQLite storage or implement
    a reviewed alternative persistence adapter. Verify TLS, secrets, backups/restore,
    host identity/goal authorization, quotas, concurrency limits and observability.
    Done when a restart/restore preserves state and two-user isolation remains proven.

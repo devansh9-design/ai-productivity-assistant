@@ -111,7 +111,12 @@ class SheetTests(unittest.TestCase):
     def test_archived_official_payload_reproduces_striver_snapshot(self):
         manifest = json.loads((ROOT / "data/sheet-sources.json").read_text(encoding="utf-8"))
         source = manifest["striver"]
-        raw = gzip.decompress((ROOT / "data" / source["snapshot_file"]).read_bytes())
+        snapshot = ROOT / "data" / source["snapshot_file"]
+        if not snapshot.exists():
+            # The saved third-party page is kept out of the public repository
+            # (.gitignore); this check runs only where a local copy exists.
+            self.skipTest("local Striver page snapshot not present")
+        raw = gzip.decompress(snapshot.read_bytes())
         self.assertEqual(hashlib.sha256(raw).hexdigest(), source["files"][0]["sha256"])
         catalogue = json.loads((ROOT / "data/leetcode-catalogue.json").read_text(encoding="utf-8"))
         imported = import_striver(raw, source, catalogue)

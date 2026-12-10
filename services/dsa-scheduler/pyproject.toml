@@ -12,9 +12,22 @@ dependencies = []
 [project.optional-dependencies]
 api = ["fastapi==0.136.1", "pydantic==2.13.3", "uvicorn==0.46.0"]
 test = ["httpx==0.28.1"]
+postgres = ["psycopg[binary]==3.3.10", "psycopg-pool==3.3.4"]
 
 [project.scripts]
 dsa-scheduler = "dsa_scheduler.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# Hosted on Vercel from this folder (docs/HOSTING.md). The planning core keeps
+# no install-time dependencies; the hosted service gets them from this group
+# (or requirements.txt, whichever the builder reads).
+[dependency-groups]
+hosted = ["fastapi==0.136.1", "pydantic==2.13.3", "psycopg[binary]==3.3.10", "psycopg-pool==3.3.4"]
+
+[tool.uv]
+default-groups = ["hosted"]
+
+[tool.vercel]
+entrypoint = "index:app"
