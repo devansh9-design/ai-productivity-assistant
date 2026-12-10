@@ -224,6 +224,11 @@ class _Store:
         if any(a.get("session_id") == session["session_id"] for a in self.attempts(student)):
             raise ValueError("an attempt was recorded for this session; its history is kept and it cannot be changed")
 
+    def students(self):
+        """Every student with stored scheduler data, for aggregate pilot reports."""
+        rows = self._all("select student from attempts union select student from proposals order by student")
+        return [row["student"] for row in rows]
+
     def export(self, student):
         proposals = [{**json.loads(r["payload"]), "confirmed": bool(r["confirmed"])}
                      for r in self._all("select payload,confirmed from proposals where student=?", (student,))]
