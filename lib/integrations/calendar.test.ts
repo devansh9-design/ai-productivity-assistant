@@ -6,6 +6,7 @@ import {
   calendarSkipNote,
   classifyCalendarError,
   describeCalendarState,
+  isCalendarProblemResolved,
   isGoogleFailure,
   readCalendarForPlanning,
   tokenErrorCode,
@@ -126,6 +127,31 @@ describe("describeCalendarState", () => {
   it("is not connected without credentials", () => {
     expect(describeCalendarState(DEFAULT_CALENDAR_STATUS, false)).toBe("not_connected");
     expect(describeCalendarState(DEFAULT_CALENDAR_STATUS, true)).toBe("connected");
+  });
+});
+
+describe("isCalendarProblemResolved", () => {
+  const status = (fields: Partial<typeof DEFAULT_CALENDAR_STATUS>) => ({ ...DEFAULT_CALENDAR_STATUS, ...fields });
+  const failed = { lastErrorAt: "2026-12-10T05:20:00Z", lastErrorCode: "reconnect_required" as const };
+
+  it("is false with no recorded problem", () => {
+    expect(isCalendarProblemResolved(DEFAULT_CALENDAR_STATUS)).toBe(false);
+    expect(isCalendarProblemResolved(status({ lastReadAt: "2026-12-10T05:24:00Z" }))).toBe(false);
+  });
+
+  it("is false while no success came after the problem", () => {
+    expect(isCalendarProblemResolved(status(failed))).toBe(false);
+    expect(isCalendarProblemResolved(status({ ...failed, lastReadAt: "2026-12-10T05:00:00Z", lastPublishedAt: "2026-12-09T12:00:00Z" }))).toBe(false);
+    expect(isCalendarProblemResolved(status({ ...failed, lastReadAt: failed.lastErrorAt }))).toBe(false);
+  });
+
+  it("is true once a later read or publish succeeded, matching the Connected badge", () => {
+    const afterRead = status({ ...failed, lastReadAt: "2026-12-10T05:24:36Z" });
+    const afterPublish = status({ ...failed, lastReadAt: "2026-12-10T05:00:00Z", lastPublishedAt: "2026-12-10T05:25:26Z" });
+    for (const fixed of [afterRead, afterPublish]) {
+      expect(isCalendarProblemResolved(fixed)).toBe(true);
+      expect(describeCalendarState(fixed, true)).toBe("connected");
+    }
   });
 });
 

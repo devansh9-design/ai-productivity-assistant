@@ -100,9 +100,19 @@ export function describeCalendarState(status: CalendarIntegrationStatus, connect
   if (status.needsReconnect) return "needs_reconnect";
   if (!connected) return "not_connected";
   if (!status.planningEnabled || !status.publishingEnabled) return "paused";
-  const lastSuccess = Math.max(Date.parse(status.lastReadAt ?? "") || 0, Date.parse(status.lastPublishedAt ?? "") || 0);
-  if (status.lastErrorAt && Date.parse(status.lastErrorAt) > lastSuccess) return "failing";
+  if (status.lastErrorAt && !isCalendarProblemResolved(status)) return "failing";
   return "connected";
+}
+
+/**
+ * True when the last recorded problem has been followed by a successful read
+ * or publish, so it no longer describes the connection. The Settings card
+ * then shows it as fixed instead of repeating its advice.
+ */
+export function isCalendarProblemResolved(status: Pick<CalendarIntegrationStatus, "lastErrorAt" | "lastReadAt" | "lastPublishedAt">): boolean {
+  if (!status.lastErrorAt) return false;
+  const lastSuccess = Math.max(Date.parse(status.lastReadAt ?? "") || 0, Date.parse(status.lastPublishedAt ?? "") || 0);
+  return lastSuccess > Date.parse(status.lastErrorAt);
 }
 
 export const WITHOUT_CALENDAR_FIELD = "without_calendar";
