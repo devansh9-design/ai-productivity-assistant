@@ -20,8 +20,9 @@ import { ActionForm } from "@/components/action-form";
 import { ActionSubmitButton } from "@/components/action-submit-button";
 import { TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
 import { getCompletedToday, getTodayTasks, getTopPriorities } from "@/lib/tasks/filters";
-import { DEFAULT_TIMEZONE, getTodayISODate } from "@/lib/tasks/timezone";
+import { DEFAULT_TIMEZONE } from "@/lib/tasks/timezone";
 import { generateDraftPlan } from "@/lib/plans/actions";
+import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
 import { PlanTimeline } from "@/components/plan-timeline";
 import { PlanHistory } from "@/components/plan-history";
 import { ReplanPanel } from "@/components/replan-panel";
@@ -71,10 +72,16 @@ function TaskRow({ task, activeSession }: { task: Task; activeSession: TaskSessi
   );
 }
 
-export default async function TodayPage() {
+const ACTIVE_PLAN_STATUSES = ["draft", "publishing", "publication_failed", "confirmed"];
+
+export default async function TodayPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const cookieStore = await cookies();
   const timeZone = cookieStore.get(TIMEZONE_COOKIE_NAME)?.value || DEFAULT_TIMEZONE;
-  const todayISODate = getTodayISODate(timeZone);
+  // The Daily schedule card shows today's plan, or tomorrow's with ?plan=tomorrow.
+  // Everything else on the page is about today.
+  const planDay = parsePlanDay((await searchParams).plan);
+  const { todayISODate, planDate } = resolvePlanDate(planDay, timeZone);
+  const planningTomorrow = planDay === "tomorrow";
 
   const supabase = await createClient();
   // Today's routine sessions become tasks before the page reads them.
@@ -104,8 +111,9 @@ export default async function TodayPage() {
       .order("checkin_date", { ascending: false })
       .limit(RECENT_REFLECTIONS_LIMIT)
       .returns<Checkin[]>(),
-    supabase.from("daily_plans").select("*").eq("plan_date", todayISODate).order("version", { ascending: false }).returns<DailyPlan[]>(),
-    supabase.from("fixed_commitments").select("*").eq("commitment_date", todayISODate).order("start_time").returns<FixedCommitment[]>(),
+    // Today's plans, and tomorrow's too when that is the day being planned.
+    supabase.from("daily_plans").select("*").in("plan_date", [...new Set([todayISODate, planDate])]).order("version", { ascending: false }).returns<DailyPlan[]>(),
+    supabase.from("fixed_commitments").select("*").eq("commitment_date", planDate).order("start_time").returns<FixedCommitment[]>(),
     // Display only; the plan actions re-read the switches before any Google call.
     supabase.from("integration_status").select("planning_enabled,publishing_enabled").eq("provider", "google_calendar").maybeSingle<{ planning_enabled: boolean; publishing_enabled: boolean }>(),
     supabase.from("checkins").select("*").eq("checkin_date", todayISODate).eq("type", "morning").maybeSingle<Checkin>(),
@@ -159,8 +167,9 @@ export default async function TodayPage() {
     calendarSwitches?.planning_enabled === false && "Calendar planning is paused: plans do not include your Google Calendar events.",
     calendarSwitches?.publishing_enabled === false && "Publishing is paused: confirmed plans are not added to Google Calendar.",
   ].filter(Boolean).join(" ");
-  const plans = allPlans ?? [];
-  const activePlan = plans.find((p) => ["draft", "publishing", "publication_failed", "confirmed"].includes(p.status)) ?? null;
+  const plans = (allPlans ?? []).filter((p) => p.plan_date === planDate);
+  const activePlan = plans.find((p) => ACTIVE_PLAN_STATUSES.includes(p.status)) ?? null;
+  const hasTodayPlan = (allPlans ?? []).some((p) => p.plan_date === todayISODate && ACTIVE_PLAN_STATUSES.includes(p.status));
   const historyPlans = plans.filter((p) => p.status === "superseded" || p.status === "completed");
   const planIds = plans.map((p) => p.id);
 
@@ -203,6 +212,16 @@ export default async function TodayPage() {
     month: "long",
     day: "numeric",
   }).format(new Date());
+  // planDate is a calendar date, so it is formatted at noon UTC to show that same date.
+  const planDateLabel = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" }).format(new Date(`${planDate}T12:00:00Z`));
+  const scheduleDescription = activePlan
+    ? `${planningTomorrow ? `Tomorrow's plan, ${planDateLabel}: ` : ""}Plan v${activePlan.version} with ${activePlan.buffer_minutes} minutes of protected buffer.`
+    : planningTomorrow
+      ? `Plan ${planDateLabel} tonight from your routines, weekly targets, deadlines and tomorrow's calendar.`
+      : morningCheckin
+        ? "Generate a plan from your check-in, routines, weekly targets and deadlines."
+        : "Start with the morning check-in above, and your plan is built from it.";
+  const generateLabel = `${activePlan ? "Regenerate" : "Generate"} ${planningTomorrow ? "tomorrow's plan" : "plan"}`;
 
   return (
     // The heading and today's cards fill the left column; the month calendar has its own
@@ -214,18 +233,41 @@ export default async function TodayPage() {
         Today
       </h1>
 
-      <MorningCheckinForm existingCheckin={morningCheckin ?? null} hasPlan={activePlan !== null} />
+      <MorningCheckinForm existingCheckin={morningCheckin ?? null} hasPlan={hasTodayPlan} />
 
       <div className="mt-6 card p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div><h2 className="text-lg font-semibold text-slate-900">Daily schedule</h2><p className="mt-1 text-sm text-slate-600">{activePlan ? `Plan v${activePlan.version} with ${activePlan.buffer_minutes} minutes of protected buffer.` : morningCheckin ? "Generate a plan from your check-in, routines, weekly targets and deadlines." : "Start with the morning check-in above, and your plan is built from it."}</p>
-            {morningCheckin && <p className="mt-1 text-sm text-slate-600">Today&apos;s check-in: {morningSummary(morningCheckin)}.</p>}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="text-lg font-semibold text-slate-900">Daily schedule</h2>
+              <nav aria-label="Day to plan" className="inline-flex rounded-lg bg-slate-100 p-0.5 text-sm font-medium">
+                {(["today", "tomorrow"] as const).map((day) => (
+                  <Link
+                    key={day}
+                    href={day === "today" ? "/today" : "/today?plan=tomorrow"}
+                    scroll={false}
+                    aria-current={planDay === day ? "page" : undefined}
+                    className={`rounded-md px-3 py-1 ${planDay === day ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}
+                  >
+                    {day === "today" ? "Today" : "Tomorrow"}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+            <p className="mt-1 text-sm text-slate-600">{scheduleDescription}</p>
+            {!planningTomorrow && morningCheckin && <p className="mt-1 text-sm text-slate-600">Today&apos;s check-in: {morningSummary(morningCheckin)}.</p>}
             {calendarPauseNote && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{calendarPauseNote} <Link href="/settings" className="font-semibold underline">Change in Settings</Link></p>}</div>
-          {(morningCheckin || activePlan) && <ActionForm action={generateDraftPlan} resetOnSuccess={false}><ActionSubmitButton pendingLabel="Generating..." className="btn-primary">{activePlan ? "Regenerate plan" : "Generate plan"}</ActionSubmitButton></ActionForm>}
+          {(planningTomorrow || morningCheckin || activePlan) && (
+            <ActionForm action={generateDraftPlan} resetOnSuccess={false}>
+              <input type="hidden" name={PLAN_DAY_FIELD} value={planDay} />
+              <ActionSubmitButton pendingLabel="Generating..." className="btn-primary">{generateLabel}</ActionSubmitButton>
+            </ActionForm>
+          )}
         </div>
       </div>
 
-      <WeekPrioritiesCard priorities={weekPlan?.priorities ?? []} />
+      {/* The week's priorities are about today, so they stay out of tomorrow's view. */}
+      {!planningTomorrow && <WeekPrioritiesCard priorities={weekPlan?.priorities ?? []} />}
 
       {activePlan && (
         <PlanTimeline
@@ -237,7 +279,8 @@ export default async function TodayPage() {
         />
       )}
 
-      {activePlan && (activePlan.status === "draft" || activePlan.status === "confirmed") && (
+      {/* Replanning reworks the rest of today, so it is offered on today's plan only. */}
+      {!planningTomorrow && activePlan && (activePlan.status === "draft" || activePlan.status === "confirmed") && (
         <ReplanPanel lowEnergyMaxBlockMinutes={personalization.preferences.lowEnergyMaxBlockMinutes} />
       )}
 

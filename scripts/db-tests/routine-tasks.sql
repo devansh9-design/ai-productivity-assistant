@@ -92,7 +92,29 @@ reset role;
 insert into routine_results select 'the first student''s tasks are untouched by the other student',
   (select count(*) = 0 from public.tasks where occurrence_date = '2026-10-26'), '';
 
--- 7. Signed-out callers cannot run it.
+-- 7. Planning tomorrow the evening before (issue #16): tomorrow's tasks are
+-- created, today's unfinished session is not marked missed, earlier days' are.
+set role authenticated;
+set test.uid = '88888888-0000-4000-8000-000000000088';
+insert into public.routines (id, goal_id, title, days_of_week, minutes, priority, start_date, active) values
+  ('bbbb0000-0000-4000-8000-000000000005', null, 'Stretch', '{1,2,3,4,5,6,7}', 10, 'low', '2027-02-01', true);
+select public.materialize_routine_tasks('2027-02-01');
+select public.materialize_routine_tasks('2027-02-02');
+insert into created select '2027-02-03', public.materialize_routine_tasks('2027-02-03', '2027-02-02');
+insert into routine_results select 'planning tomorrow creates tomorrow''s routine tasks',
+  (select n = 2 from created where day = '2027-02-03')
+  and (select count(*) = 1 from public.tasks where occurrence_date = '2027-02-03' and title = 'Stretch'), '';
+insert into routine_results select 'planning tomorrow leaves today''s unfinished session open',
+  (select status = 'todo' from public.tasks where occurrence_date = '2027-02-02' and title = 'Stretch'), '';
+insert into routine_results select 'planning tomorrow still marks earlier days missed',
+  (select status = 'skipped' from public.tasks where occurrence_date = '2027-02-01' and title = 'Stretch'), '';
+select public.materialize_routine_tasks('2027-02-02', '2027-02-09');
+insert into routine_results select 'a missed-before date after the day itself is capped at the day',
+  (select status = 'todo' from public.tasks where occurrence_date = '2027-02-02' and title = 'Stretch')
+  and (select status = 'todo' from public.tasks where occurrence_date = '2027-02-03' and title = 'Stretch'), '';
+reset role;
+
+-- 8. Signed-out callers cannot run it.
 set role anon;
 set test.uid = '';
 select pg_temp.expect_error('signed-out caller cannot create routine tasks',
