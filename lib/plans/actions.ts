@@ -22,6 +22,7 @@ import type { PlanningProposal } from "@/lib/ai/proposal";
 import { errorFields, log } from "@/lib/log";
 import { materializeRoutineTasks } from "@/lib/routines/materialize";
 import { minutesFromHHMM } from "@/lib/time";
+import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
 import { describePlanFit, morningPolicy, weeklyTargetTaskIds } from "@/lib/checkins/morning";
 import { loadGoalsBehindWeeklyTarget } from "@/lib/checkins/load";
 
@@ -56,10 +57,12 @@ export async function generateDraftPlan(formData?: FormData) {
   const { supabase, user } = await requireUser();
   const cookieStore = await cookies();
   const timeZone = cookieStore.get(TIMEZONE_COOKIE_NAME)?.value || DEFAULT_TIMEZONE;
-  const planDate = getTodayISODate(timeZone);
-  const weekday = new Date(`${planDate}T00:00:00Z`).getUTCDay();
-  // Today's routine sessions become tasks before the plan reads them.
-  await materializeRoutineTasks(supabase, planDate);
+  // Today by default; tomorrow when planning the next day the evening before.
+  const { day, planDate, todayISODate, weekday, earliestStartTime } = resolvePlanDate(parsePlanDay(formData?.get(PLAN_DAY_FIELD)), timeZone);
+  // The planned day's routine sessions become tasks before the plan reads them.
+  // Only days before today count as missed, so planning tomorrow leaves
+  // today's unfinished routine sessions alone.
+  await materializeRoutineTasks(supabase, planDate, day === "tomorrow" ? todayISODate : undefined);
 
   const [{ data: rules, error: rulesError }, { data: commitments, error: commitmentsError }, { data: tasks, error: tasksError }, { data: existingActivePlan }, { data: morningCheckin, error: checkinError }] = await Promise.all([
     supabase.from("availability_rules").select("*").eq("weekday", weekday),
@@ -106,8 +109,9 @@ export async function generateDraftPlan(formData?: FormData) {
     policy: {
       bufferPercent: personalization.preferences.bufferPercent,
       durationFactor: personalization.durationFactor,
-      // Generating mid-day must not place new work in time that has already passed.
-      earliestStartTime: getLocalTimeHHMM(timeZone),
+      // Generating mid-day must not place new work in time that has already
+      // passed. Only today has such a time: all of tomorrow is still ahead.
+      earliestStartTime,
       // This week's chosen priorities rank first among otherwise similar work.
       priorityTaskIds,
       // Work for goals still short of this week's target comes first on a light day.
@@ -166,6 +170,7 @@ async function applyAIProposal(proposal: PlanningProposal, conversationId?: stri
 
   const cookieStore = await cookies();
   const timeZone = cookieStore.get(TIMEZONE_COOKIE_NAME)?.value || DEFAULT_TIMEZONE;
+  // AI proposals change today's plan only; tomorrow is planned with Generate plan.
   let planDate: string;
   try { new Intl.DateTimeFormat("en-US", { timeZone }); planDate = getTodayISODate(timeZone); } catch { throw new Error("Invalid timezone detected. Please refresh and try again."); }
   const nowMinutes = timeMinutes(getLocalTimeHHMM(timeZone));
@@ -324,7 +329,7 @@ async function publishPlan(formData: FormData) {
     const { error: pausedCompletionError } = await supabase.rpc("complete_daily_plan_publication", { p_plan_id: plan.id });
     if (pausedCompletionError) { await markPublicationFailed(); throw new Error(`The plan could not be confirmed: ${pausedCompletionError.message}`); }
     revalidatePath("/today");
-    return { message: "Plan confirmed. Google Calendar was not updated because publishing is paused in Settings; AI Planner events from an earlier version of today's plan, if any, were left as they were." };
+    return { message: "Plan confirmed. Google Calendar was not updated because publishing is paused in Settings; AI Planner events from an earlier version of this day's plan, if any, were left as they were." };
   }
 
   const tokenResult = await getValidAccessToken(user.id);
