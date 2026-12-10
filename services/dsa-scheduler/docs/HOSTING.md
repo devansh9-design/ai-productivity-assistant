@@ -85,11 +85,49 @@ Secrets below are created and pasted by the owner only. Never commit them.
 
 ## Backups and restore
 
-Scheduler data is ordinary Postgres data in the Supabase project, so it is
-covered by whatever backups that project's plan provides. Check the
-project's **Database → Backups** page for what your plan includes. For a copy you
-control, run `pg_dump --schema=dsa` with a database connection string. A
-single student's data can also be exported through the app (Settings → export,
+**The Supabase project is on the free plan, which has no automatic backups**
+(Supabase backs up Pro plans and above daily). Scheduler backups are therefore
+your own: `dsa_scheduler.backup` takes a consistent snapshot of the `dsa` tables
+into one JSON file with a checksum.
+
+**Weekly backup and drill** (about a minute). In PowerShell, from
+`services/dsa-scheduler`, with the `dsa_scheduler` connection string:
+
+```powershell
+$env:DSA_DATABASE_URL = "<dsa_scheduler connection string>"
+./scripts/backup-drill.ps1
+```
+
+It writes `%USERPROFILE%\dsa-backups\dsa-<date>.json`, checks production against
+it, restores it into a scratch SQLite file, and checks that every student reads
+back identically through the scheduler before deleting the scratch copy.
+Backup files contain student data: keep them private and out of the repository,
+and delete old ones you no longer need.
+
+**Restoring after data loss.** Restore never overwrites: it refuses if any chosen
+student already has scheduler data, and then writes nothing.
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"
+# Everyone (for an empty or rebuilt dsa schema):
+python -m dsa_scheduler.backup restore --file <backup.json>
+# One student whose data was lost (their app user id):
+python -m dsa_scheduler.backup restore --file <backup.json> --student <user id>
+```
+
+Restore then verifies the result itself. Attempts keep their order but get new
+sequence numbers, so drafts that were never confirmed must be generated again;
+confirmed plans, session changes and goal versions are unaffected. Rate-limit
+counters are not restored. To restore a student who was deleted on purpose, do
+not: account deletion removes DSA history by design.
+
+**Drill record.** 2026-12-10: tool round trip tested on SQLite locally and on
+Postgres in CI (`tests/test_backup.py`). In production, every `dsa` row was
+re-inserted under a temporary name inside a transaction, compared by checksum
+(all four student tables identical) and rolled back; production was unchanged.
+The first full `backup-drill.ps1` run needs the connection string, so it is yours.
+
+A single student's data can also be exported through the app (Settings → export,
 which includes the DSA history) or `GET /v1/student-data`.
 
 ## Local use is unchanged

@@ -277,9 +277,13 @@ and the event loop's internal loopback socket.
    Postgres storage over TLS, data routes refuse requests without the API key, and
    the production app's DSA page loads history and saves a draft proposal to
    `dsa.proposals` through the pooler as `dsa_scheduler`. Every request may land
-   on a fresh function instance, so state already survives restarts. Remaining:
-   a backup/restore drill, and a live two-account isolation check (proven in CI
-   and against a local service, not yet in production).
+   on a fresh function instance, so state already survives restarts. The free
+   Supabase plan has no automatic backups, so `dsa_scheduler.backup` dumps,
+   restores (never overwriting a student) and verifies; `scripts/backup-drill.ps1`
+   runs the weekly drill. Production rows passed a rolled-back restore rehearsal
+   on 2026-12-10 (`HOSTING.md`). Remaining: the owner's first full drill run, and
+   a live two-account isolation check (proven in CI and against a local service,
+   not yet in production).
    Original brief: Choose hosting with durable SQLite storage or implement
    a reviewed alternative persistence adapter. Verify TLS, secrets, backups/restore,
    host identity/goal authorization, quotas, concurrency limits and observability.
