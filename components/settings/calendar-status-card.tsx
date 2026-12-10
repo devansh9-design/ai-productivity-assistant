@@ -2,7 +2,7 @@ import { ActionForm } from "@/components/action-form";
 import { ActionSubmitButton } from "@/components/action-submit-button";
 import { disconnectGoogleCalendar } from "@/lib/google/actions";
 import { updateCalendarSwitches } from "@/lib/integrations/actions";
-import { describeCalendarState, type CalendarIntegrationStatus, type CalendarState } from "@/lib/integrations/calendar";
+import { describeCalendarState, isCalendarProblemResolved, type CalendarIntegrationStatus, type CalendarState } from "@/lib/integrations/calendar";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
 const STATE_BADGES: Record<CalendarState | "unknown", { label: string; className: string; dot: string }> = {
@@ -37,6 +37,7 @@ export function CalendarStatusCard({ connected, status, timeZone, oauthResult, o
   // planning and publishing stop with an error until it can be read.
   const state = status ? describeCalendarState(status, connected) : connected ? "unknown" : "not_connected";
   const badge = STATE_BADGES[state];
+  const problemResolved = status ? isCalendarProblemResolved(status) : false;
   // Name the paused switch when only one is off.
   const badgeLabel = state === "paused" && status && status.planningEnabled !== status.publishingEnabled
     ? (status.planningEnabled ? "Publishing paused" : "Planning paused")
@@ -84,9 +85,10 @@ export function CalendarStatusCard({ connected, status, timeZone, oauthResult, o
           <div className="rounded-lg bg-slate-50 px-3 py-2"><dt className="text-slate-500">Last calendar read</dt><dd className="font-medium text-slate-900">{format(status.lastReadAt)}</dd></div>
           <div className="rounded-lg bg-slate-50 px-3 py-2"><dt className="text-slate-500">Last published</dt><dd className="font-medium text-slate-900">{format(status.lastPublishedAt)}</dd></div>
           <div className="rounded-lg bg-slate-50 px-3 py-2"><dt className="text-slate-500">Last problem</dt><dd className="font-medium text-slate-900">
-            {status.lastErrorAt ? `${format(status.lastErrorAt)} while ${status.lastErrorOperation === "publish" ? "publishing" : "reading"}` : "None"}
+            {status.lastErrorAt ? `${format(status.lastErrorAt)} while ${status.lastErrorOperation === "publish" ? "publishing" : "reading"}${problemResolved ? ", fixed since" : ""}` : "None"}
           </dd></div>
-          {status.lastErrorMessage && <p className="text-slate-600 sm:col-span-3">{status.lastErrorMessage}</p>}
+          {/* Its advice (such as "reconnect") only applies until a later success. */}
+          {status.lastErrorMessage && !problemResolved && <p className="text-slate-600 sm:col-span-3">{status.lastErrorMessage}</p>}
         </dl>
       )}
 
