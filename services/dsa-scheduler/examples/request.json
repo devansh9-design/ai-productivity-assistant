@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "dataset_version": "synthetic-demo-v1",
+  "sheet_id": "demo-only",
+  "mode": "concept_coverage",
+  "timezone": "Asia/Kolkata",
+  "start_date": "2026-11-01",
+  "deadline": "2026-11-03",
+  "seed": 42,
+  "revision_percent": 20,
+  "target_concepts": ["array_traversal", "hash_lookup", "sliding_window"],
+  "completed_problem_ids": [],
+  "daily_budgets": [
+    {"date": "2026-11-01", "minutes": 60},
+    {"date": "2026-11-02", "minutes": 45},
+    {"date": "2026-11-03", "minutes": 60}
+  ],
+  "problems": [
+    {"id": "demo:array", "title": "Synthetic array exercise", "estimated_minutes": 20, "concepts": ["array_traversal"]},
+    {"id": "demo:hash", "title": "Synthetic lookup exercise", "estimated_minutes": 25, "concepts": ["hash_lookup"], "prerequisite_ids": ["demo:array"]},
+    {"id": "demo:window", "title": "Synthetic window exercise", "estimated_minutes": 35, "concepts": ["sliding_window"], "prerequisite_ids": ["demo:hash"]}
+  ]
+}

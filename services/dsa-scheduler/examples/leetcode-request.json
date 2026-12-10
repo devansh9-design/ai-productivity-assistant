@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "sheet_id": "custom-leetcode-starter",
+  "mode": "concept_coverage",
+  "timezone": "Asia/Kolkata",
+  "start_date": "2026-11-01",
+  "deadline": "2026-11-03",
+  "seed": 42,
+  "include_paid": false,
+  "revision_percent": 20,
+  "target_concepts": ["hash_complement_lookup", "variable_sliding_window", "binary_search_exact_match"],
+  "completed_problem_ids": [],
+  "daily_budgets": [
+    {"date": "2026-11-01", "minutes": 60},
+    {"date": "2026-11-02", "minutes": 60},
+    {"date": "2026-11-03", "minutes": 60}
+  ]
+}

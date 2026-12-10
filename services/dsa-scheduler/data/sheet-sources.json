@@ -1,0 +1,92 @@
+{
+  "striver": {
+    "source_url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
+    "version": "striver-a2z-public-2026-10-25-52fb64a2d8dd",
+    "retrieved_at": "2026-10-25",
+    "authority": "Official public page syllabus; includes lessons and contests",
+    "license": "No separate dataset license identified; metadata and source links only",
+    "files": [
+      {
+        "path": "striver.html",
+        "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
+        "sha256": "52fb64a2d8dd65ee025057389f60bfc6405b9a447c96e5332bd48ea4c1958160"
+      }
+    ],
+    "snapshot_file": "source-snapshots/striver-2026-10-25.html.gz"
+  },
+  "babbar": {
+    "source_url": "https://github.com/AsishRaju/450-DSA",
+    "version": "babbar-community-c375f2df88067cb35ce41565d47f15539fe452f6",
+    "revision": "c375f2df88067cb35ce41565d47f15539fe452f6",
+    "retrieved_at": "2026-10-25",
+    "authority": "Community tracker credited by DeepF02/DSA-450; not a first-party export",
+    "license": "No repository license identified; metadata and links only",
+    "files": [
+      {
+        "path": "babbar.json",
+        "url": "https://raw.githubusercontent.com/AsishRaju/450-DSA/c375f2df88067cb35ce41565d47f15539fe452f6/450DSA.json",
+        "sha256": "10e1a98b5aeb31b902c60aadfc0b805abb94fa55ad7b0ae32ad34a06df46c215"
+      }
+    ]
+  },
+  "cp": {
+    "source_url": "https://github.com/me-jain-anurag/competitive-programming-roadmap",
+    "version": "cp-roadmap-8edd19bf0fc11577725cd8b4d6e57d671f687257",
+    "revision": "8edd19bf0fc11577725cd8b4d6e57d671f687257",
+    "retrieved_at": "2026-10-25",
+    "authority": "User-selected community roadmap; not an official ACM syllabus",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "tier_01_newbie.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_01_newbie.md",
+        "sha256": "cc390ee87b31fb22cd0285194fd14ff74861fea2cf2cde9a9bc3d95c09a8bce9"
+      },
+      {
+        "path": "tier_02_pupil.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_02_pupil.md",
+        "sha256": "0ac6e51bbd96676444798043ee58ad195bfba612aa65629f93af747a79f14294"
+      },
+      {
+        "path": "tier_03_specialist.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_03_specialist.md",
+        "sha256": "e8b97adc5a4ea75a24e1f895570b7a80e7122b250b31240722f3e24f76b187d3"
+      },
+      {
+        "path": "tier_04_expert.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_04_expert.md",
+        "sha256": "f53d9d45f797014fead6ca7253c1d60fc70eb42347921b695b4f8ae6bb81bef2"
+      },
+      {
+        "path": "tier_05_candidate_master.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_05_candidate_master.md",
+        "sha256": "478c00af1f56c44934932186be6f539be315e418ed280a0a8bc3372497368c1e"
+      },
+      {
+        "path": "tier_06_master.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_06_master.md",
+        "sha256": "5048f35f9c5f554787b9e0e90855585a734486cb1f2e5a8f7cd2a5b07696ad5c"
+      },
+      {
+        "path": "tier_07_international_master.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_07_international_master.md",
+        "sha256": "8595b35cec977364e1ae88efc52491dbb9c3ffe4fa29bd02dd1a8871bb32519e"
+      },
+      {
+        "path": "tier_08_grandmaster.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_08_grandmaster.md",
+        "sha256": "480f03ea6dcca241e21af8614957a876a9c9fbcb6bcf22624461c1f666bfe202"
+      },
+      {
+        "path": "tier_09_international_grandmaster.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_09_international_grandmaster.md",
+        "sha256": "ec6c17bad07588bf508cc25fead4a0d4067cd1624cfbb378de76fa5b7a0a68ad"
+      },
+      {
+        "path": "tier_10_legendary_grandmaster.md",
+        "url": "https://raw.githubusercontent.com/me-jain-anurag/competitive-programming-roadmap/8edd19bf0fc11577725cd8b4d6e57d671f687257/tier_10_legendary_grandmaster.md",
+        "sha256": "41d972592df7e3b9aea57610d3245a3bd80cdbfa4e2c6b44f89e5eb09e694af3"
+      }
+    ]
+  }
+}

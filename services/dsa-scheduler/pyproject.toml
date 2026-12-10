@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsa-scheduler"
+version = "0.1.0"
+description = "Independent, deterministic DSA study planning core"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi==0.136.1", "pydantic==2.13.3", "uvicorn==0.46.0"]
+test = ["httpx==0.28.1"]
+
+[project.scripts]
+dsa-scheduler = "dsa_scheduler.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
