@@ -14,6 +14,12 @@ A multi-user planner that turns long-term goals into month, week and day plans, 
 - **Google Calendar sync** over OAuth 2.0. It reads your events so plans work around them, and it writes planned tasks back.
 - **Data export** and a privacy page. Sign-in uses Supabase Auth with email and password reset.
 
+## Student access
+
+Email verification is automatic after the one-time Supabase setup: enable **Confirm email**, configure custom SMTP and production URLs, and install the email templates in `supabase/templates/` through the hosted dashboard. Signup requests the email automatically; clicking its link verifies the address and starts a session without administrator approval. The callback also accepts older PKCE links. See [launch-checklist.md](docs/planning/launch-checklist.md) for configuration and live email checks.
+
+Google Calendar remains optional, with manual tester enrollment. Keep the Google OAuth app in **Testing** and add each student's Google account to its test-user list before they connect in Settings. Registering or confirming an app account does not grant Calendar access.
+
 ## Engineering highlights
 
 - **Each user's data stays separate.** Every table has Postgres Row Level Security, created across 38 SQL migrations. Trigger-based checks stop a foreign key from pointing at another user's row, which RLS alone does not prevent. Server Actions also filter by `user_id` as a second layer of protection.

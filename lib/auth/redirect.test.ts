@@ -9,6 +9,8 @@ describe("getSafeRedirectPath", () => {
   it("rejects external and protocol-relative paths", () => {
     expect(getSafeRedirectPath("https://attacker.example")).toBe("/today");
     expect(getSafeRedirectPath("//attacker.example")).toBe("/today");
+    expect(getSafeRedirectPath("/\\attacker.example")).toBe("/today");
+    expect(getSafeRedirectPath("/\n/attacker.example")).toBe("/today");
     expect(getSafeRedirectPath(null, "/login")).toBe("/login");
   });
 });

@@ -2,6 +2,10 @@
 
 What has to happen outside the code before other students use the app, and how to run their first week. Production: `https://ai-productivity-assistant-eta.vercel.app`.
 
+**Access policy (2026-10-24):** email confirmation is self-service: Supabase sends the email automatically on signup, and the student verifies ownership by clicking the link. Do not manually approve or mark student accounts confirmed. Google Calendar remains optional and uses manual Google test-user enrollment; email confirmation never enrolls a Calendar tester.
+
+**Deferred task (2026-10-25):** finish SMTP/URL/template dashboard configuration and live signup, resend and password-reset verification later. The code changes are prepared; live email readiness remains unchecked and blocks launch. DSA scheduler development proceeds separately in `services/dsa-scheduler/`.
+
 ## 1. Supabase: emails that actually reach students (blocker)
 
 Supabase's built-in email sender only delivers to members of your Supabase team, and only a few emails an hour. Students wouldn't get their confirmation or password-reset emails. Set up your own sender:
@@ -15,8 +19,14 @@ Supabase's built-in email sender only delivers to members of your Supabase team,
 4. **Authentication → URL Configuration**:
    - Site URL: `https://ai-productivity-assistant-eta.vercel.app`
    - Redirect URLs: add `https://ai-productivity-assistant-eta.vercel.app/auth/callback` (and `http://localhost:3000/auth/callback` for local testing).
-5. **Authentication → Sign In / Providers → Email**: keep **Confirm email** on.
-6. Test: sign up with a second email address you own, confirm it, sign out, then use **Forgot password?** and set a new password. Each link must be opened in the same browser that asked for it.
+5. **Authentication → Sign In / Providers → Email**: keep **Confirm email** on. This makes signup send a verification email automatically; do not disable confirmation to bypass SMTP setup.
+6. After deploying the updated `/auth/callback` route, open **Authentication → Email Templates** and copy the contents of:
+   - `supabase/templates/confirmation.html` into **Confirm signup**.
+   - `supabase/templates/recovery.html` into **Reset password**.
+   These templates send the one-time token hash to the app, which verifies it with Supabase and creates the session automatically. They use the configured Site URL, so point that URL at the deployment being tested. SMTP credentials belong in Supabase, never in browser environment variables. Disable email-link tracking in the SMTP provider.
+7. Test with an address outside your Supabase team: sign up, receive the email without administrator action, and open it in a different browser. Confirm that onboarding opens, then sign out and sign in. Test resend, an expired/reused link, and **Forgot password?** in another browser. Reset must open the password form. Previously sent default PKCE links still work, but only in the browser that requested them.
+
+The HTML files are deployment inputs, not an automatic change to hosted Supabase settings. SMTP, Confirm email, Site URL, allowed redirects and hosted templates must be configured once in the dashboard before live email verification can be considered ready.
 
 ## 2. Vercel
 
@@ -25,11 +35,13 @@ Supabase's built-in email sender only delivers to members of your Supabase team,
 
 ## 3. Google Calendar testers
 
-The calendar scope needs Google's app verification before more than 100 people can connect. Until then:
+Keep Calendar access manual for this release. Google enforces the tester allowlist; the app does not automatically enroll students or publish the OAuth app:
 
 1. Google Cloud console → **APIs & Services → OAuth consent screen → Audience** → keep publishing status **Testing**.
 2. Under **Test users**, add the Google email of each student who asks (they email `shringidevansh@gmail.com`; Settings tells them how). Up to 100.
 3. Students not on the list see Google's "Access blocked" page; the app explains this before they click Connect.
+4. Tell the student once their exact Google account has been added; they then select **Connect Google Calendar** in Settings and grant consent themselves. App signup and email verification stay independent of this list.
+5. In Testing mode, Calendar authorizations expire after seven days, so testers may need to reconnect. Production publishing and scope verification are deferred; do not switch modes as part of email setup.
 
 ## 4. First week with 2–3 students
 
