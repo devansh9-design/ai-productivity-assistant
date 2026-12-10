@@ -1,0 +1,2381 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DSA Scheduler",
+    "description": "Draft study proposals only. Local development API.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sheets": {
+      "get": {
+        "summary": "List Sheets",
+        "operationId": "list_sheets_v1_sheets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SheetSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Sheets V1 Sheets Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/concepts": {
+      "get": {
+        "summary": "Concepts",
+        "operationId": "concepts_v1_concepts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/coverage": {
+      "get": {
+        "summary": "Concept Coverage",
+        "operationId": "concept_coverage_v1_coverage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/sheets/{sheet_id}/entries": {
+      "get": {
+        "summary": "Sheet Entries",
+        "operationId": "sheet_entries_v1_sheets__sheet_id__entries_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sheet_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sheet Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plans": {
+      "post": {
+        "summary": "Custom Plan",
+        "operationId": "custom_plan_v1_plans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/plans/leetcode": {
+      "post": {
+        "summary": "Leetcode Plan",
+        "operationId": "leetcode_plan_v1_plans_leetcode_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeetCodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/plans/sheet": {
+      "post": {
+        "summary": "Sheet Plan",
+        "operationId": "sheet_plan_v1_plans_sheet_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SheetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/recommendations": {
+      "post": {
+        "summary": "Recommendation",
+        "operationId": "recommendation_v1_recommendations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/attempts": {
+      "post": {
+        "summary": "Record Attempt",
+        "operationId": "record_attempt_v1_attempts_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttemptRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptRequest"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/progress": {
+      "get": {
+        "summary": "Student Progress",
+        "operationId": "student_progress_v1_progress_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/proposals": {
+      "post": {
+        "summary": "Proposal",
+        "operationId": "proposal_v1_proposals_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposalResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/proposals/{proposal_id}/confirm": {
+      "post": {
+        "summary": "Confirm",
+        "operationId": "confirm_v1_proposals__proposal_id__confirm_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Proposal Id"
+            }
+          },
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposalResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}/changes": {
+      "post": {
+        "summary": "Preview Session Change",
+        "operationId": "preview_session_change_v1_sessions__session_id__changes_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionChangeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/session-changes/{change_id}/confirm": {
+      "post": {
+        "summary": "Confirm Session Change",
+        "operationId": "confirm_session_change_v1_session_changes__change_id__confirm_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "change_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Change Id"
+            }
+          },
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "get": {
+        "summary": "Sessions",
+        "operationId": "sessions_v1_sessions_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Day"
+            }
+          },
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/upcoming": {
+      "get": {
+        "summary": "Upcoming",
+        "operationId": "upcoming_v1_upcoming_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Goal Id"
+            }
+          },
+          {
+            "name": "from_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "From Day"
+            }
+          },
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/student-data": {
+      "get": {
+        "summary": "Export Student",
+        "operationId": "export_student_v1_student_data_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Student",
+        "operationId": "delete_student_v1_student_data_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-student-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "X-Student-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdaptiveResponse": {
+        "properties": {
+          "algorithm_version": {
+            "type": "string",
+            "const": "adaptive-v1",
+            "title": "Algorithm Version"
+          },
+          "base_plan": {
+            "$ref": "#/components/schemas/PlanResponse"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/StudySession"
+            },
+            "type": "array",
+            "title": "Sessions"
+          },
+          "daily_totals": {
+            "items": {
+              "$ref": "#/components/schemas/DailyTotal"
+            },
+            "type": "array",
+            "title": "Daily Totals"
+          },
+          "duration_factor": {
+            "type": "number",
+            "title": "Duration Factor"
+          },
+          "calibration_samples": {
+            "type": "integer",
+            "title": "Calibration Samples"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/ProgressResponse"
+          },
+          "pending_reviews": {
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            },
+            "type": "array",
+            "title": "Pending Reviews"
+          },
+          "locked_budget_conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/BudgetConflict"
+            },
+            "type": "array",
+            "title": "Locked Budget Conflicts"
+          },
+          "feasible": {
+            "type": "boolean",
+            "title": "Feasible"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy"
+          },
+          "source_sheet_scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SheetScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "algorithm_version",
+          "base_plan",
+          "sessions",
+          "daily_totals",
+          "duration_factor",
+          "calibration_samples",
+          "progress",
+          "pending_reviews",
+          "locked_budget_conflicts",
+          "feasible",
+          "policy"
+        ],
+        "title": "AdaptiveResponse"
+      },
+      "Assignment": {
+        "properties": {
+          "problem_id": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Problem Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "problem_id",
+          "title",
+          "estimated_minutes"
+        ],
+        "title": "Assignment"
+      },
+      "AttemptRequest": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Attempt Id"
+          },
+          "goal_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Goal Id"
+          },
+          "problem_id": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Problem Id"
+          },
+          "attempt_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Attempt Date"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone",
+            "default": "Asia/Kolkata"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "solved",
+              "failed",
+              "skipped"
+            ],
+            "title": "Outcome"
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Minutes"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
+          },
+          "used_hint": {
+            "type": "boolean",
+            "title": "Used Hint",
+            "default": false
+          },
+          "used_editorial": {
+            "type": "boolean",
+            "title": "Used Editorial",
+            "default": false
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "goal_id",
+          "problem_id",
+          "attempt_date",
+          "outcome",
+          "minutes",
+          "estimated_minutes"
+        ],
+        "title": "AttemptRequest"
+      },
+      "BudgetConflict": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Date"
+          },
+          "locked_minutes": {
+            "type": "integer",
+            "title": "Locked Minutes"
+          },
+          "budget_minutes": {
+            "type": "integer",
+            "title": "Budget Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "date",
+          "locked_minutes",
+          "budget_minutes"
+        ],
+        "title": "BudgetConflict"
+      },
+      "ChangeConfirmRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Session Id"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "timezone"
+        ],
+        "title": "ChangeConfirmRequest"
+      },
+      "DailyBudget": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Date"
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "date",
+          "minutes"
+        ],
+        "title": "DailyBudget"
+      },
+      "DailyTotal": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Date"
+          },
+          "budget_minutes": {
+            "type": "integer",
+            "title": "Budget Minutes"
+          },
+          "assigned_minutes": {
+            "type": "integer",
+            "title": "Assigned Minutes"
+          },
+          "revision_reserved_minutes": {
+            "type": "integer",
+            "title": "Revision Reserved Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "date",
+          "budget_minutes",
+          "assigned_minutes",
+          "revision_reserved_minutes"
+        ],
+        "title": "DailyTotal"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "planning_configured": {
+            "type": "boolean",
+            "title": "Planning Configured"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "planning_configured"
+        ],
+        "title": "HealthResponse"
+      },
+      "LeetCodeRequest": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1",
+            "title": "Schema Version",
+            "default": "1"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone"
+          },
+          "start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Start Date"
+          },
+          "deadline": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Deadline"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 0
+          },
+          "revision_percent": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Revision Percent",
+            "default": 20
+          },
+          "completed_problem_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Completed Problem Ids"
+          },
+          "daily_budgets": {
+            "items": {
+              "$ref": "#/components/schemas/DailyBudget"
+            },
+            "type": "array",
+            "maxItems": 366,
+            "title": "Daily Budgets"
+          },
+          "sheet_id": {
+            "type": "string",
+            "const": "custom-leetcode-starter",
+            "title": "Sheet Id",
+            "default": "custom-leetcode-starter"
+          },
+          "mode": {
+            "type": "string",
+            "const": "concept_coverage",
+            "title": "Mode",
+            "default": "concept_coverage"
+          },
+          "include_paid": {
+            "type": "boolean",
+            "title": "Include Paid",
+            "default": false
+          },
+          "target_concepts": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Target Concepts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timezone",
+          "start_date",
+          "deadline",
+          "daily_budgets",
+          "target_concepts"
+        ],
+        "title": "LeetCodeRequest"
+      },
+      "PlanDay": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Date"
+          },
+          "budget_minutes": {
+            "type": "integer",
+            "title": "Budget Minutes"
+          },
+          "revision_reserved_minutes": {
+            "type": "integer",
+            "title": "Revision Reserved Minutes"
+          },
+          "study_minutes": {
+            "type": "integer",
+            "title": "Study Minutes"
+          },
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/Assignment"
+            },
+            "type": "array",
+            "title": "Assignments"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "date",
+          "budget_minutes",
+          "revision_reserved_minutes",
+          "study_minutes",
+          "assignments"
+        ],
+        "title": "PlanDay"
+      },
+      "PlanRequest": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1",
+            "title": "Schema Version",
+            "default": "1"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone"
+          },
+          "start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Start Date"
+          },
+          "deadline": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Deadline"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 0
+          },
+          "revision_percent": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Revision Percent",
+            "default": 20
+          },
+          "completed_problem_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Completed Problem Ids"
+          },
+          "daily_budgets": {
+            "items": {
+              "$ref": "#/components/schemas/DailyBudget"
+            },
+            "type": "array",
+            "maxItems": 366,
+            "title": "Daily Budgets"
+          },
+          "dataset_version": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Dataset Version"
+          },
+          "sheet_id": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sheet Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "sheet",
+              "concept_coverage"
+            ],
+            "title": "Mode"
+          },
+          "target_concepts": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Target Concepts"
+          },
+          "sheet_problem_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Sheet Problem Ids"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Problems"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timezone",
+          "start_date",
+          "deadline",
+          "daily_budgets",
+          "dataset_version",
+          "sheet_id",
+          "mode",
+          "problems"
+        ],
+        "title": "PlanRequest"
+      },
+      "PlanResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1",
+            "title": "Schema Version"
+          },
+          "algorithm_version": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Algorithm Version"
+          },
+          "dataset_version": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Dataset Version"
+          },
+          "sheet_id": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Sheet Id"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone"
+          },
+          "feasible": {
+            "type": "boolean",
+            "title": "Feasible"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/PlanDay"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "uncovered_concepts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Uncovered Concepts"
+          },
+          "unscheduled_problem_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unscheduled Problem Ids"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "alternatives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alternatives"
+          },
+          "source_sheet_scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SheetScope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "schema_version",
+          "algorithm_version",
+          "dataset_version",
+          "sheet_id",
+          "seed",
+          "timezone",
+          "feasible",
+          "days",
+          "uncovered_concepts",
+          "unscheduled_problem_ids",
+          "assumptions",
+          "alternatives"
+        ],
+        "title": "PlanResponse"
+      },
+      "Problem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
+          },
+          "concepts": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Concepts"
+          },
+          "prerequisite_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Prerequisite Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "estimated_minutes",
+          "concepts"
+        ],
+        "title": "Problem"
+      },
+      "ProgressResponse": {
+        "properties": {
+          "attempt_count": {
+            "type": "integer",
+            "title": "Attempt Count"
+          },
+          "unique_solved": {
+            "type": "integer",
+            "title": "Unique Solved"
+          },
+          "independently_solved": {
+            "type": "integer",
+            "title": "Independently Solved"
+          },
+          "solved_problem_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Solved Problem Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attempt_count",
+          "unique_solved",
+          "independently_solved",
+          "solved_problem_ids"
+        ],
+        "title": "ProgressResponse"
+      },
+      "ProposalResponse": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Proposal Id"
+          },
+          "goal_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Goal Id"
+          },
+          "base_version": {
+            "type": "integer",
+            "title": "Base Version"
+          },
+          "history_order": {
+            "type": "integer",
+            "title": "History Order"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/AdaptiveResponse"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "title": "Confirmed",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "goal_id",
+          "base_version",
+          "history_order",
+          "plan"
+        ],
+        "title": "ProposalResponse"
+      },
+      "RecommendationRequest": {
+        "properties": {
+          "focus": {
+            "type": "string",
+            "enum": [
+              "interviews",
+              "competitive_programming",
+              "fundamentals"
+            ],
+            "title": "Focus"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level"
+          },
+          "daily_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Daily Minutes"
+          },
+          "days": {
+            "type": "integer",
+            "maximum": 366.0,
+            "minimum": 1.0,
+            "title": "Days"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "focus",
+          "level",
+          "daily_minutes",
+          "days"
+        ],
+        "title": "RecommendationRequest"
+      },
+      "RecommendationResponse": {
+        "properties": {
+          "sheet_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "striver-a2z",
+                  "love-babbar-450",
+                  "competitive-programming-roadmap"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "custom-leetcode-starter"
+              }
+            ],
+            "title": "Sheet Id"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason"
+          },
+          "automatic_substitution": {
+            "type": "boolean",
+            "const": false,
+            "title": "Automatic Substitution"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sheet_id",
+          "reason",
+          "automatic_substitution",
+          "note"
+        ],
+        "title": "RecommendationResponse"
+      },
+      "Review": {
+        "properties": {
+          "problem_id": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Problem Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
+          },
+          "due_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Due Date"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "revision",
+              "retry"
+            ],
+            "title": "Kind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "problem_id",
+          "title",
+          "estimated_minutes",
+          "due_date",
+          "kind"
+        ],
+        "title": "Review"
+      },
+      "SessionChangeRequest": {
+        "properties": {
+          "goal_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Goal Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "cancel",
+              "move"
+            ],
+            "title": "Action"
+          },
+          "new_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Date"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "goal_id",
+          "action",
+          "timezone"
+        ],
+        "title": "SessionChangeRequest",
+        "description": "An explicit cancel or move of one confirmed session. Previewed first, then confirmed."
+      },
+      "SheetRequest": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1",
+            "title": "Schema Version",
+            "default": "1"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone"
+          },
+          "start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Start Date"
+          },
+          "deadline": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Deadline"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 0
+          },
+          "revision_percent": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Revision Percent",
+            "default": 20
+          },
+          "completed_problem_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Completed Problem Ids"
+          },
+          "daily_budgets": {
+            "items": {
+              "$ref": "#/components/schemas/DailyBudget"
+            },
+            "type": "array",
+            "maxItems": 366,
+            "title": "Daily Budgets"
+          },
+          "sheet_id": {
+            "type": "string",
+            "enum": [
+              "striver-a2z",
+              "love-babbar-450",
+              "competitive-programming-roadmap"
+            ],
+            "title": "Sheet Id"
+          },
+          "estimates": {
+            "patternProperties": {
+              "\\S": {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 1.0
+              }
+            },
+            "propertyNames": {
+              "maxLength": 250,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 1000,
+            "title": "Estimates"
+          },
+          "selected_entry_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 250,
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "type": "array",
+                "maxItems": 1000,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Entry Ids"
+          },
+          "include_paid": {
+            "type": "boolean",
+            "title": "Include Paid",
+            "default": false
+          },
+          "include_unknown_access": {
+            "type": "boolean",
+            "title": "Include Unknown Access",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timezone",
+          "start_date",
+          "deadline",
+          "daily_budgets",
+          "sheet_id",
+          "estimates"
+        ],
+        "title": "SheetRequest"
+      },
+      "SheetScope": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "explicit_subset",
+              "unique_practice_problems"
+            ],
+            "title": "Scope"
+          },
+          "total_source_entries": {
+            "type": "integer",
+            "title": "Total Source Entries"
+          },
+          "selected_source_entries": {
+            "type": "integer",
+            "title": "Selected Source Entries"
+          },
+          "learning_and_contests_scheduled": {
+            "type": "boolean",
+            "const": false,
+            "title": "Learning And Contests Scheduled"
+          },
+          "repeated_problem_policy": {
+            "type": "string",
+            "title": "Repeated Problem Policy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scope",
+          "total_source_entries",
+          "selected_source_entries",
+          "learning_and_contests_scheduled",
+          "repeated_problem_policy"
+        ],
+        "title": "SheetScope"
+      },
+      "SheetSummary": {
+        "properties": {
+          "sheet_id": {
+            "type": "string",
+            "enum": [
+              "striver-a2z",
+              "love-babbar-450",
+              "competitive-programming-roadmap"
+            ],
+            "title": "Sheet Id"
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Version"
+          },
+          "entry_count": {
+            "type": "integer",
+            "title": "Entry Count"
+          },
+          "unique_problem_count": {
+            "type": "integer",
+            "title": "Unique Problem Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sheet_id",
+          "version",
+          "entry_count",
+          "unique_problem_count"
+        ],
+        "title": "SheetSummary"
+      },
+      "StudyRequest": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1",
+            "title": "Schema Version",
+            "default": "1"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Timezone"
+          },
+          "start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Start Date"
+          },
+          "deadline": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Deadline"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 0
+          },
+          "revision_percent": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Revision Percent",
+            "default": 20
+          },
+          "completed_problem_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Completed Problem Ids"
+          },
+          "daily_budgets": {
+            "items": {
+              "$ref": "#/components/schemas/DailyBudget"
+            },
+            "type": "array",
+            "maxItems": 366,
+            "title": "Daily Budgets"
+          },
+          "goal_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Goal Id"
+          },
+          "focus": {
+            "type": "string",
+            "enum": [
+              "interviews",
+              "competitive_programming",
+              "fundamentals"
+            ],
+            "title": "Focus",
+            "default": "interviews"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level",
+            "default": "beginner"
+          },
+          "sheet_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "striver-a2z",
+                  "love-babbar-450",
+                  "competitive-programming-roadmap"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "custom-leetcode-starter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sheet Id"
+          },
+          "target_concepts": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Target Concepts"
+          },
+          "selected_entry_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 250,
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "type": "array",
+                "maxItems": 1000,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Entry Ids"
+          },
+          "default_estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Default Estimated Minutes",
+            "default": 45
+          },
+          "include_paid": {
+            "type": "boolean",
+            "title": "Include Paid",
+            "default": false
+          },
+          "include_unknown_access": {
+            "type": "boolean",
+            "title": "Include Unknown Access",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "timezone",
+          "start_date",
+          "deadline",
+          "daily_budgets",
+          "goal_id"
+        ],
+        "title": "StudyRequest"
+      },
+      "StudySession": {
+        "properties": {
+          "problem_id": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Problem Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Date"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "practice",
+              "revision",
+              "retry"
+            ],
+            "title": "Kind"
+          },
+          "session_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$",
+            "title": "Session Id"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "goal_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Id"
+          },
+          "baseline_estimated_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Estimated Minutes"
+          },
+          "moved_from_session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moved From Session Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "problem_id",
+          "title",
+          "estimated_minutes",
+          "date",
+          "kind",
+          "session_id",
+          "locked"
+        ],
+        "title": "StudySession"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

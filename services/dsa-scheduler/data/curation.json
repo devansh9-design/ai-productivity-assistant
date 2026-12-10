@@ -1,0 +1,1874 @@
+{
+  "schema_version": "1",
+  "version": "reviewed-patterns-v3",
+  "taxonomy_version": "dsa-taxonomy-v1",
+  "method": "Project-authored representative concept mappings and instructional prerequisite ordering. Not inferred from topic tags. Initial estimates are heuristics, not measured solve times. Coverage is broad but not exhaustive. Each mapping records its confidence: only 'reviewed' mappings are planned; 'proposed' mappings wait for owner review and are listed in docs/CONCEPT_REVIEW.md.",
+  "problems": {
+    "leetcode:1": {
+      "title": "Two Sum",
+      "concepts": [
+        "hash_complement_lookup"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:3": {
+      "title": "Longest Substring Without Repeating Characters",
+      "concepts": [
+        "variable_sliding_window"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:20": {
+      "title": "Valid Parentheses",
+      "concepts": [
+        "stack_delimiter_matching"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:21": {
+      "title": "Merge Two Sorted Lists",
+      "concepts": [
+        "sorted_list_merge"
+      ],
+      "estimated_minutes": 30,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:53": {
+      "title": "Maximum Subarray",
+      "concepts": [
+        "kadane_maximum_subarray"
+      ],
+      "estimated_minutes": 40,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:70": {
+      "title": "Climbing Stairs",
+      "concepts": [
+        "linear_recurrence_dp"
+      ],
+      "estimated_minutes": 30,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:121": {
+      "title": "Best Time to Buy and Sell Stock",
+      "concepts": [
+        "running_minimum"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:141": {
+      "title": "Linked List Cycle",
+      "concepts": [
+        "floyd_cycle_detection"
+      ],
+      "estimated_minutes": 30,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:200": {
+      "title": "Number of Islands",
+      "concepts": [
+        "grid_connected_components"
+      ],
+      "estimated_minutes": 50,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:206": {
+      "title": "Reverse Linked List",
+      "concepts": [
+        "linked_list_pointer_reversal"
+      ],
+      "estimated_minutes": 30,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:322": {
+      "title": "Coin Change",
+      "concepts": [
+        "unbounded_minimum_cost_dp"
+      ],
+      "estimated_minutes": 60,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:704": {
+      "title": "Binary Search",
+      "concepts": [
+        "binary_search_exact_match"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:15": {
+      "title": "3Sum",
+      "concepts": [
+        "sorted_two_pointer_triplets"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:42": {
+      "title": "Trapping Rain Water",
+      "concepts": [
+        "two_pointer_water_trapping"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:56": {
+      "title": "Merge Intervals",
+      "concepts": [
+        "interval_merging"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:57": {
+      "title": "Insert Interval",
+      "concepts": [
+        "interval_insertion"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:75": {
+      "title": "Sort Colors",
+      "concepts": [
+        "dutch_national_flag"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:78": {
+      "title": "Subsets",
+      "concepts": [
+        "subset_backtracking"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:90": {
+      "title": "Subsets II",
+      "concepts": [
+        "duplicate_aware_subsets"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:78"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:46": {
+      "title": "Permutations",
+      "concepts": [
+        "permutation_backtracking"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:47": {
+      "title": "Permutations II",
+      "concepts": [
+        "duplicate_aware_permutations"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:46"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:39": {
+      "title": "Combination Sum",
+      "concepts": [
+        "unbounded_combination_backtracking"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:40": {
+      "title": "Combination Sum II",
+      "concepts": [
+        "bounded_combination_backtracking"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:39"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:51": {
+      "title": "N-Queens",
+      "concepts": [
+        "constraint_backtracking_queens"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:37": {
+      "title": "Sudoku Solver",
+      "concepts": [
+        "constraint_backtracking_sudoku"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:22": {
+      "title": "Generate Parentheses",
+      "concepts": [
+        "balanced_parenthesis_generation"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:33": {
+      "title": "Search in Rotated Sorted Array",
+      "concepts": [
+        "rotated_array_binary_search"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:704"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:34": {
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "concepts": [
+        "binary_search_boundaries"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:704"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:35": {
+      "title": "Search Insert Position",
+      "concepts": [
+        "lower_bound_search"
+      ],
+      "estimated_minutes": 25,
+      "prerequisite_ids": [
+        "leetcode:704"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:74": {
+      "title": "Search a 2D Matrix",
+      "concepts": [
+        "flattened_matrix_binary_search"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:704"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:153": {
+      "title": "Find Minimum in Rotated Sorted Array",
+      "concepts": [
+        "rotated_array_minimum"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:704"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:162": {
+      "title": "Find Peak Element",
+      "concepts": [
+        "binary_search_peak"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:704"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:875": {
+      "title": "Koko Eating Bananas",
+      "concepts": [
+        "binary_search_answer_space"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:704"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:4": {
+      "title": "Median of Two Sorted Arrays",
+      "concepts": [
+        "sorted_array_partition_search"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:34"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:76": {
+      "title": "Minimum Window Substring",
+      "concepts": [
+        "minimum_cover_sliding_window"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:209": {
+      "title": "Minimum Size Subarray Sum",
+      "concepts": [
+        "positive_sum_sliding_window"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:239": {
+      "title": "Sliding Window Maximum",
+      "concepts": [
+        "monotonic_deque_window"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:739"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:84": {
+      "title": "Largest Rectangle in Histogram",
+      "concepts": [
+        "monotonic_stack_histogram"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:739"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:155": {
+      "title": "Min Stack",
+      "concepts": [
+        "augmented_minimum_stack"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:150": {
+      "title": "Evaluate Reverse Polish Notation",
+      "concepts": [
+        "postfix_expression_stack"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:232": {
+      "title": "Implement Queue using Stacks",
+      "concepts": [
+        "amortized_queue_with_stacks"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:225": {
+      "title": "Implement Stack using Queues",
+      "concepts": [
+        "stack_with_queues"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:739": {
+      "title": "Daily Temperatures",
+      "concepts": [
+        "monotonic_stack_next_greater"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:23": {
+      "title": "Merge k Sorted Lists",
+      "concepts": [
+        "heap_k_way_merge"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:21"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:215": {
+      "title": "Kth Largest Element in an Array",
+      "concepts": [
+        "kth_order_statistic"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:347": {
+      "title": "Top K Frequent Elements",
+      "concepts": [
+        "frequency_top_k"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:295": {
+      "title": "Find Median from Data Stream",
+      "concepts": [
+        "two_heap_streaming_median"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:215"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:146": {
+      "title": "LRU Cache",
+      "concepts": [
+        "lru_cache_hash_list"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:460": {
+      "title": "LFU Cache",
+      "concepts": [
+        "lfu_cache_frequency_buckets"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:208": {
+      "title": "Implement Trie (Prefix Tree)",
+      "concepts": [
+        "trie_prefix_search"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:211": {
+      "title": "Design Add and Search Words Data Structure",
+      "concepts": [
+        "trie_wildcard_search"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:208"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:212": {
+      "title": "Word Search II",
+      "concepts": [
+        "trie_guided_grid_backtracking"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:208"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:297": {
+      "title": "Serialize and Deserialize Binary Tree",
+      "concepts": [
+        "binary_tree_serialization"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:104": {
+      "title": "Maximum Depth of Binary Tree",
+      "concepts": [
+        "tree_depth_recursion"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:102": {
+      "title": "Binary Tree Level Order Traversal",
+      "concepts": [
+        "breadth_first_tree_levels"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:94": {
+      "title": "Binary Tree Inorder Traversal",
+      "concepts": [
+        "iterative_inorder_traversal"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:144": {
+      "title": "Binary Tree Preorder Traversal",
+      "concepts": [
+        "iterative_preorder_traversal"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:145": {
+      "title": "Binary Tree Postorder Traversal",
+      "concepts": [
+        "iterative_postorder_traversal"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:98": {
+      "title": "Validate Binary Search Tree",
+      "concepts": [
+        "bst_bound_validation"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:235": {
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "concepts": [
+        "bst_lowest_common_ancestor"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:98"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:236": {
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "concepts": [
+        "binary_tree_lowest_common_ancestor"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:104"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:105": {
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "concepts": [
+        "preorder_inorder_tree_construction"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:94"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:124": {
+      "title": "Binary Tree Maximum Path Sum",
+      "concepts": [
+        "tree_path_dynamic_programming"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:104"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:543": {
+      "title": "Diameter of Binary Tree",
+      "concepts": [
+        "tree_diameter_recursion"
+      ],
+      "estimated_minutes": 25,
+      "prerequisite_ids": [
+        "leetcode:104"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:110": {
+      "title": "Balanced Binary Tree",
+      "concepts": [
+        "balanced_tree_height"
+      ],
+      "estimated_minutes": 25,
+      "prerequisite_ids": [
+        "leetcode:104"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:226": {
+      "title": "Invert Binary Tree",
+      "concepts": [
+        "recursive_tree_inversion"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:199": {
+      "title": "Binary Tree Right Side View",
+      "concepts": [
+        "breadth_first_right_view"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:102"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:133": {
+      "title": "Clone Graph",
+      "concepts": [
+        "graph_cloning_with_visited_map"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:207": {
+      "title": "Course Schedule",
+      "concepts": [
+        "directed_cycle_detection"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:210": {
+      "title": "Course Schedule II",
+      "concepts": [
+        "topological_ordering"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:207"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:127": {
+      "title": "Word Ladder",
+      "concepts": [
+        "implicit_graph_shortest_path"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:994": {
+      "title": "Rotting Oranges",
+      "concepts": [
+        "multisource_breadth_first_search"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:743": {
+      "title": "Network Delay Time",
+      "concepts": [
+        "dijkstra_shortest_paths"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:787": {
+      "title": "Cheapest Flights Within K Stops",
+      "concepts": [
+        "bounded_edge_shortest_paths"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:743"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:1584": {
+      "title": "Min Cost to Connect All Points",
+      "concepts": [
+        "minimum_spanning_tree"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:684"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:684": {
+      "title": "Redundant Connection",
+      "concepts": [
+        "disjoint_set_cycle_detection"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:547": {
+      "title": "Number of Provinces",
+      "concepts": [
+        "disjoint_set_components"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:684"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:785": {
+      "title": "Is Graph Bipartite?",
+      "concepts": [
+        "bipartite_graph_coloring"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:1192": {
+      "title": "Critical Connections in a Network",
+      "concepts": [
+        "tarjan_bridges"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:133"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:332": {
+      "title": "Reconstruct Itinerary",
+      "concepts": [
+        "eulerian_trail"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:695": {
+      "title": "Max Area of Island",
+      "concepts": [
+        "grid_component_area"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:200"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:417": {
+      "title": "Pacific Atlantic Water Flow",
+      "concepts": [
+        "reverse_graph_reachability"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:130": {
+      "title": "Surrounded Regions",
+      "concepts": [
+        "boundary_connected_grid_regions"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:200"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:198": {
+      "title": "House Robber",
+      "concepts": [
+        "nonadjacent_linear_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:70"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:213": {
+      "title": "House Robber II",
+      "concepts": [
+        "circular_nonadjacent_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:198"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:300": {
+      "title": "Longest Increasing Subsequence",
+      "concepts": [
+        "longest_increasing_subsequence"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:1143": {
+      "title": "Longest Common Subsequence",
+      "concepts": [
+        "longest_common_subsequence"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:72": {
+      "title": "Edit Distance",
+      "concepts": [
+        "edit_distance_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:1143"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:416": {
+      "title": "Partition Equal Subset Sum",
+      "concepts": [
+        "subset_sum_partition"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:494": {
+      "title": "Target Sum",
+      "concepts": [
+        "signed_subset_count_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:416"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:518": {
+      "title": "Coin Change II",
+      "concepts": [
+        "unbounded_coin_count_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:322"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:62": {
+      "title": "Unique Paths",
+      "concepts": [
+        "grid_path_count_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:70"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:63": {
+      "title": "Unique Paths II",
+      "concepts": [
+        "obstacle_grid_path_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:62"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:64": {
+      "title": "Minimum Path Sum",
+      "concepts": [
+        "minimum_grid_path_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:62"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:91": {
+      "title": "Decode Ways",
+      "concepts": [
+        "decoding_count_dp"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:139": {
+      "title": "Word Break",
+      "concepts": [
+        "word_segmentation_dp"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:115": {
+      "title": "Distinct Subsequences",
+      "concepts": [
+        "distinct_subsequence_count_dp"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:1143"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:516": {
+      "title": "Longest Palindromic Subsequence",
+      "concepts": [
+        "palindromic_subsequence_dp"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:312": {
+      "title": "Burst Balloons",
+      "concepts": [
+        "interval_dynamic_programming"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:10": {
+      "title": "Regular Expression Matching",
+      "concepts": [
+        "regular_expression_dp"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:152": {
+      "title": "Maximum Product Subarray",
+      "concepts": [
+        "maximum_product_subarray"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:5": {
+      "title": "Longest Palindromic Substring",
+      "concepts": [
+        "palindrome_center_expansion"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:647": {
+      "title": "Palindromic Substrings",
+      "concepts": [
+        "palindrome_substring_count"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:5"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:55": {
+      "title": "Jump Game",
+      "concepts": [
+        "greedy_farthest_reach"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:45": {
+      "title": "Jump Game II",
+      "concepts": [
+        "greedy_jump_layers"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:435": {
+      "title": "Non-overlapping Intervals",
+      "concepts": [
+        "greedy_interval_scheduling"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:452": {
+      "title": "Minimum Number of Arrows to Burst Balloons",
+      "concepts": [
+        "greedy_interval_stabbing"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:763": {
+      "title": "Partition Labels",
+      "concepts": [
+        "greedy_last_occurrence_partition"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:134": {
+      "title": "Gas Station",
+      "concepts": [
+        "greedy_circular_balance"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:135": {
+      "title": "Candy",
+      "concepts": [
+        "two_pass_greedy_constraints"
+      ],
+      "estimated_minutes": 70,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:136": {
+      "title": "Single Number",
+      "concepts": [
+        "xor_cancellation"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:137": {
+      "title": "Single Number II",
+      "concepts": [
+        "bitwise_state_machine"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:136"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:191": {
+      "title": "Number of 1 Bits",
+      "concepts": [
+        "bit_counting"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:338": {
+      "title": "Counting Bits",
+      "concepts": [
+        "bit_count_recurrence"
+      ],
+      "estimated_minutes": 25,
+      "prerequisite_ids": [
+        "leetcode:191"
+      ],
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:190": {
+      "title": "Reverse Bits",
+      "concepts": [
+        "bit_reversal"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:201": {
+      "title": "Bitwise AND of Numbers Range",
+      "concepts": [
+        "common_bit_prefix"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:231": {
+      "title": "Power of Two",
+      "concepts": [
+        "power_of_two_bit_test"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:50": {
+      "title": "Pow(x, n)",
+      "concepts": [
+        "binary_exponentiation"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:204": {
+      "title": "Count Primes",
+      "concepts": [
+        "sieve_of_eratosthenes"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:202": {
+      "title": "Happy Number",
+      "concepts": [
+        "cycle_detection_number_sequence"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:48": {
+      "title": "Rotate Image",
+      "concepts": [
+        "in_place_matrix_rotation"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:54": {
+      "title": "Spiral Matrix",
+      "concepts": [
+        "spiral_matrix_traversal"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:73": {
+      "title": "Set Matrix Zeroes",
+      "concepts": [
+        "matrix_marker_optimization"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "reviewed",
+      "source": "reviewed-patterns-v2"
+    },
+    "leetcode:217": {
+      "title": "Contains Duplicate",
+      "concepts": [
+        "hash_set_membership"
+      ],
+      "estimated_minutes": 20,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:242": {
+      "title": "Valid Anagram",
+      "concepts": [
+        "character_frequency_count"
+      ],
+      "estimated_minutes": 20,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:49": {
+      "title": "Group Anagrams",
+      "concepts": [
+        "canonical_key_grouping"
+      ],
+      "estimated_minutes": 35,
+      "prerequisite_ids": [
+        "leetcode:242"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:128": {
+      "title": "Longest Consecutive Sequence",
+      "concepts": [
+        "hash_set_sequence_starts"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:217"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:238": {
+      "title": "Product of Array Except Self",
+      "concepts": [
+        "prefix_suffix_products"
+      ],
+      "estimated_minutes": 40,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:303": {
+      "title": "Range Sum Query - Immutable",
+      "concepts": [
+        "prefix_sum_range_query"
+      ],
+      "estimated_minutes": 20,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:560": {
+      "title": "Subarray Sum Equals K",
+      "concepts": [
+        "prefix_sum_hash_count"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:303",
+        "leetcode:1"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:304": {
+      "title": "Range Sum Query 2D - Immutable",
+      "concepts": [
+        "prefix_sum_2d"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:303"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:125": {
+      "title": "Valid Palindrome",
+      "concepts": [
+        "converging_pointer_validation"
+      ],
+      "estimated_minutes": 20,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:167": {
+      "title": "Two Sum II - Input Array Is Sorted",
+      "concepts": [
+        "sorted_two_pointer_pair"
+      ],
+      "estimated_minutes": 25,
+      "prerequisite_ids": [
+        "leetcode:125"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:11": {
+      "title": "Container With Most Water",
+      "concepts": [
+        "two_pointer_area_maximization"
+      ],
+      "estimated_minutes": 40,
+      "prerequisite_ids": [
+        "leetcode:167"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:424": {
+      "title": "Longest Repeating Character Replacement",
+      "concepts": [
+        "replacement_bounded_window"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:3"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:567": {
+      "title": "Permutation in String",
+      "concepts": [
+        "fixed_frequency_window"
+      ],
+      "estimated_minutes": 40,
+      "prerequisite_ids": [
+        "leetcode:242"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:19": {
+      "title": "Remove Nth Node From End of List",
+      "concepts": [
+        "offset_two_pointer_removal"
+      ],
+      "estimated_minutes": 30,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:143": {
+      "title": "Reorder List",
+      "concepts": [
+        "split_reverse_interleave"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:206"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:2": {
+      "title": "Add Two Numbers",
+      "concepts": [
+        "digit_carry_list_arithmetic"
+      ],
+      "estimated_minutes": 35,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:138": {
+      "title": "Copy List with Random Pointer",
+      "concepts": [
+        "random_pointer_list_copy"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:160": {
+      "title": "Intersection of Two Linked Lists",
+      "concepts": [
+        "pointer_switch_intersection"
+      ],
+      "estimated_minutes": 30,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:25": {
+      "title": "Reverse Nodes in k-Group",
+      "concepts": [
+        "k_group_reversal"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:206"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:100": {
+      "title": "Same Tree",
+      "concepts": [
+        "tree_structural_equality"
+      ],
+      "estimated_minutes": 20,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:572": {
+      "title": "Subtree of Another Tree",
+      "concepts": [
+        "subtree_matching"
+      ],
+      "estimated_minutes": 35,
+      "prerequisite_ids": [
+        "leetcode:100"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:114": {
+      "title": "Flatten Binary Tree to Linked List",
+      "concepts": [
+        "tree_flattening"
+      ],
+      "estimated_minutes": 40,
+      "prerequisite_ids": [
+        "leetcode:144"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:337": {
+      "title": "House Robber III",
+      "concepts": [
+        "tree_state_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:198",
+        "leetcode:104"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:230": {
+      "title": "Kth Smallest Element in a BST",
+      "concepts": [
+        "bst_inorder_rank"
+      ],
+      "estimated_minutes": 30,
+      "prerequisite_ids": [
+        "leetcode:94"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:450": {
+      "title": "Delete Node in a BST",
+      "concepts": [
+        "bst_node_deletion"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:98"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:108": {
+      "title": "Convert Sorted Array to Binary Search Tree",
+      "concepts": [
+        "balanced_bst_construction"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:973": {
+      "title": "K Closest Points to Origin",
+      "concepts": [
+        "bounded_heap_selection"
+      ],
+      "estimated_minutes": 35,
+      "prerequisite_ids": [
+        "leetcode:215"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:621": {
+      "title": "Task Scheduler",
+      "concepts": [
+        "greedy_heap_scheduling"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:380": {
+      "title": "Insert Delete GetRandom O(1)",
+      "concepts": [
+        "array_hash_random_set"
+      ],
+      "estimated_minutes": 40,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:981": {
+      "title": "Time Based Key-Value Store",
+      "concepts": [
+        "versioned_binary_search_store"
+      ],
+      "estimated_minutes": 40,
+      "prerequisite_ids": [
+        "leetcode:35"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:17": {
+      "title": "Letter Combinations of a Phone Number",
+      "concepts": [
+        "cartesian_product_backtracking"
+      ],
+      "estimated_minutes": 35,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:79": {
+      "title": "Word Search",
+      "concepts": [
+        "grid_path_backtracking"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:131": {
+      "title": "Palindrome Partitioning",
+      "concepts": [
+        "partition_backtracking"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:78"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:1971": {
+      "title": "Find if Path Exists in Graph",
+      "concepts": [
+        "graph_reachability"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:399": {
+      "title": "Evaluate Division",
+      "concepts": [
+        "weighted_graph_ratio_search"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:1971"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:847": {
+      "title": "Shortest Path Visiting All Nodes",
+      "concepts": [
+        "bitmask_state_bfs"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:994"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:802": {
+      "title": "Find Eventual Safe States",
+      "concepts": [
+        "reverse_topological_safety"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:207"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:1631": {
+      "title": "Path With Minimum Effort",
+      "concepts": [
+        "minimax_dijkstra"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:743"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:1334": {
+      "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+      "concepts": [
+        "floyd_warshall_all_pairs"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:743"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:721": {
+      "title": "Accounts Merge",
+      "concepts": [
+        "disjoint_set_grouping"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:547"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:474": {
+      "title": "Ones and Zeroes",
+      "concepts": [
+        "two_dimensional_knapsack"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:416"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:309": {
+      "title": "Best Time to Buy and Sell Stock with Cooldown",
+      "concepts": [
+        "state_machine_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:121"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:354": {
+      "title": "Russian Doll Envelopes",
+      "concepts": [
+        "sorted_lis_reduction"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:300"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:1235": {
+      "title": "Maximum Profit in Job Scheduling",
+      "concepts": [
+        "weighted_interval_dp"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:435",
+        "leetcode:35"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:221": {
+      "title": "Maximal Square",
+      "concepts": [
+        "square_extension_dp"
+      ],
+      "estimated_minutes": 45,
+      "prerequisite_ids": [
+        "leetcode:64"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:14": {
+      "title": "Longest Common Prefix",
+      "concepts": [
+        "character_column_scan"
+      ],
+      "estimated_minutes": 20,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:28": {
+      "title": "Find the Index of the First Occurrence in a String",
+      "concepts": [
+        "prefix_function_matching"
+      ],
+      "estimated_minutes": 45,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:459": {
+      "title": "Repeated Substring Pattern",
+      "concepts": [
+        "prefix_function_period"
+      ],
+      "estimated_minutes": 35,
+      "prerequisite_ids": [
+        "leetcode:28"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:187": {
+      "title": "Repeated DNA Sequences",
+      "concepts": [
+        "rolling_hash_substrings"
+      ],
+      "estimated_minutes": 35,
+      "prerequisite_ids": [
+        "leetcode:217"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:307": {
+      "title": "Range Sum Query - Mutable",
+      "concepts": [
+        "fenwick_point_update_range_sum"
+      ],
+      "estimated_minutes": 60,
+      "prerequisite_ids": [
+        "leetcode:303"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:315": {
+      "title": "Count of Smaller Numbers After Self",
+      "concepts": [
+        "fenwick_rank_counting"
+      ],
+      "estimated_minutes": 70,
+      "prerequisite_ids": [
+        "leetcode:307"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:846": {
+      "title": "Hand of Straights",
+      "concepts": [
+        "greedy_consecutive_grouping"
+      ],
+      "estimated_minutes": 40,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:678": {
+      "title": "Valid Parenthesis String",
+      "concepts": [
+        "greedy_range_balance"
+      ],
+      "estimated_minutes": 40,
+      "prerequisite_ids": [
+        "leetcode:20"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:268": {
+      "title": "Missing Number",
+      "concepts": [
+        "xor_missing_value"
+      ],
+      "estimated_minutes": 20,
+      "prerequisite_ids": [
+        "leetcode:136"
+      ],
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:1979": {
+      "title": "Find Greatest Common Divisor of Array",
+      "concepts": [
+        "euclidean_gcd"
+      ],
+      "estimated_minutes": 15,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:172": {
+      "title": "Factorial Trailing Zeroes",
+      "concepts": [
+        "prime_factor_counting"
+      ],
+      "estimated_minutes": 25,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:36": {
+      "title": "Valid Sudoku",
+      "concepts": [
+        "constraint_hash_validation"
+      ],
+      "estimated_minutes": 30,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    },
+    "leetcode:289": {
+      "title": "Game of Life",
+      "concepts": [
+        "in_place_state_encoding"
+      ],
+      "estimated_minutes": 40,
+      "confidence": "proposed",
+      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+    }
+  }
+}

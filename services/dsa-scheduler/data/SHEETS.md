@@ -1,0 +1,93 @@
+# Ordered sheet imports
+
+Imported October 25, 2026. Versions, URLs and SHA-256 checksums are recorded in
+`sheet-sources.json`. The generated files in `sheets/` preserve source order and
+grouping. They are source snapshots, not a claim that the named sheets never change.
+
+| Sheet | Source entries | Practice entries | Unique problems | Other entries |
+| --- | ---: | ---: | ---: | --- |
+| Striver A2Z public syllabus | 511 | 453 | 437 | 42 lessons, 16 contests |
+| Love Babbar community snapshot | 448 | 445 | 417 | 3 theory questions |
+| Competitive-programming roadmap | 790 | 790 | 709 | Ten ordered tiers |
+
+## Sources and interpretation
+
+**Striver:** the official public page at
+https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet.
+The page advertises a 495-item progress total; its public payload contains
+453 practice items plus 42 lessons, and another 16 contest entries. All 511 are
+retained, with 20 top-level groups. This is the current public syllabus snapshot,
+not the older 455-question sheet. We parse the page's JSON transport as data,
+never execute its scripts, and preserve a compressed HTML snapshot to reproduce
+the import even after the live page changes. No separate dataset license was
+identified; only metadata/source links are normalized, without problem statements.
+
+288 practice memberships resolve to numeric LeetCode IDs through the existing
+catalogue, one has only a LeetCode slug, and 164 use their official takeUforward
+item IDs. Those official-item records link to the source syllabus, not to an
+invented direct exercise URL. Their alternate-platform equivalence is unreviewed.
+
+**Love Babbar:** the structured `450DSA.json` from
+https://github.com/AsishRaju/450-DSA at commit
+`c375f2df88067cb35ce41565d47f15539fe452f6`. This community tracker is credited by
+the earlier reference https://github.com/DeepF02/DSA-450. It contains **448 rows,
+not 450**, across 15 topic groups. Three rows have no exercise URL and are kept
+as theory items. This is explicitly a community snapshot, not a verified
+first-party export or proof of complete 450-question coverage. No repository
+license was identified. We import titles, groups and links only, not solutions.
+
+**Competitive programming:** the user-selected
+https://github.com/me-jain-anurag/competitive-programming-roadmap at commit
+`8edd19bf0fc11577725cd8b4d6e57d671f687257`, using only the ten `tier_*.md` files
+in tier order and preserving section order within each. Its repository declares
+MIT; the license notice is retained in `source-notices/cp-LICENSE.txt`.
+This is a community roadmap, not an official ACM syllabus. It has 790 practice
+memberships and 709 unique URL/platform identities in this snapshot, rather than
+the approximate count from the original planning conversation. Only problem
+titles, links, tier and section names are normalized; explanatory prose is not imported.
+
+## Identity and scope rules
+
+- Source membership IDs and positions remain distinct even when a question is
+  repeated. Repetition counts are 16 for Striver, 28 for Babbar and 81 for CP.
+- Numeric LeetCode IDs use the existing catalogue. Exact URL patterns identify
+  Codeforces, CSES, SPOJ, AtCoder, USACO, Yosupo and GFG problem identities.
+- Unknown LeetCode slugs are marked `slug_only`; other unknown URLs receive a
+  stable URL-hash identity marked `url_only`. These are not invented numeric IDs.
+- There is no fuzzy title matching or assumed equivalence between platforms.
+  An imported URL is source evidence, not a live availability check.
+- Concept labels and prerequisites remain unreviewed. Topic/tier headings do
+  not become inferred concept mastery or prerequisite graphs.
+
+## Planning
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"
+python -m dsa_scheduler examples/sheet-request.json --sheet data/sheets/competitive-programming-roadmap.json
+```
+
+The example explicitly selects one membership (Two Sum) and supplies an
+illustrative 25-minute study estimate. Its output says `explicit_subset`, not
+that the entire roadmap was completed. For your own request, provide estimates
+for each selected canonical ID. Leave out `selected_entry_ids` to request all
+unique practice problems; when present, selection preserves the source's order.
+
+Lessons and contests remain visible in the source manifest but are not yet
+scheduled. Repeated canonical problems are scheduled once; all memberships
+remain stored. The output reports that scope. Known premium problems require
+`include_paid: true`; unknown access flags require `include_unknown_access: true`.
+Neither access approval nor missing estimates are silently guessed.
+
+## Rebuild
+
+```powershell
+./scripts/fetch-sheets.ps1
+python -m dsa_scheduler.sheets
+python -m unittest discover -s tests -v
+```
+
+GitHub files are pinned to immutable commits; Striver uses the retained compressed
+snapshot. Raw downloads are ignored. Checksums are verified before parsing, and
+all sources are parsed before outputs are written. A future refresh must be
+reviewed as a new version. The parser intentionally fails on unexpected formats
+instead of producing a silent partial import.

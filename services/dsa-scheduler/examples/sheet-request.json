@@ -1,0 +1,19 @@
+{
+  "sheet_id": "competitive-programming-roadmap",
+  "timezone": "Asia/Kolkata",
+  "start_date": "2026-11-01",
+  "deadline": "2026-11-01",
+  "revision_percent": 20,
+  "daily_budgets": [
+    {
+      "date": "2026-11-01",
+      "minutes": 60
+    }
+  ],
+  "selected_entry_ids": [
+    "competitive-programming-roadmap:9"
+  ],
+  "estimates": {
+    "leetcode:1": 25
+  }
+}

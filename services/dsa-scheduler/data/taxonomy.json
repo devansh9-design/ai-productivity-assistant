@@ -1,0 +1,402 @@
+{
+  "schema_version": "1",
+  "version": "dsa-taxonomy-v1",
+  "method": "Project-authored grouping of the curated concepts into study families. A concept counts as covered only through a reviewed problem mapping; topic tags are never converted into concepts.",
+  "families": [
+    {
+      "id": "arrays_hashing",
+      "label": "Arrays and hashing",
+      "concepts": [
+        "hash_complement_lookup",
+        "running_minimum",
+        "kadane_maximum_subarray",
+        "maximum_product_subarray",
+        "hash_set_membership",
+        "character_frequency_count",
+        "canonical_key_grouping",
+        "hash_set_sequence_starts",
+        "prefix_suffix_products"
+      ]
+    },
+    {
+      "id": "prefix_sums",
+      "label": "Prefix sums",
+      "concepts": [
+        "prefix_sum_range_query",
+        "prefix_sum_hash_count",
+        "prefix_sum_2d"
+      ]
+    },
+    {
+      "id": "two_pointers",
+      "label": "Two pointers",
+      "concepts": [
+        "sorted_two_pointer_triplets",
+        "two_pointer_water_trapping",
+        "dutch_national_flag",
+        "converging_pointer_validation",
+        "sorted_two_pointer_pair",
+        "two_pointer_area_maximization"
+      ]
+    },
+    {
+      "id": "sliding_window",
+      "label": "Sliding window",
+      "concepts": [
+        "variable_sliding_window",
+        "minimum_cover_sliding_window",
+        "positive_sum_sliding_window",
+        "monotonic_deque_window",
+        "replacement_bounded_window",
+        "fixed_frequency_window"
+      ]
+    },
+    {
+      "id": "stack_queue",
+      "label": "Stacks and queues",
+      "concepts": [
+        "stack_delimiter_matching",
+        "augmented_minimum_stack",
+        "postfix_expression_stack",
+        "amortized_queue_with_stacks",
+        "stack_with_queues",
+        "monotonic_stack_next_greater",
+        "monotonic_stack_histogram"
+      ]
+    },
+    {
+      "id": "binary_search",
+      "label": "Binary search",
+      "concepts": [
+        "binary_search_exact_match",
+        "lower_bound_search",
+        "binary_search_boundaries",
+        "flattened_matrix_binary_search",
+        "rotated_array_binary_search",
+        "rotated_array_minimum",
+        "binary_search_peak",
+        "binary_search_answer_space",
+        "sorted_array_partition_search"
+      ]
+    },
+    {
+      "id": "linked_list",
+      "label": "Linked lists",
+      "concepts": [
+        "linked_list_pointer_reversal",
+        "sorted_list_merge",
+        "floyd_cycle_detection",
+        "offset_two_pointer_removal",
+        "split_reverse_interleave",
+        "digit_carry_list_arithmetic",
+        "random_pointer_list_copy",
+        "pointer_switch_intersection",
+        "k_group_reversal"
+      ]
+    },
+    {
+      "id": "trees",
+      "label": "Binary trees",
+      "concepts": [
+        "tree_depth_recursion",
+        "recursive_tree_inversion",
+        "tree_structural_equality",
+        "subtree_matching",
+        "balanced_tree_height",
+        "tree_diameter_recursion",
+        "breadth_first_tree_levels",
+        "breadth_first_right_view",
+        "iterative_inorder_traversal",
+        "iterative_preorder_traversal",
+        "iterative_postorder_traversal",
+        "binary_tree_lowest_common_ancestor",
+        "preorder_inorder_tree_construction",
+        "tree_flattening",
+        "tree_path_dynamic_programming",
+        "tree_state_dp",
+        "binary_tree_serialization"
+      ]
+    },
+    {
+      "id": "binary_search_trees",
+      "label": "Binary search trees",
+      "concepts": [
+        "bst_bound_validation",
+        "bst_lowest_common_ancestor",
+        "bst_inorder_rank",
+        "bst_node_deletion",
+        "balanced_bst_construction"
+      ]
+    },
+    {
+      "id": "heaps",
+      "label": "Heaps and priority queues",
+      "concepts": [
+        "kth_order_statistic",
+        "bounded_heap_selection",
+        "frequency_top_k",
+        "heap_k_way_merge",
+        "two_heap_streaming_median",
+        "greedy_heap_scheduling"
+      ]
+    },
+    {
+      "id": "tries",
+      "label": "Tries",
+      "concepts": [
+        "trie_prefix_search",
+        "trie_wildcard_search",
+        "trie_guided_grid_backtracking"
+      ]
+    },
+    {
+      "id": "design",
+      "label": "Data structure design",
+      "concepts": [
+        "lru_cache_hash_list",
+        "lfu_cache_frequency_buckets",
+        "array_hash_random_set",
+        "versioned_binary_search_store"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "label": "Backtracking",
+      "concepts": [
+        "subset_backtracking",
+        "duplicate_aware_subsets",
+        "permutation_backtracking",
+        "duplicate_aware_permutations",
+        "unbounded_combination_backtracking",
+        "bounded_combination_backtracking",
+        "cartesian_product_backtracking",
+        "balanced_parenthesis_generation",
+        "grid_path_backtracking",
+        "partition_backtracking",
+        "constraint_backtracking_queens",
+        "constraint_backtracking_sudoku"
+      ]
+    },
+    {
+      "id": "graph_traversal",
+      "label": "Graph traversal",
+      "concepts": [
+        "graph_reachability",
+        "grid_connected_components",
+        "grid_component_area",
+        "boundary_connected_grid_regions",
+        "reverse_graph_reachability",
+        "graph_cloning_with_visited_map",
+        "multisource_breadth_first_search",
+        "implicit_graph_shortest_path",
+        "bipartite_graph_coloring",
+        "weighted_graph_ratio_search",
+        "bitmask_state_bfs"
+      ]
+    },
+    {
+      "id": "topological_sort",
+      "label": "Directed graphs and topological sort",
+      "concepts": [
+        "directed_cycle_detection",
+        "topological_ordering",
+        "reverse_topological_safety"
+      ]
+    },
+    {
+      "id": "shortest_paths",
+      "label": "Shortest paths",
+      "concepts": [
+        "dijkstra_shortest_paths",
+        "minimax_dijkstra",
+        "bounded_edge_shortest_paths",
+        "floyd_warshall_all_pairs"
+      ]
+    },
+    {
+      "id": "union_find",
+      "label": "Union-find and spanning trees",
+      "concepts": [
+        "disjoint_set_cycle_detection",
+        "disjoint_set_components",
+        "disjoint_set_grouping",
+        "minimum_spanning_tree"
+      ]
+    },
+    {
+      "id": "advanced_graphs",
+      "label": "Advanced graph algorithms",
+      "concepts": [
+        "tarjan_bridges",
+        "eulerian_trail"
+      ]
+    },
+    {
+      "id": "dp_1d",
+      "label": "Dynamic programming: one dimension and knapsack",
+      "concepts": [
+        "linear_recurrence_dp",
+        "nonadjacent_linear_dp",
+        "circular_nonadjacent_dp",
+        "decoding_count_dp",
+        "word_segmentation_dp",
+        "unbounded_minimum_cost_dp",
+        "unbounded_coin_count_dp",
+        "subset_sum_partition",
+        "signed_subset_count_dp",
+        "two_dimensional_knapsack",
+        "state_machine_dp",
+        "longest_increasing_subsequence",
+        "sorted_lis_reduction",
+        "weighted_interval_dp"
+      ]
+    },
+    {
+      "id": "dp_2d",
+      "label": "Dynamic programming: grids, strings and intervals",
+      "concepts": [
+        "grid_path_count_dp",
+        "obstacle_grid_path_dp",
+        "minimum_grid_path_dp",
+        "square_extension_dp",
+        "longest_common_subsequence",
+        "edit_distance_dp",
+        "distinct_subsequence_count_dp",
+        "palindromic_subsequence_dp",
+        "interval_dynamic_programming",
+        "regular_expression_dp"
+      ]
+    },
+    {
+      "id": "strings",
+      "label": "String algorithms",
+      "concepts": [
+        "character_column_scan",
+        "palindrome_center_expansion",
+        "palindrome_substring_count",
+        "prefix_function_matching",
+        "prefix_function_period",
+        "rolling_hash_substrings"
+      ]
+    },
+    {
+      "id": "range_queries",
+      "label": "Range query structures",
+      "concepts": [
+        "fenwick_point_update_range_sum",
+        "fenwick_rank_counting"
+      ]
+    },
+    {
+      "id": "intervals",
+      "label": "Intervals",
+      "concepts": [
+        "interval_merging",
+        "interval_insertion",
+        "greedy_interval_scheduling",
+        "greedy_interval_stabbing"
+      ]
+    },
+    {
+      "id": "greedy",
+      "label": "Greedy",
+      "concepts": [
+        "greedy_farthest_reach",
+        "greedy_jump_layers",
+        "greedy_last_occurrence_partition",
+        "greedy_circular_balance",
+        "two_pass_greedy_constraints",
+        "greedy_consecutive_grouping",
+        "greedy_range_balance"
+      ]
+    },
+    {
+      "id": "bit_manipulation",
+      "label": "Bit manipulation",
+      "concepts": [
+        "xor_cancellation",
+        "xor_missing_value",
+        "bitwise_state_machine",
+        "bit_counting",
+        "bit_count_recurrence",
+        "bit_reversal",
+        "common_bit_prefix",
+        "power_of_two_bit_test"
+      ]
+    },
+    {
+      "id": "math",
+      "label": "Math and number theory",
+      "concepts": [
+        "binary_exponentiation",
+        "sieve_of_eratosthenes",
+        "cycle_detection_number_sequence",
+        "euclidean_gcd",
+        "prime_factor_counting"
+      ]
+    },
+    {
+      "id": "matrix",
+      "label": "Matrices",
+      "concepts": [
+        "in_place_matrix_rotation",
+        "spiral_matrix_traversal",
+        "matrix_marker_optimization",
+        "constraint_hash_validation",
+        "in_place_state_encoding"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "segment_trees_lazy",
+      "label": "Segment trees with lazy propagation",
+      "note": "No reviewed problem mapped yet; the Fenwick mappings cover point updates only."
+    },
+    {
+      "id": "suffix_structures",
+      "label": "Suffix arrays and suffix automata",
+      "note": "Not mapped."
+    },
+    {
+      "id": "network_flow",
+      "label": "Network flow and bipartite matching",
+      "note": "Not mapped."
+    },
+    {
+      "id": "tree_decomposition",
+      "label": "Heavy-light and centroid decomposition",
+      "note": "Not mapped."
+    },
+    {
+      "id": "bitmask_dp",
+      "label": "Bitmask dynamic programming over subsets",
+      "note": "Only bitmask BFS is mapped; subset DP is not."
+    },
+    {
+      "id": "digit_dp",
+      "label": "Digit dynamic programming",
+      "note": "Not mapped."
+    },
+    {
+      "id": "computational_geometry",
+      "label": "Computational geometry",
+      "note": "Not mapped."
+    },
+    {
+      "id": "game_theory",
+      "label": "Game theory",
+      "note": "Not mapped."
+    },
+    {
+      "id": "probability",
+      "label": "Probability and expected value",
+      "note": "Not mapped."
+    },
+    {
+      "id": "advanced_number_theory",
+      "label": "Modular inverses, combinatorics and CRT",
+      "note": "Only fast power, sieve, GCD and factor counting are mapped."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+import copy
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import unittest
+
+from dsa_scheduler.sheets import identify, import_babbar, import_cp, import_striver, SheetBuilder, generate_sheet_plan
+
+ROOT = Path(__file__).parents[1]
+SOURCE = {"source_url": "https://example.org/sheet", "version": "fixture-v1"}
+CATALOGUE = {"problems": [{"id": "leetcode:1", "slug": "two-sum", "title": "Two Sum", "paid_only": False}]}
+
+
+class SheetTests(unittest.TestCase):
+    def test_canonical_platform_identities(self):
+        known = {p["slug"]: p for p in CATALOGUE["problems"]}
+        cases = {"https://leetcode.com/problems/two-sum/description/": "leetcode:1",
+                 "https://codeforces.com/contest/4/problem/A": "codeforces:4:A",
+                 "https://codeforces.com/problemset/problem/4/A": "codeforces:4:A",
+                 "https://cses.fi/problemset/task/1068/": "cses:1068",
+                 "https://www.spoj.com/problems/FCTRL/": "spoj:FCTRL",
+                 "https://atcoder.jp/contests/abc100/tasks/abc100_a": "atcoder:abc100_a",
+                 "https://usaco.org/index.php?page=viewproblem2&cpid=509": "usaco:509",
+                 "https://leetcode.com/problems/new-unknown-problem/": "leetcode-slug:new-unknown-problem"}
+        for url, expected in cases.items():
+            with self.subTest(url=url):
+                self.assertEqual(identify(url, known)[0], expected)
+        self.assertEqual(identify("https://practice.geeksforgeeks.org/problems/test/0", known)[0],
+                         identify("https://www.geeksforgeeks.org/problems/test/1", known)[0])
+
+    def test_rejects_unsafe_urls_and_keeps_unknown_urls_distinct(self):
+        for url in ("javascript:alert(1)", "https://user:password@example.org/problem", "/local/path"):
+            with self.assertRaises(ValueError):
+                identify(url, {})
+        self.assertNotEqual(identify("https://example.org/a", {})[0], identify("https://example.org/b", {})[0])
+
+    def test_babbar_keeps_order_and_theory_rows(self):
+        raw = json.dumps({"Sheet1": [
+            {"Topic:": "Array", "Problem: ": "A", "URL": "https://leetcode.com/problems/two-sum/"},
+            {"Topic:": "String", "Problem: ": "Theory", "URL": "<->"}]}).encode()
+        sheet = import_babbar(raw, SOURCE, CATALOGUE)
+        self.assertEqual([e["title"] for e in sheet["entries"]], ["A", "Theory"])
+        self.assertEqual(sheet["entries"][1]["kind"], "learning")
+        self.assertIsNone(sheet["entries"][1]["problem_id"])
+
+    def test_cp_preserves_tier_and_section_and_repeated_memberships(self):
+        text = "# Tier 1\n## Arrays\n| 1 | [One](https://leetcode.com/problems/two-sum/) | LC |\n| 2 | [Again](https://leetcode.com/problems/two-sum/) | LC |\n"
+        sheet = import_cp({"tier_01.md": text.encode()}, SOURCE, CATALOGUE)
+        self.assertEqual(sheet["entries"][0]["group_path"], ["Tier 1", "Arrays"])
+        self.assertEqual(sheet["statistics"]["repeated_problem_entries"], 1)
+        self.assertEqual(len(sheet["problems"]), 1)
+        with self.assertRaises(ValueError):
+            import_cp({"tier_01.md": b"# Tier 1\n## Arrays\n| 1 | No link |"}, SOURCE, CATALOGUE)
+
+    def test_striver_decodes_public_transport_without_executing_javascript(self):
+        syllabus = {"fields": [["id", "type", "label", "children"],
+                               ["id", "type", "layoutType", "label", "leetcode_link"]],
+                    "rows": [[0, 1, "category", "Arrays", [1]],
+                             [1, 2, "item", "practice", "Two Sum", "https://leetcode.com/problems/two-sum/"]],
+                    "roots": [0]}
+        frame = [1, "2c:" + json.dumps({"sheet_syllabus": syllabus})]
+        raw = ("<script>self.__next_f.push(" + json.dumps(frame) + ")</script>").encode()
+        sheet = import_striver(raw, SOURCE, CATALOGUE)
+        self.assertEqual(sheet["entries"][0]["problem_id"], "leetcode:1")
+        self.assertEqual(sheet["entries"][0]["group_path"], ["Arrays"])
+        with self.assertRaises(ValueError):
+            import_striver(b"<html>Changed format</html>", SOURCE, CATALOGUE)
+
+    def test_planning_requires_estimates_and_explicit_access_and_reports_scope(self):
+        builder = SheetBuilder("test", SOURCE, CATALOGUE)
+        builder.add("A", ["Arrays"], 1, "https://leetcode.com/problems/two-sum/")
+        builder.add("Repeated", ["Arrays"], 2, "https://leetcode.com/problems/two-sum/")
+        builder.add("Theory", ["Basics"], 3, kind="learning")
+        sheet = builder.result()
+        request = {"sheet_id": "test", "timezone": "Asia/Kolkata", "start_date": "2026-11-01", "deadline": "2026-11-01",
+                   "daily_budgets": [{"date": "2026-11-01", "minutes": 60}], "estimates": {"leetcode:1": 25}}
+        plan = generate_sheet_plan(request, sheet)
+        self.assertTrue(plan["feasible"])
+        self.assertEqual(len(plan["days"][0]["assignments"]), 1)
+        self.assertFalse(plan["source_sheet_scope"]["learning_and_contests_scheduled"])
+        with self.assertRaisesRegex(ValueError, "estimated"):
+            generate_sheet_plan({**request, "estimates": {}}, sheet)
+        premium = copy.deepcopy(sheet)
+        premium["problems"][0]["paid_only"] = True
+        with self.assertRaisesRegex(ValueError, "premium"):
+            generate_sheet_plan(request, premium)
+        self.assertTrue(generate_sheet_plan({**request, "include_paid": True}, premium)["feasible"])
+        unknown = copy.deepcopy(sheet)
+        unknown["problems"][0]["paid_only"] = None
+        with self.assertRaisesRegex(ValueError, "unknown"):
+            generate_sheet_plan(request, unknown)
+        subset = generate_sheet_plan({**request, "selected_entry_ids": ["test:1"]}, sheet)
+        self.assertEqual(subset["source_sheet_scope"]["scope"], "explicit_subset")
+
+    def test_committed_snapshots_have_contiguous_order_and_shared_identities(self):
+        counts = {"striver-a2z": 511, "love-babbar-450": 448, "competitive-programming-roadmap": 790}
+        for name, count in counts.items():
+            sheet = json.loads((ROOT / f"data/sheets/{name}.json").read_text(encoding="utf-8"))
+            with self.subTest(name=name):
+                self.assertEqual(len(sheet["entries"]), count)
+                self.assertEqual([e["position"] for e in sheet["entries"]], list(range(1, count + 1)))
+                problems = {p["id"] for p in sheet["problems"]}
+                self.assertTrue(all(e["problem_id"] in problems for e in sheet["entries"] if e["kind"] == "practice"))
+                self.assertTrue(all(e["group_path"] for e in sheet["entries"]))
+        cp = json.loads((ROOT / "data/sheets/competitive-programming-roadmap.json").read_text(encoding="utf-8"))
+        self.assertEqual(len({e["group_path"][0] for e in cp["entries"]}), 10)
+        striver = json.loads((ROOT / "data/sheets/striver-a2z.json").read_text(encoding="utf-8"))
+        self.assertIn("leetcode:1", {p["id"] for p in striver["problems"]} & {p["id"] for p in cp["problems"]})
+
+    def test_archived_official_payload_reproduces_striver_snapshot(self):
+        manifest = json.loads((ROOT / "data/sheet-sources.json").read_text(encoding="utf-8"))
+        source = manifest["striver"]
+        raw = gzip.decompress((ROOT / "data" / source["snapshot_file"]).read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), source["files"][0]["sha256"])
+        catalogue = json.loads((ROOT / "data/leetcode-catalogue.json").read_text(encoding="utf-8"))
+        imported = import_striver(raw, source, catalogue)
+        saved = json.loads((ROOT / "data/sheets/striver-a2z.json").read_text(encoding="utf-8"))
+        self.assertEqual(imported, saved)
+
+    def test_real_sheet_example_reports_explicit_single_problem_scope(self):
+        sheet = json.loads((ROOT / "data/sheets/competitive-programming-roadmap.json").read_text(encoding="utf-8"))
+        request = json.loads((ROOT / "examples/sheet-request.json").read_text(encoding="utf-8"))
+        result = generate_sheet_plan(request, sheet)
+        self.assertTrue(result["feasible"])
+        self.assertEqual(result["days"][0]["assignments"][0]["problem_id"], "leetcode:1")
+        self.assertEqual(result["source_sheet_scope"]["scope"], "explicit_subset")
+        self.assertEqual(result["source_sheet_scope"]["selected_source_entries"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
