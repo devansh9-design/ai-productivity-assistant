@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { deleteTask, updateTaskStatus } from "@/lib/tasks/actions";
-import type { Task } from "@/lib/types";
+import { runPendingAction } from "@/lib/tasks/pending-action";
+import { useTaskRowStatus } from "@/components/task-row-status";
+import type { Task, TaskStatus } from "@/lib/types";
 
 type Mode = "idle" | "completing" | "skipping" | "deferring" | "deleting";
 
@@ -14,7 +16,11 @@ export function TaskActionForm({ task }: { task: Task }) {
   const [minutes, setMinutes] = useState("");
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  // Plain state, not useTransition: pending ends when the action returns, while a
+  // transition would also wait for the page's re-render to stream in.
+  const [isPending, setIsPending] = useState(false);
+  // The status just saved, shared with the row's timer until the re-rendered page brings the same.
+  const { status, deleted, markSaved, markDeleted } = useTaskRowStatus();
   const deleteButton = useRef<HTMLButtonElement>(null);
   const confirmDeleteButton = useRef<HTMLButtonElement>(null);
   const wasDeleting = useRef(false);
@@ -33,22 +39,21 @@ export function TaskActionForm({ task }: { task: Task }) {
     setError(null);
   }
 
-  function submit(status: string, extra?: Record<string, string>) {
+  function submit(nextStatus: TaskStatus, extra?: Record<string, string>) {
     setError(null);
     const formData = new FormData();
     formData.set("id", task.id);
-    formData.set("status", status);
+    formData.set("status", nextStatus);
     if (extra) {
       for (const [key, value] of Object.entries(extra)) formData.set(key, value);
     }
-
-    startTransition(async () => {
-      try {
-        await updateTaskStatus(formData);
+    void runPendingAction(() => updateTaskStatus(formData), {
+      setPending: setIsPending,
+      onSuccess: () => {
+        markSaved(nextStatus);
         reset();
-      } catch (submitError) {
-        setError(submitError instanceof Error ? submitError.message : "Could not update the task.");
-      }
+      },
+      onError: (submitError) => setError(submitError instanceof Error ? submitError.message : "Could not update the task."),
     });
   }
 
@@ -56,15 +61,22 @@ export function TaskActionForm({ task }: { task: Task }) {
     setError(null);
     const formData = new FormData();
     formData.set("id", task.id);
-    startTransition(async () => {
-      try {
-        const result = await deleteTask(formData);
+    void runPendingAction(() => deleteTask(formData), {
+      setPending: setIsPending,
+      onSuccess: (result) => {
         if (result && "error" in result && result.error) setError(result.error);
-        else reset();
-      } catch {
-        setError("Could not delete the task.");
-      }
+        else {
+          markDeleted();
+          reset();
+        }
+      },
+      onError: () => setError("Could not delete the task."),
     });
+  }
+
+  // The card leaves the list once the page re-renders; until then it says what happened.
+  if (deleted) {
+    return <p role="status" className="text-sm text-slate-600">{task.routine_id ? "Skipped." : "Deleted."}</p>;
   }
 
   if (mode === "deleting") {
@@ -122,7 +134,7 @@ export function TaskActionForm({ task }: { task: Task }) {
   }
 
   if (mode === "skipping" || mode === "deferring") {
-    const status = mode === "skipping" ? "skipped" : "deferred";
+    const reasonStatus = mode === "skipping" ? "skipped" : "deferred";
     const label = mode === "skipping" ? "Skip" : "Defer";
     return (
       <div className="flex flex-wrap items-center gap-2">
@@ -142,7 +154,7 @@ export function TaskActionForm({ task }: { task: Task }) {
         <button
           type="button"
           disabled={isPending || !reason.trim()}
-          onClick={() => submit(status, { reason: reason.trim() })}
+          onClick={() => submit(reasonStatus, { reason: reason.trim() })}
           className={`${BUTTON_CLASS} border-slate-300 text-slate-700 hover:bg-slate-100`}
         >
           {isPending ? "Saving…" : `Save ${label.toLowerCase()}`}
@@ -157,7 +169,7 @@ export function TaskActionForm({ task }: { task: Task }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {(task.status === "todo" || task.status === "deferred") && (
+      {(status === "todo" || status === "deferred") && (
         <button
           type="button"
           disabled={isPending}
@@ -167,7 +179,7 @@ export function TaskActionForm({ task }: { task: Task }) {
           {isPending ? "Saving…" : "Start task"}
         </button>
       )}
-      {task.status !== "completed" && (
+      {status !== "completed" && (
         <button
           type="button"
           disabled={isPending}
@@ -177,7 +189,7 @@ export function TaskActionForm({ task }: { task: Task }) {
           Complete
         </button>
       )}
-      {task.status !== "skipped" && task.status !== "completed" && (
+      {status !== "skipped" && status !== "completed" && (
         <button
           type="button"
           disabled={isPending}
@@ -187,7 +199,7 @@ export function TaskActionForm({ task }: { task: Task }) {
           Skip
         </button>
       )}
-      {task.status !== "deferred" && task.status !== "completed" && (
+      {status !== "deferred" && status !== "completed" && (
         <button
           type="button"
           disabled={isPending}
@@ -197,7 +209,7 @@ export function TaskActionForm({ task }: { task: Task }) {
           Defer
         </button>
       )}
-      {task.status === "completed" && (
+      {status === "completed" && (
         <button
           type="button"
           disabled={isPending}
