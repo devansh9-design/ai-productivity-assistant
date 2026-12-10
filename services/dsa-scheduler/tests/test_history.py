@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from dsa_scheduler.history import Conflict, History
+import support
 
 
 def record(identity="a", **updates):
@@ -26,6 +27,9 @@ class HistoryTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def reopen(self):
+        return History(self.store.path)
+
     def test_idempotent_attempt_and_conflicting_payload(self):
         self.store.record("alice", record())
         self.store.record("alice", record())
@@ -36,7 +40,7 @@ class HistoryTests(unittest.TestCase):
 
     def test_persistence_and_student_isolation(self):
         self.store.record("alice", record())
-        reopened = History(self.store.path)
+        reopened = self.reopen()
         self.assertEqual(len(reopened.attempts("alice")), 1)
         self.assertEqual(reopened.attempts("bob"), [])
         reopened.record("bob", record())
@@ -100,6 +104,24 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(self.store.export("alice"), {"attempts": [], "proposals": [], "session_changes": []})
         self.assertEqual(self.store.version("alice", "goal"), 0)
         self.assertEqual(len(self.store.attempts("bob")), 1)
+
+
+@unittest.skipUnless(support.URL, "Set DSA_TEST_DATABASE_URL to run the history tests on Postgres")
+class PostgresHistoryTests(HistoryTests):
+    """The same behaviour on Postgres, through the dsa schema and its role."""
+
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.store = support.postgres()
+        with self.store.transaction() as db:
+            for table in ("attempts", "proposals", "versions", "session_changes", "quota"):
+                db.run(f"delete from {table} where {'subject' if table == 'quota' else 'student'} in ('alice','bob')")
+
+    def reopen(self):
+        from dsa_scheduler.history import PostgresHistory
+        other = PostgresHistory(support.URL, max_size=1)
+        self.addCleanup(other.close)
+        return other
 
 
 if __name__ == "__main__":

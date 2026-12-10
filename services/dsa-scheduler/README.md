@@ -61,6 +61,11 @@ Run the real-data example:
 python -m dsa_scheduler examples/leetcode-request.json --catalogue data/leetcode-catalogue.json --curation data/curation.json
 ```
 
+## Hosting
+
+Production runs on Vercel with data in Supabase Postgres; see
+[docs/HOSTING.md](docs/HOSTING.md). Local runs keep using a SQLite file.
+
 ## Integration boundary
 
 The local FastAPI adapter is implemented with typed request/response models,

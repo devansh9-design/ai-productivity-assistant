@@ -138,6 +138,7 @@ class SheetSummary(Contract):
 class HealthResponse(Contract):
     status: Literal["ok"] = "ok"
     planning_configured: bool
+    storage: Literal["sqlite", "postgres"]
 
 
 UUIDText = Annotated[str, StringConstraints(pattern=r"^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$")]

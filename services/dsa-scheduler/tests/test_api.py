@@ -9,6 +9,7 @@ if find_spec("fastapi") is None or find_spec("httpx") is None:
 
 from fastapi.testclient import TestClient
 from dsa_scheduler.api import create_app, MAX_BODY_BYTES
+from support import store, URL as support_url
 
 from dsa_scheduler import generate_plan
 from dsa_scheduler.catalogue import prepare_request
@@ -26,7 +27,7 @@ class APITests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = TemporaryDirectory()
-        cls.app = create_app(data_dir=ROOT / "data", api_key=KEY, db_path=Path(cls.temp.name) / "history.sqlite")
+        cls.app = create_app(data_dir=ROOT / "data", api_key=KEY, **store(Path(cls.temp.name) / "history.sqlite"))
         cls.client = TestClient(cls.app)
         cls.headers = {"Authorization": f"Bearer {KEY}"}
 
@@ -35,8 +36,9 @@ class APITests(unittest.TestCase):
         cls.temp.cleanup()
 
     def test_health_and_fail_closed_without_key(self):
-        client = TestClient(create_app(data_dir=ROOT / "data", api_key="", db_path=Path(self.temp.name) / "disabled.sqlite"))
-        self.assertEqual(client.get("/health").json(), {"status": "ok", "planning_configured": False})
+        client = TestClient(create_app(data_dir=ROOT / "data", api_key="", **store(Path(self.temp.name) / "disabled.sqlite")))
+        self.assertEqual(client.get("/health").json(), {"status": "ok", "planning_configured": False,
+                                                     "storage": "postgres" if support_url else "sqlite"})
         self.assertEqual(client.get("/v1/sheets").status_code, 503)
         with self.assertRaisesRegex(ValueError, "32 characters"):
             create_app(data_dir=ROOT / "data", api_key="short")

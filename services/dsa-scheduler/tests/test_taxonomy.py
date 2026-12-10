@@ -97,8 +97,9 @@ class TaxonomyAPITests(unittest.TestCase):
     def setUp(self):
         from fastapi.testclient import TestClient
         from dsa_scheduler.api import create_app
+        from support import store
         self.temp = TemporaryDirectory()
-        self.client = TestClient(create_app(data_dir=ROOT / "data", api_key=self.KEY, db_path=Path(self.temp.name) / "h.sqlite"))
+        self.client = TestClient(create_app(data_dir=ROOT / "data", api_key=self.KEY, **store(Path(self.temp.name) / "h.sqlite")))
         self.headers = {"Authorization": f"Bearer {self.KEY}", "X-Student-ID": str(uuid4())}
 
     def tearDown(self):

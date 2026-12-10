@@ -1172,12 +1172,21 @@
           "planning_configured": {
             "type": "boolean",
             "title": "Planning Configured"
+          },
+          "storage": {
+            "type": "string",
+            "enum": [
+              "sqlite",
+              "postgres"
+            ],
+            "title": "Storage"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "planning_configured"
+          "planning_configured",
+          "storage"
         ],
         "title": "HealthResponse"
       },

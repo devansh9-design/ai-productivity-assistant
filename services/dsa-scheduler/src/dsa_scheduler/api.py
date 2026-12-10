@@ -21,7 +21,7 @@ from .sheets import generate_sheet_plan
 from .models import AttemptRequest, StudyRequest, RecommendationRequest, RecommendationResponse, ProposalResponse
 from .models import ChangeConfirmRequest, SessionChangeRequest
 from .adaptive import adaptive_plan, progress, recommend
-from .history import History, Conflict
+from .history import History, PostgresHistory, Conflict
 from .sheets import prepare_sheet_request
 from . import taxonomy as concept_taxonomy
 
@@ -63,7 +63,22 @@ class BodyLimit:
         await self.app(scope, replay, send)
 
 
-def create_app(*, data_dir: Path | None = None, api_key: str | None = None, db_path: Path | None = None) -> FastAPI:
+def open_history(db_path=None, data_root=None):
+    """Postgres when DSA_DATABASE_URL is set (hosted); otherwise a local SQLite file.
+
+    An explicit db_path always means SQLite. A hosted deployment without a
+    database URL fails at startup instead of writing to a disk that resets.
+    """
+    url = os.environ.get("DSA_DATABASE_URL", "")
+    if db_path is None and url:
+        return PostgresHistory(url)
+    if db_path is None and os.environ.get("VERCEL"):
+        raise RuntimeError("DSA_DATABASE_URL is required when the scheduler is hosted")
+    return History(db_path or Path(os.environ.get("DSA_DB_PATH", (data_root or Path(__file__).resolve().parents[2] / "data") / "runtime/history.sqlite")))
+
+
+def create_app(*, data_dir: Path | None = None, api_key: str | None = None, db_path: Path | None = None,
+               history=None) -> FastAPI:
     root = data_dir or Path(os.environ.get("DSA_DATA_DIR", Path(__file__).resolve().parents[2] / "data"))
     key = api_key if api_key is not None else os.environ.get("DSA_API_KEY", "")
     if key and len(key) < 32:
@@ -76,7 +91,8 @@ def create_app(*, data_dir: Path | None = None, api_key: str | None = None, db_p
     catalogue, curation, taxonomy = load("leetcode-catalogue.json"), load("curation.json"), load("taxonomy.json")
     concept_taxonomy.validate(curation, taxonomy, catalogue)
     sheets = {name: load(f"sheets/{name}.json") for name in SHEETS}
-    history = History(db_path or Path(os.environ.get("DSA_DB_PATH", root / "runtime/history.sqlite")))
+    if history is None:
+        history = open_history(db_path, root)
     problem_index = {p["id"]: p for p in catalogue["problems"]}
     for sheet in sheets.values():
         for p in sheet["problems"]:
@@ -131,7 +147,7 @@ def create_app(*, data_dir: Path | None = None, api_key: str | None = None, db_p
 
     @app.get("/health", response_model=HealthResponse)
     def health():
-        return {"status": "ok", "planning_configured": bool(key)}
+        return {"status": "ok", "planning_configured": bool(key), "storage": history.backend}
 
     @app.get("/v1/sheets", response_model=list[SheetSummary], dependencies=auth)
     def list_sheets():
