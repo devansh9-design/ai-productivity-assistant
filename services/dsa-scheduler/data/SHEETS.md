@@ -21,6 +21,10 @@ not the older 455-question sheet. We parse the page's JSON transport as data,
 never execute its scripts, and preserve a compressed HTML snapshot to reproduce
 the import even after the live page changes. No separate dataset license was
 identified; only metadata/source links are normalized, without problem statements.
+The snapshot was refreshed on 2026-12-12 so the importer can read each item's own
+TUF+ (premium) flag; entries, order and groups are unchanged apart from two
+renamed labels and one corrected link (entry 442, "House robber", now points to
+LeetCode 213 House Robber II instead of repeating 198).
 
 288 practice memberships resolve to numeric LeetCode IDs through the existing
 catalogue, one more resolves through a reviewed LeetCode rename (`implement-strstr`
@@ -73,10 +77,14 @@ titles, links, tier and section names are normalized; explanatory prose is not i
   renames (`implement-strstr` is problem 28, marked `reviewed_alias`), slugs that
   no longer exist (listed under each sheet's `not_found`), and source rows that
   are not exercises.
-- Access: the LeetCode catalogue decides premium status. Otherwise a problem is
+- Access: the LeetCode catalogue decides premium status. Striver's own items carry
+  the page's per-item premium flag (`source_flag`): 76 are TUF+ and count as paid,
+  86 are free, and 2 trial items stay `unverified`. Otherwise a problem is
   free only when its host is listed in `access-rules.json` (`platform_rule`);
   anything else stays `unverified` and needs explicit approval. LeetCode is never
-  listed there. Each sheet's statistics count problems by access basis.
+  listed there, and neither is takeuforward.org, whose page mixes free and TUF+
+  items. The list was owner-reviewed on 2026-12-12. Each sheet's statistics count
+  problems by access basis.
 - There is no fuzzy title matching or assumed equivalence between platforms.
   An imported URL is source evidence, not a live availability check.
 - Concept labels and prerequisites remain unreviewed. Topic/tier headings do

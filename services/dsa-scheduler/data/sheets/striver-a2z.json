@@ -1,26 +1,26 @@
 {
   "schema_version": "1",
   "sheet_id": "striver-a2z",
-  "version": "striver-a2z-public-2026-10-25-52fb64a2d8dd",
+  "version": "striver-a2z-public-2026-12-12-27339a2b3cef",
   "provenance": {
     "source_url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-    "version": "striver-a2z-public-2026-10-25-52fb64a2d8dd",
-    "retrieved_at": "2026-10-25",
+    "version": "striver-a2z-public-2026-12-12-27339a2b3cef",
+    "retrieved_at": "2026-12-12",
     "authority": "Official public page syllabus; includes lessons and contests",
     "license": "No separate dataset license identified; metadata and source links only",
     "files": [
       {
         "path": "striver.html",
         "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-        "sha256": "52fb64a2d8dd65ee025057389f60bfc6405b9a447c96e5332bd48ea4c1958160"
+        "sha256": "27339a2b3cef8fd8edf20843fdece64bf135fd96dacc8c357236705cb54ad5f6"
       }
     ],
-    "snapshot_file": "source-snapshots/striver-2026-10-25.html.gz"
+    "snapshot_file": "source-snapshots/striver-2026-12-12.html.gz"
   },
   "statistics": {
     "entry_count": 511,
-    "unique_problem_count": 437,
-    "repeated_problem_entries": 16,
+    "unique_problem_count": 438,
+    "repeated_problem_entries": 15,
     "kinds": {
       "learning": 42,
       "practice": 453,
@@ -33,12 +33,13 @@
       "reviewed_alias": 1
     },
     "access": {
-      "platform_rule": 164,
-      "catalogue": 273
+      "source_flag": 162,
+      "catalogue": 274,
+      "unverified": 2
     }
   },
-  "access_rules": "access-rules-v1",
-  "source_reviews": "source-reviews-v1",
+  "access_rules": "access-rules-v2",
+  "source_reviews": "source-reviews-v2",
   "not_found": [],
   "entries": [
     {
@@ -3805,7 +3806,7 @@
       "entry_id": "striver-a2z:270",
       "position": 270,
       "source_key": "545",
-      "title": "Valid Paranthesis Checker",
+      "title": "Valid Parenthesis Checker",
       "group_path": [
         "Greedy Algorithms",
         "Hard"
@@ -4782,7 +4783,7 @@
       "entry_id": "striver-a2z:340",
       "position": 340,
       "source_key": "118",
-      "title": "LCA in BT",
+      "title": "Lowest Common Ancestor in BT",
       "group_path": [
         "Binary Trees",
         "FAQs"
@@ -6212,8 +6213,8 @@
         "1D DP"
       ],
       "kind": "practice",
-      "source_url": "https://leetcode.com/problems/house-robber/",
-      "problem_id": "leetcode:198",
+      "source_url": "https://leetcode.com/problems/house-robber-ii/",
+      "problem_id": "leetcode:213",
       "identity_resolution": "platform_id"
     },
     {
@@ -7185,8 +7186,8 @@
       "id": "takeuforward:401",
       "title": "Pattern 1",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7194,8 +7195,8 @@
       "id": "takeuforward:412",
       "title": "Pattern 2",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7203,8 +7204,8 @@
       "id": "takeuforward:416",
       "title": "Pattern 3",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7212,8 +7213,8 @@
       "id": "takeuforward:417",
       "title": "Pattern 4",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7221,8 +7222,8 @@
       "id": "takeuforward:418",
       "title": "Pattern 5",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7230,8 +7231,8 @@
       "id": "takeuforward:419",
       "title": "Pattern 6",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7239,8 +7240,8 @@
       "id": "takeuforward:420",
       "title": "Pattern 7",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7248,8 +7249,8 @@
       "id": "takeuforward:421",
       "title": "Pattern 8",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7257,8 +7258,8 @@
       "id": "takeuforward:422",
       "title": "Pattern 9",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7266,8 +7267,8 @@
       "id": "takeuforward:402",
       "title": "Pattern 10",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7275,8 +7276,8 @@
       "id": "takeuforward:403",
       "title": "Pattern 11",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7284,8 +7285,8 @@
       "id": "takeuforward:404",
       "title": "Pattern 12",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7293,8 +7294,8 @@
       "id": "takeuforward:405",
       "title": "Pattern 13",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7302,8 +7303,8 @@
       "id": "takeuforward:406",
       "title": "Pattern 14",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7311,8 +7312,8 @@
       "id": "takeuforward:407",
       "title": "Pattern 15",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7320,8 +7321,8 @@
       "id": "takeuforward:408",
       "title": "Pattern 16",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7329,8 +7330,8 @@
       "id": "takeuforward:409",
       "title": "Pattern 17",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7338,8 +7339,8 @@
       "id": "takeuforward:410",
       "title": "Pattern 18",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7347,8 +7348,8 @@
       "id": "takeuforward:411",
       "title": "Pattern 19",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7356,8 +7357,8 @@
       "id": "takeuforward:413",
       "title": "Pattern 20",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7365,8 +7366,8 @@
       "id": "takeuforward:414",
       "title": "Pattern 21",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7374,8 +7375,8 @@
       "id": "takeuforward:415",
       "title": "Pattern 22",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7383,8 +7384,8 @@
       "id": "takeuforward:367",
       "title": "Count all Digits of a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7392,8 +7393,8 @@
       "id": "takeuforward:368",
       "title": "Count number of odd digits in a number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7419,8 +7420,8 @@
       "id": "takeuforward:375",
       "title": "Return the Largest Digit in a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7429,7 +7430,7 @@
       "title": "Factorial of a given number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7455,8 +7456,8 @@
       "id": "takeuforward:365",
       "title": "Check for Prime Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7474,7 +7475,7 @@
       "title": "GCD of Two Numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7483,7 +7484,7 @@
       "title": "LCM of two numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7492,7 +7493,7 @@
       "title": "Divisors of a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7500,8 +7501,8 @@
       "id": "takeuforward:343",
       "title": "Sum of Array Elements",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7509,8 +7510,8 @@
       "id": "takeuforward:341",
       "title": "Count of odd numbers in Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7518,8 +7519,8 @@
       "id": "takeuforward:340",
       "title": "Check if the Array is Sorted I",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7528,7 +7529,7 @@
       "title": "Reverse an array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7546,7 +7547,7 @@
       "title": "Second Highest Occurring Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7554,8 +7555,8 @@
       "id": "takeuforward:346",
       "title": "Sum of Highest and Lowest Frequency",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7636,7 +7637,7 @@
       "title": "Sum of First N Numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7645,7 +7646,7 @@
       "title": "Factorial of a Given Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7653,8 +7654,8 @@
       "id": "takeuforward:384",
       "title": "Sum of Array Elements II",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7662,8 +7663,8 @@
       "id": "takeuforward:377",
       "title": "Check if a Number is Prime or Not",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7672,7 +7673,7 @@
       "title": "Reverse an array 2",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7690,7 +7691,7 @@
       "title": "Sum of Digits in a Given Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7707,8 +7708,8 @@
       "id": "takeuforward:947",
       "title": "Selection Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": null,
+      "access_basis": "unverified",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7716,8 +7717,8 @@
       "id": "takeuforward:943",
       "title": "Bubble Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": null,
+      "access_basis": "unverified",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7726,7 +7727,7 @@
       "title": "Insertion Sorting",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7735,7 +7736,7 @@
       "title": "Merge Sorting",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7744,7 +7745,7 @@
       "title": "Quick Sorting",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7753,7 +7754,7 @@
       "title": "Recursive Bubble Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7762,7 +7763,7 @@
       "title": "Recursive Insertion Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7770,8 +7771,8 @@
       "id": "takeuforward:41",
       "title": "Linear Search",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7780,7 +7781,7 @@
       "title": "Largest Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7789,7 +7790,7 @@
       "title": "Second Largest Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7842,8 +7843,8 @@
       "id": "takeuforward:48",
       "title": "Union of two sorted arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7852,7 +7853,7 @@
       "title": "Intersection of two sorted arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -7915,7 +7916,7 @@
       "title": "Pascal's Triangle III",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8005,7 +8006,7 @@
       "title": "Find the repeating and missing number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8014,7 +8015,7 @@
       "title": "Count Inversions",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8076,8 +8077,8 @@
       "id": "takeuforward:562",
       "title": "Count subarrays with given xor K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8095,7 +8096,7 @@
       "title": "Lower Bound",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8104,7 +8105,7 @@
       "title": "Upper Bound",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8122,7 +8123,7 @@
       "title": "Floor and Ceil in Sorted Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8167,7 +8168,7 @@
       "title": "Find out how many times the array is rotated",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8185,7 +8186,7 @@
       "title": "Count Occurrences in a Sorted Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8202,8 +8203,8 @@
       "id": "takeuforward:91",
       "title": "Find Nth root of a number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8266,7 +8267,7 @@
       "title": "Aggressive Cows",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8293,7 +8294,7 @@
       "title": "Kth element of 2 sorted arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8311,7 +8312,7 @@
       "title": "Find row with maximum 1's",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8392,7 +8393,7 @@
       "title": "Count Number of Substrings",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8454,8 +8455,8 @@
       "id": "takeuforward:901",
       "title": "Reverse a Stack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8464,7 +8465,7 @@
       "title": "Check if there exists a subsequence with sum K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8473,7 +8474,7 @@
       "title": "Count all subsequences with sum K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8482,7 +8483,7 @@
       "title": "Generate Binary Strings Without Consecutive 1s",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8562,8 +8563,8 @@
       "id": "takeuforward:872",
       "title": "Rat in a Maze",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8572,7 +8573,7 @@
       "title": "M Coloring Problem",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8598,8 +8599,8 @@
       "id": "takeuforward:624",
       "title": "Traversal in Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8617,7 +8618,7 @@
       "title": "Deletion of the tail of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8626,7 +8627,7 @@
       "title": "Deletion of the Kth element of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8635,7 +8636,7 @@
       "title": "Delete the element with value X",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8644,7 +8645,7 @@
       "title": "Insertion at the head of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8653,7 +8654,7 @@
       "title": "Insertion at the tail of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8662,7 +8663,7 @@
       "title": "Insertion at the Kth position of Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8671,7 +8672,7 @@
       "title": "Insertion before the value X in Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8679,8 +8680,8 @@
       "id": "takeuforward:470",
       "title": "Find the length of the Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8688,8 +8689,8 @@
       "id": "takeuforward:905",
       "title": "Search in Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8697,8 +8698,8 @@
       "id": "takeuforward:347",
       "title": "Convert Array to Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8707,7 +8708,7 @@
       "title": "Delete Tail of Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8716,7 +8717,7 @@
       "title": "Delete Kth Element of Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8725,7 +8726,7 @@
       "title": "Removing given node in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8734,7 +8735,7 @@
       "title": "Insert node before head in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8743,7 +8744,7 @@
       "title": "Insert node before tail in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8752,7 +8753,7 @@
       "title": "Insert node before (kth node) in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8761,7 +8762,7 @@
       "title": "Insert before given node in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8770,7 +8771,7 @@
       "title": "Delete head of Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8806,7 +8807,7 @@
       "title": "Sort a Linked List of 0's 1's and 2's",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8887,7 +8888,7 @@
       "title": "Length of loop in LL",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8950,7 +8951,7 @@
       "title": "Delete all occurrences of a key in DLL",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8959,7 +8960,7 @@
       "title": "Remove duplicates from sorted DLL",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8968,7 +8969,7 @@
       "title": "Find Pairs with Given Sum in Doubly Linked List",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8976,8 +8977,8 @@
       "id": "takeuforward:177",
       "title": "Check if the i-th bit is Set or Not",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -8985,8 +8986,8 @@
       "id": "takeuforward:171",
       "title": "Check if a Number is Odd or Not",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9012,8 +9013,8 @@
       "id": "takeuforward:19363",
       "title": "Set the Rightmost Unset Bit",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9022,7 +9023,7 @@
       "title": "Swap Two Numbers",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9075,8 +9076,8 @@
       "id": "takeuforward:146",
       "title": "XOR of numbers in a given range",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9103,7 +9104,7 @@
       "title": "Fractional Knapsack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9120,8 +9121,8 @@
       "id": "takeuforward:551",
       "title": "Shortest Job First",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9129,8 +9130,8 @@
       "id": "takeuforward:547",
       "title": "Job sequencing Problem",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9139,7 +9140,7 @@
       "title": "N meetings in one room",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9319,7 +9320,7 @@
       "title": "Implement Stack using Arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9328,7 +9329,7 @@
       "title": "Implement Queue using Arrays",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9355,7 +9356,7 @@
       "title": "Implement stack using Linkedlist",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9364,7 +9365,7 @@
       "title": "Implement queue using Linkedlist",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9381,8 +9382,8 @@
       "id": "takeuforward:586",
       "title": "Infix to Postfix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9390,8 +9391,8 @@
       "id": "takeuforward:587",
       "title": "Infix to Prefix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9399,8 +9400,8 @@
       "id": "takeuforward:848",
       "title": "Prefix to Infix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9408,8 +9409,8 @@
       "id": "takeuforward:849",
       "title": "Prefix to Postfix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9417,8 +9418,8 @@
       "id": "takeuforward:824",
       "title": "Postfix to Infix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9426,8 +9427,8 @@
       "id": "takeuforward:825",
       "title": "Postfix to Prefix Conversion",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9490,7 +9491,7 @@
       "title": "Next Smaller Element",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9580,7 +9581,7 @@
       "title": "Number of Greater Elements to the Right",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9625,7 +9626,7 @@
       "title": "Pre, Post, Inorder in one traversal",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9688,7 +9689,7 @@
       "title": "Children Sum Property in Binary Tree",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9723,8 +9724,8 @@
       "id": "takeuforward:124",
       "title": "Top View of BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9732,8 +9733,8 @@
       "id": "takeuforward:115",
       "title": "Bottom view of BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9751,7 +9752,7 @@
       "title": "Print root to leaf path in BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9787,7 +9788,7 @@
       "title": "Minimum time taken to burn the BT from a given Node",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9813,8 +9814,8 @@
       "id": "takeuforward:111",
       "title": "Requirements needed to construct a unique BT",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9859,7 +9860,7 @@
       "title": "Floor and Ceil in a BST",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9868,7 +9869,7 @@
       "title": "Minimum and Maximum in BST",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9975,8 +9976,8 @@
       "id": "takeuforward:573",
       "title": "Heapify Algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9984,8 +9985,8 @@
       "id": "takeuforward:570",
       "title": "Build heap from a given Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -9993,8 +9994,8 @@
       "id": "takeuforward:576",
       "title": "Implement Min Heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10002,8 +10003,8 @@
       "id": "takeuforward:575",
       "title": "Implement Max Heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10011,8 +10012,8 @@
       "id": "takeuforward:571",
       "title": "Check if an array represents a min heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10020,8 +10021,8 @@
       "id": "takeuforward:572",
       "title": "Convert Min Heap to Max Heap",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10030,7 +10031,7 @@
       "title": "Heap Sort",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10057,7 +10058,7 @@
       "title": "Sort a K-Sorted Array",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10111,7 +10112,7 @@
       "title": "Maximum Sum Combination",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10137,8 +10138,8 @@
       "id": "takeuforward:529",
       "title": "Traversal Techniques",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10246,7 +10247,7 @@
       "title": "Topological sort or Kahn's algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10281,8 +10282,8 @@
       "id": "takeuforward:507",
       "title": "Shortest path in DAG",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10290,8 +10291,8 @@
       "id": "takeuforward:508",
       "title": "Shortest path in undirected graph with unit weights",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10317,8 +10318,8 @@
       "id": "takeuforward:520",
       "title": "Dijkstra's algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10326,8 +10327,8 @@
       "id": "takeuforward:526",
       "title": "Print Shortest Path",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10362,8 +10363,8 @@
       "id": "takeuforward:523",
       "title": "Minimum multiplications to reach end",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10380,8 +10381,8 @@
       "id": "takeuforward:518",
       "title": "Bellman ford algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10389,8 +10390,8 @@
       "id": "takeuforward:522",
       "title": "Floyd warshall algorithm",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10425,8 +10426,8 @@
       "id": "takeuforward:516",
       "title": "Disjoint Set",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10506,8 +10507,8 @@
       "id": "takeuforward:496",
       "title": "Articulation point in graph",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10524,8 +10525,8 @@
       "id": "takeuforward:288",
       "title": "Frog Jump",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10533,8 +10534,8 @@
       "id": "takeuforward:289",
       "title": "Frog jump with K distances",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10548,11 +10549,20 @@
       "concepts": []
     },
     {
+      "id": "leetcode:213",
+      "title": "House Robber II",
+      "url": "https://leetcode.com/problems/house-robber-ii/",
+      "paid_only": false,
+      "access_basis": "catalogue",
+      "identity_resolution": "platform_id",
+      "concepts": []
+    },
+    {
       "id": "takeuforward:292",
       "title": "Ninja's training",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10669,7 +10679,7 @@
       "title": "Subset sum equals to target",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10696,7 +10706,7 @@
       "title": "Count subsets with sum K",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10705,7 +10715,7 @@
       "title": "Count partitions with given difference",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10714,7 +10724,7 @@
       "title": "0 and 1 Knapsack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10749,8 +10759,8 @@
       "id": "takeuforward:325",
       "title": "Unbounded knapsack",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-      "paid_only": false,
-      "access_basis": "platform_rule",
+      "paid_only": true,
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10759,7 +10769,7 @@
       "title": "Rod cutting problem",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10777,7 +10787,7 @@
       "title": "Print Longest Increasing Subsequence",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10804,7 +10814,7 @@
       "title": "Longest Bitonic Subsequence",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10831,7 +10841,7 @@
       "title": "Longest common substring",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -10921,7 +10931,7 @@
       "title": "Matrix chain multiplication",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -11065,7 +11075,7 @@
       "title": "Z function",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -11101,7 +11111,7 @@
       "title": "Print all primes till N",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     },
@@ -11110,7 +11120,7 @@
       "title": "Prime factorisation of a Number",
       "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
       "paid_only": false,
-      "access_basis": "platform_rule",
+      "access_basis": "source_flag",
       "identity_resolution": "source_item",
       "concepts": []
     }

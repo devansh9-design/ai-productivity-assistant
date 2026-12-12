@@ -255,7 +255,10 @@ and the event loop's internal loopback socket.
 3. **Mostly done (2026-12-10), first-party check pending: resolve source gaps.**
    Babbar matches GeeksforGeeks' independent copy row for row apart from three
    extra rows; no 450-row copy exists in either. A reviewed free-host list
-   (`access-rules.json`) settles access for every Babbar and Striver problem, and
+   (`access-rules.json`, owner-reviewed 2026-12-12) settles access for every Babbar
+   problem; Striver's own items use the page's per-item TUF+ flag (76 paid, 86
+   free, 2 trial items unverified). Two Babbar links found dead on 2026-12-12 are
+   recorded as not found, and
    `source-reviews.json` records the `implement-strstr` rename, two LeetCode slugs
    in the CP roadmap that no longer exist, and one Babbar code link that is not an
    exercise. Re-importing the pinned sources reproduces all three sheets exactly,

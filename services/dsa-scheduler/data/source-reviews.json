@@ -1,6 +1,6 @@
 {
-  "version": "source-reviews-v1",
-  "reviewed_at": "2026-12-10",
+  "version": "source-reviews-v2",
+  "reviewed_at": "2026-12-12",
   "policy": "Exact, reviewed corrections only: LeetCode renames, links that no longer exist, and source rows that are not exercises. No title matching and no cross-platform equivalence. Each entry names its evidence.",
   "leetcode_slugs": {
     "implement-strstr": {
@@ -10,7 +10,9 @@
   },
   "not_found": {
     "leetcode-slug:minimum-of-maximum-of-minimum-of-maximum": "No LeetCode problem has this slug (public question lookup, 2026-12-10).",
-    "leetcode-slug:rank-from-stream-lcci": "No leetcode.com problem has this slug; LCCI problems live on leetcode.cn, which could not be checked (2026-12-10)."
+    "leetcode-slug:rank-from-stream-lcci": "No leetcode.com problem has this slug; LCCI problems live on leetcode.cn, which could not be checked (2026-12-10).",
+    "url:e7ee5153bd62bd61df45466da4a2034344e012d699cc8b3a769684497d06b003": "Love Babbar 'Bishu and Soldiers' on HackerEarth returns 404 (2026-12-12).",
+    "url:e38269fd567238413a1f359e4579bdecabc62ed6a7c26ae27fb0035a5ddfaecc": "Love Babbar 'Find pivot element in a sorted array' on theoryofprogramming.com returns 404 (2026-12-12)."
   },
   "learning_entries": {
     "love-babbar-450:329": "Links to the sheet author's implemented code on OneDrive, not to an exercise. Kept as a learning item; row 330, 'Create a Graph (for practice)', is the exercise."
