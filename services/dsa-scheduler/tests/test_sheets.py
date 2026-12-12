@@ -123,6 +123,26 @@ class SheetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             import_striver(b"<html>Changed format</html>", SOURCE, CATALOGUE)
 
+    def test_striver_reads_each_items_premium_flag(self):
+        syllabus = {"fields": [["id", "type", "label", "children"],
+                               ["id", "type", "layoutType", "label", "is_trial", "isPremium"],
+                               ["id", "type", "layoutType", "label"]],
+                    "rows": [[0, 1, "category", "Basics", [1, 2, 3, 4]],
+                             [1, 2, "item", "practice", "Free one", False, False],
+                             [1, 3, "item", "practice", "TUF+ one", False, True],
+                             [1, 4, "item", "practice", "Trial one", True, False],
+                             [2, 5, "item", "practice", "No flag"]],
+                    "roots": [0]}
+        # A length-prefixed text row runs straight into the next row, with no newline.
+        frame = [1, "70:T5,hello2c:" + json.dumps({"sheet_syllabus": syllabus})]
+        raw = ("<script>(self.__next_f=self.__next_f||[]).push(" + json.dumps(frame) + ")</script>").encode()
+        rules = json.loads((ROOT / "data/access-rules.json").read_text(encoding="utf-8"))
+        sheet = import_striver(raw, SOURCE, CATALOGUE, rules)
+        access = {p["title"]: (p["paid_only"], p["access_basis"]) for p in sheet["problems"]}
+        self.assertEqual(access, {"Free one": (False, "source_flag"), "TUF+ one": (True, "source_flag"),
+                                  "Trial one": (None, "unverified"), "No flag": (None, "unverified")})
+        self.assertNotIn("takeuforward.org", rules["free_hosts"])
+
     def test_planning_requires_estimates_and_explicit_access_and_reports_scope(self):
         builder = SheetBuilder("test", SOURCE, CATALOGUE)
         builder.add("A", ["Arrays"], 1, "https://leetcode.com/problems/two-sum/")

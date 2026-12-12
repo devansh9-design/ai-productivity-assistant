@@ -56,10 +56,12 @@ def identify(url, leetcode_by_slug, slug_aliases=None):
     return f"url:{hashlib.sha256(normalized.encode()).hexdigest()}", normalized, "url_only"
 
 
-def access_for(url, known, access_rules):
-    """Return (paid_only, basis). The catalogue wins; otherwise a reviewed free host."""
+def access_for(url, known, access_rules, source_paid=None):
+    """Return (paid_only, basis). The catalogue wins, then the source's own flag, then a reviewed free host."""
     if known:
         return known["paid_only"], "catalogue"
+    if source_paid is not None:
+        return source_paid, "source_flag"
     host = (urlsplit(url).hostname or "").lower().removeprefix("www.") if url else ""
     if access_rules and host in access_rules["free_hosts"]:
         return False, "platform_rule"
@@ -73,7 +75,7 @@ class SheetBuilder:
         self.known = {p["id"]: p for p in catalogue["problems"]}
         self.entries, self.problems = [], {}
 
-    def add(self, title, group, source_key, url=None, kind="practice", fallback_id=None):
+    def add(self, title, group, source_key, url=None, kind="practice", fallback_id=None, source_paid=None):
         if not isinstance(title, str) or not title.strip():
             raise ValueError("sheet item is missing a title")
         if f"{self.sheet_id}:{len(self.entries) + 1}" in (self.reviews or {}).get("learning_entries", {}):
@@ -88,7 +90,7 @@ class SheetBuilder:
                 resolution = "missing_url"
             if identity and identity not in self.problems:
                 known = self.known.get(identity)
-                paid_only, access_basis = access_for(normalized, known, self.access_rules)
+                paid_only, access_basis = access_for(normalized, known, self.access_rules, source_paid)
                 self.problems[identity] = {"id": identity, "title": known["title"] if known else title.strip(),
                                           "url": normalized, "paid_only": paid_only, "access_basis": access_basis,
                                           "identity_resolution": resolution, "concepts": []}
@@ -153,15 +155,18 @@ def import_striver(raw, source, catalogue, access_rules=None, reviews=None):
             for child in value:
                 walk(child)
 
-    for match in re.finditer(r"self\.__next_f\.push\((.*?)\)</script>", raw.decode("utf-8-sig"), re.S):
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r"\.push\((\[1,.*?\])\)</script>", raw.decode("utf-8-sig"), re.S):
         frame = json.loads(match[1])
         if len(frame) > 1 and isinstance(frame[1], str):
-            for line in frame[1].splitlines():
-                if "sheet_syllabus" in line:
-                    try:
-                        walk(json.loads(line.split(":", 1)[1]))
-                    except (ValueError, IndexError):
-                        continue
+            # Rows are not always newline-separated (text rows carry a length
+            # instead), so decode the syllabus object where its key appears.
+            for key in re.finditer(r'"sheet_syllabus"\s*:\s*', frame[1]):
+                try:
+                    walk({"sheet_syllabus": decoder.raw_decode(frame[1], key.end())[0]})
+                except ValueError:
+                    continue
+    syllabi = [s for i, s in enumerate(syllabi) if s not in syllabi[:i]]
     if len(syllabi) != 1:
         raise ValueError("expected exactly one public Striver syllabus payload")
     syllabus = syllabi[0]
@@ -198,8 +203,12 @@ def import_striver(raw, source, catalogue, access_rules=None, reviews=None):
             url = item.get("leetcode_link")
             if url and not url.startswith("http"):
                 raise ValueError("unresolved Striver LeetCode reference")
+            # The page flags TUF+ items itself. A trial item, or one without the flag,
+            # stays unverified rather than being assumed free.
+            premium = item.get("isPremium")
+            source_paid = True if premium is True else False if premium is False and not item.get("is_trial") else None
             builder.add(item["label"], groups, item["id"], url, kind,
-                        fallback_id=f"takeuforward:{item['id']}")
+                        fallback_id=f"takeuforward:{item['id']}", source_paid=source_paid)
 
     for root in syllabus["roots"]:
         descend(root, [])

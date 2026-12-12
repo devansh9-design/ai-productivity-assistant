@@ -80,8 +80,8 @@
       "unverified": 2
     }
   },
-  "access_rules": "access-rules-v1",
-  "source_reviews": "source-reviews-v1",
+  "access_rules": "access-rules-v2",
+  "source_reviews": "source-reviews-v2",
   "not_found": [
     "leetcode-slug:minimum-of-maximum-of-minimum-of-maximum",
     "leetcode-slug:rank-from-stream-lcci"

@@ -1,18 +1,18 @@
 {
   "striver": {
     "source_url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-    "version": "striver-a2z-public-2026-10-25-52fb64a2d8dd",
-    "retrieved_at": "2026-10-25",
+    "version": "striver-a2z-public-2026-12-12-27339a2b3cef",
+    "retrieved_at": "2026-12-12",
     "authority": "Official public page syllabus; includes lessons and contests",
     "license": "No separate dataset license identified; metadata and source links only",
     "files": [
       {
         "path": "striver.html",
         "url": "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?page=sheet",
-        "sha256": "52fb64a2d8dd65ee025057389f60bfc6405b9a447c96e5332bd48ea4c1958160"
+        "sha256": "27339a2b3cef8fd8edf20843fdece64bf135fd96dacc8c357236705cb54ad5f6"
       }
     ],
-    "snapshot_file": "source-snapshots/striver-2026-10-25.html.gz"
+    "snapshot_file": "source-snapshots/striver-2026-12-12.html.gz"
   },
   "babbar": {
     "source_url": "https://github.com/AsishRaju/450-DSA",
