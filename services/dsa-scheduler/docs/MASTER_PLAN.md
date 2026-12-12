@@ -269,7 +269,7 @@ and the event loop's internal loopback socket.
    completed history, reconcile daily tasks and reject stale concurrent changes.
    Done when a confirmed assignment can change only through an explicit, auditable
    action with stable history and no accidental calendar edits.
-5. **Live (2026-12-10), restore drill pending: production readiness.** Chosen: a
+5. **Live (2026-12-10), isolation verified (2026-12-12): production readiness.** Chosen: a
    Postgres adapter storing data in the app's Supabase project (`dsa` schema,
    `dsa_scheduler` role) and the service as its own Vercel Python project at
    `dsa-scheduler-devansh.vercel.app`. See `HOSTING.md`. Account deletion now
@@ -281,9 +281,13 @@ and the event loop's internal loopback socket.
    Supabase plan has no automatic backups, so `dsa_scheduler.backup` dumps,
    restores (never overwriting a student) and verifies; `scripts/backup-drill.ps1`
    runs the weekly drill. Production rows passed a rolled-back restore rehearsal
-   on 2026-12-10 (`HOSTING.md`). Remaining: the owner's first full drill run, and
-   a live two-account isolation check (proven in CI and against a local service,
-   not yet in production).
+   on 2026-12-10 (`HOSTING.md`). Live two-account isolation passed on 2026-12-12:
+   a test account with a confirmed plan and the owner's account each tried to
+   read, plan on, confirm, cancel, move and log attempts against the other's
+   goals, drafts and sessions through the production app. Every attempt was
+   refused (404/422) or returned none of the other's data, and the database
+   showed each account's rows only under its own id, with nothing written by
+   the refused requests. Remaining: the owner's first full backup drill run.
    Original brief: Choose hosting with durable SQLite storage or implement
    a reviewed alternative persistence adapter. Verify TLS, secrets, backups/restore,
    host identity/goal authorization, quotas, concurrency limits and observability.
