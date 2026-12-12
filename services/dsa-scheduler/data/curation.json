@@ -1,8 +1,8 @@
 {
   "schema_version": "1",
-  "version": "reviewed-patterns-v3",
+  "version": "reviewed-patterns-v4",
   "taxonomy_version": "dsa-taxonomy-v1",
-  "method": "Project-authored representative concept mappings and instructional prerequisite ordering. Not inferred from topic tags. Initial estimates are heuristics, not measured solve times. Coverage is broad but not exhaustive. Each mapping records its confidence: only 'reviewed' mappings are planned; 'proposed' mappings wait for owner review and are listed in docs/CONCEPT_REVIEW.md.",
+  "method": "Project-authored representative concept mappings and instructional prerequisite ordering. Not inferred from topic tags. Initial estimates are heuristics, not measured solve times. Coverage is broad but not exhaustive. Each mapping records its confidence: only 'reviewed' mappings are planned; 'proposed' mappings wait for owner review and are listed in docs/CONCEPT_REVIEW.md. The 58 dsa-taxonomy-v1 expansion mappings were owner-reviewed on 2026-12-12; estimates below the reviewed floor (easy 25, medium 40 minutes) were raised to it.",
   "problems": {
     "leetcode:1": {
       "title": "Two Sum",
@@ -1245,30 +1245,30 @@
       "concepts": [
         "hash_set_membership"
       ],
-      "estimated_minutes": 20,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:242": {
       "title": "Valid Anagram",
       "concepts": [
         "character_frequency_count"
       ],
-      "estimated_minutes": 20,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:49": {
       "title": "Group Anagrams",
       "concepts": [
         "canonical_key_grouping"
       ],
-      "estimated_minutes": 35,
+      "estimated_minutes": 40,
       "prerequisite_ids": [
         "leetcode:242"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:128": {
       "title": "Longest Consecutive Sequence",
@@ -1279,8 +1279,8 @@
       "prerequisite_ids": [
         "leetcode:217"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:238": {
       "title": "Product of Array Except Self",
@@ -1288,17 +1288,17 @@
         "prefix_suffix_products"
       ],
       "estimated_minutes": 40,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:303": {
       "title": "Range Sum Query - Immutable",
       "concepts": [
         "prefix_sum_range_query"
       ],
-      "estimated_minutes": 20,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:560": {
       "title": "Subarray Sum Equals K",
@@ -1310,8 +1310,8 @@
         "leetcode:303",
         "leetcode:1"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:304": {
       "title": "Range Sum Query 2D - Immutable",
@@ -1322,29 +1322,29 @@
       "prerequisite_ids": [
         "leetcode:303"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:125": {
       "title": "Valid Palindrome",
       "concepts": [
         "converging_pointer_validation"
       ],
-      "estimated_minutes": 20,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:167": {
       "title": "Two Sum II - Input Array Is Sorted",
       "concepts": [
         "sorted_two_pointer_pair"
       ],
-      "estimated_minutes": 25,
+      "estimated_minutes": 40,
       "prerequisite_ids": [
         "leetcode:125"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:11": {
       "title": "Container With Most Water",
@@ -1355,8 +1355,8 @@
       "prerequisite_ids": [
         "leetcode:167"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:424": {
       "title": "Longest Repeating Character Replacement",
@@ -1367,8 +1367,8 @@
       "prerequisite_ids": [
         "leetcode:3"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:567": {
       "title": "Permutation in String",
@@ -1379,17 +1379,17 @@
       "prerequisite_ids": [
         "leetcode:242"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:19": {
       "title": "Remove Nth Node From End of List",
       "concepts": [
         "offset_two_pointer_removal"
       ],
-      "estimated_minutes": 30,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 40,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:143": {
       "title": "Reorder List",
@@ -1400,17 +1400,17 @@
       "prerequisite_ids": [
         "leetcode:206"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:2": {
       "title": "Add Two Numbers",
       "concepts": [
         "digit_carry_list_arithmetic"
       ],
-      "estimated_minutes": 35,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 40,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:138": {
       "title": "Copy List with Random Pointer",
@@ -1418,8 +1418,8 @@
         "random_pointer_list_copy"
       ],
       "estimated_minutes": 45,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:160": {
       "title": "Intersection of Two Linked Lists",
@@ -1427,8 +1427,8 @@
         "pointer_switch_intersection"
       ],
       "estimated_minutes": 30,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:25": {
       "title": "Reverse Nodes in k-Group",
@@ -1439,17 +1439,17 @@
       "prerequisite_ids": [
         "leetcode:206"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:100": {
       "title": "Same Tree",
       "concepts": [
         "tree_structural_equality"
       ],
-      "estimated_minutes": 20,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:572": {
       "title": "Subtree of Another Tree",
@@ -1460,8 +1460,8 @@
       "prerequisite_ids": [
         "leetcode:100"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:114": {
       "title": "Flatten Binary Tree to Linked List",
@@ -1472,8 +1472,8 @@
       "prerequisite_ids": [
         "leetcode:144"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:337": {
       "title": "House Robber III",
@@ -1485,20 +1485,20 @@
         "leetcode:198",
         "leetcode:104"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:230": {
       "title": "Kth Smallest Element in a BST",
       "concepts": [
         "bst_inorder_rank"
       ],
-      "estimated_minutes": 30,
+      "estimated_minutes": 40,
       "prerequisite_ids": [
         "leetcode:94"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:450": {
       "title": "Delete Node in a BST",
@@ -1509,8 +1509,8 @@
       "prerequisite_ids": [
         "leetcode:98"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:108": {
       "title": "Convert Sorted Array to Binary Search Tree",
@@ -1518,20 +1518,20 @@
         "balanced_bst_construction"
       ],
       "estimated_minutes": 25,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:973": {
       "title": "K Closest Points to Origin",
       "concepts": [
         "bounded_heap_selection"
       ],
-      "estimated_minutes": 35,
+      "estimated_minutes": 40,
       "prerequisite_ids": [
         "leetcode:215"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:621": {
       "title": "Task Scheduler",
@@ -1539,8 +1539,8 @@
         "greedy_heap_scheduling"
       ],
       "estimated_minutes": 45,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:380": {
       "title": "Insert Delete GetRandom O(1)",
@@ -1548,8 +1548,8 @@
         "array_hash_random_set"
       ],
       "estimated_minutes": 40,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:981": {
       "title": "Time Based Key-Value Store",
@@ -1560,17 +1560,17 @@
       "prerequisite_ids": [
         "leetcode:35"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:17": {
       "title": "Letter Combinations of a Phone Number",
       "concepts": [
         "cartesian_product_backtracking"
       ],
-      "estimated_minutes": 35,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 40,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:79": {
       "title": "Word Search",
@@ -1578,8 +1578,8 @@
         "grid_path_backtracking"
       ],
       "estimated_minutes": 45,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:131": {
       "title": "Palindrome Partitioning",
@@ -1590,8 +1590,8 @@
       "prerequisite_ids": [
         "leetcode:78"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:1971": {
       "title": "Find if Path Exists in Graph",
@@ -1599,8 +1599,8 @@
         "graph_reachability"
       ],
       "estimated_minutes": 25,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:399": {
       "title": "Evaluate Division",
@@ -1611,8 +1611,8 @@
       "prerequisite_ids": [
         "leetcode:1971"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:847": {
       "title": "Shortest Path Visiting All Nodes",
@@ -1623,8 +1623,8 @@
       "prerequisite_ids": [
         "leetcode:994"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:802": {
       "title": "Find Eventual Safe States",
@@ -1635,8 +1635,8 @@
       "prerequisite_ids": [
         "leetcode:207"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:1631": {
       "title": "Path With Minimum Effort",
@@ -1647,8 +1647,8 @@
       "prerequisite_ids": [
         "leetcode:743"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:1334": {
       "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
@@ -1659,8 +1659,8 @@
       "prerequisite_ids": [
         "leetcode:743"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:721": {
       "title": "Accounts Merge",
@@ -1671,8 +1671,8 @@
       "prerequisite_ids": [
         "leetcode:547"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:474": {
       "title": "Ones and Zeroes",
@@ -1683,8 +1683,8 @@
       "prerequisite_ids": [
         "leetcode:416"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:309": {
       "title": "Best Time to Buy and Sell Stock with Cooldown",
@@ -1695,8 +1695,8 @@
       "prerequisite_ids": [
         "leetcode:121"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:354": {
       "title": "Russian Doll Envelopes",
@@ -1707,8 +1707,8 @@
       "prerequisite_ids": [
         "leetcode:300"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:1235": {
       "title": "Maximum Profit in Job Scheduling",
@@ -1720,8 +1720,8 @@
         "leetcode:435",
         "leetcode:35"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:221": {
       "title": "Maximal Square",
@@ -1732,17 +1732,17 @@
       "prerequisite_ids": [
         "leetcode:64"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:14": {
       "title": "Longest Common Prefix",
       "concepts": [
         "character_column_scan"
       ],
-      "estimated_minutes": 20,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:28": {
       "title": "Find the Index of the First Occurrence in a String",
@@ -1750,8 +1750,8 @@
         "prefix_function_matching"
       ],
       "estimated_minutes": 45,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:459": {
       "title": "Repeated Substring Pattern",
@@ -1762,20 +1762,20 @@
       "prerequisite_ids": [
         "leetcode:28"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:187": {
       "title": "Repeated DNA Sequences",
       "concepts": [
         "rolling_hash_substrings"
       ],
-      "estimated_minutes": 35,
+      "estimated_minutes": 40,
       "prerequisite_ids": [
         "leetcode:217"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:307": {
       "title": "Range Sum Query - Mutable",
@@ -1786,8 +1786,8 @@
       "prerequisite_ids": [
         "leetcode:303"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:315": {
       "title": "Count of Smaller Numbers After Self",
@@ -1798,8 +1798,8 @@
       "prerequisite_ids": [
         "leetcode:307"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:846": {
       "title": "Hand of Straights",
@@ -1807,8 +1807,8 @@
         "greedy_consecutive_grouping"
       ],
       "estimated_minutes": 40,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:678": {
       "title": "Valid Parenthesis String",
@@ -1819,47 +1819,47 @@
       "prerequisite_ids": [
         "leetcode:20"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:268": {
       "title": "Missing Number",
       "concepts": [
         "xor_missing_value"
       ],
-      "estimated_minutes": 20,
+      "estimated_minutes": 25,
       "prerequisite_ids": [
         "leetcode:136"
       ],
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:1979": {
       "title": "Find Greatest Common Divisor of Array",
       "concepts": [
         "euclidean_gcd"
       ],
-      "estimated_minutes": 15,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 25,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:172": {
       "title": "Factorial Trailing Zeroes",
       "concepts": [
         "prime_factor_counting"
       ],
-      "estimated_minutes": 25,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 40,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:36": {
       "title": "Valid Sudoku",
       "concepts": [
         "constraint_hash_validation"
       ],
-      "estimated_minutes": 30,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "estimated_minutes": 40,
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     },
     "leetcode:289": {
       "title": "Game of Life",
@@ -1867,8 +1867,8 @@
         "in_place_state_encoding"
       ],
       "estimated_minutes": 40,
-      "confidence": "proposed",
-      "source": "dsa-taxonomy-v1 expansion; needs owner review"
+      "confidence": "reviewed",
+      "source": "owner-review-2026-12-12"
     }
   }
 }
