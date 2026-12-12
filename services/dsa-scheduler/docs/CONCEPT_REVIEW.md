@@ -1,27 +1,33 @@
-# Concept mappings waiting for review
+# Concept mapping review
 
-`data/curation.json` (reviewed-patterns-v3) holds 181 problem mappings. 123 are `reviewed` and are planned. The 58 below are `proposed`: they were added with the `dsa-taxonomy-v1` taxonomy, checked against the catalogue by ID and exact title, and are free (not premium), but nobody has reviewed the concept, estimate or prerequisites yet. The scheduler never plans them, and their concepts are not offered as targets until at least one problem for the concept is reviewed.
+`data/curation.json` (reviewed-patterns-v4) holds 181 problem mappings, all `reviewed` and planned. None are waiting for review.
 
-To approve a row, set its `confidence` to `reviewed` and its `source` to who reviewed it and when, then run the scheduler tests. A reviewed problem may only depend on reviewed problems, so approve prerequisites first or together.
+## How to add or approve a mapping
+
+A new mapping starts as `proposed`: the scheduler never plans it, and its concept is not offered as a target until at least one problem for the concept is reviewed. To approve a row, set its `confidence` to `reviewed` and its `source` to who reviewed it and when, then run the scheduler tests. A reviewed problem may only depend on reviewed problems, so approve prerequisites first or together. Reviewed estimates may not go below the floor for the problem's difficulty: easy 25, medium 40, hard 70 minutes (a test enforces this).
+
+## Owner review, 2026-12-12
+
+The 58 mappings added with the `dsa-taxonomy-v1` taxonomy were reviewed and approved (`source: owner-review-2026-12-12`). Each concept was checked against its problem, all are free (not premium), and every prerequisite was already reviewed or approved in the same batch. 18 estimates were below the floor the earlier 123 reviewed problems use and were raised to it; the Minutes column shows those as old → new.
 
 | Family | Problem | Concept | Minutes | Prerequisites |
 | --- | --- | --- | --- | --- |
-| Arrays and hashing | leetcode:49 Group Anagrams | `canonical_key_grouping` | 35 | leetcode:242 Valid Anagram |
+| Arrays and hashing | leetcode:49 Group Anagrams | `canonical_key_grouping` | 35 → 40 | leetcode:242 Valid Anagram |
 | Arrays and hashing | leetcode:128 Longest Consecutive Sequence | `hash_set_sequence_starts` | 45 | leetcode:217 Contains Duplicate |
-| Arrays and hashing | leetcode:217 Contains Duplicate | `hash_set_membership` | 20 | — |
+| Arrays and hashing | leetcode:217 Contains Duplicate | `hash_set_membership` | 20 → 25 | — |
 | Arrays and hashing | leetcode:238 Product of Array Except Self | `prefix_suffix_products` | 40 | — |
-| Arrays and hashing | leetcode:242 Valid Anagram | `character_frequency_count` | 20 | — |
-| Backtracking | leetcode:17 Letter Combinations of a Phone Number | `cartesian_product_backtracking` | 35 | — |
+| Arrays and hashing | leetcode:242 Valid Anagram | `character_frequency_count` | 20 → 25 | — |
+| Backtracking | leetcode:17 Letter Combinations of a Phone Number | `cartesian_product_backtracking` | 35 → 40 | — |
 | Backtracking | leetcode:79 Word Search | `grid_path_backtracking` | 45 | — |
 | Backtracking | leetcode:131 Palindrome Partitioning | `partition_backtracking` | 45 | leetcode:78 Subsets |
 | Binary search trees | leetcode:108 Convert Sorted Array to Binary Search Tree | `balanced_bst_construction` | 25 | — |
-| Binary search trees | leetcode:230 Kth Smallest Element in a BST | `bst_inorder_rank` | 30 | leetcode:94 Binary Tree Inorder Traversal |
+| Binary search trees | leetcode:230 Kth Smallest Element in a BST | `bst_inorder_rank` | 30 → 40 | leetcode:94 Binary Tree Inorder Traversal |
 | Binary search trees | leetcode:450 Delete Node in a BST | `bst_node_deletion` | 45 | leetcode:98 Validate Binary Search Tree |
-| Binary trees | leetcode:100 Same Tree | `tree_structural_equality` | 20 | — |
+| Binary trees | leetcode:100 Same Tree | `tree_structural_equality` | 20 → 25 | — |
 | Binary trees | leetcode:114 Flatten Binary Tree to Linked List | `tree_flattening` | 40 | leetcode:144 Binary Tree Preorder Traversal |
 | Binary trees | leetcode:337 House Robber III | `tree_state_dp` | 45 | leetcode:198 House Robber, leetcode:104 Maximum Depth of Binary Tree |
 | Binary trees | leetcode:572 Subtree of Another Tree | `subtree_matching` | 35 | leetcode:100 Same Tree |
-| Bit manipulation | leetcode:268 Missing Number | `xor_missing_value` | 20 | leetcode:136 Single Number |
+| Bit manipulation | leetcode:268 Missing Number | `xor_missing_value` | 20 → 25 | leetcode:136 Single Number |
 | Data structure design | leetcode:380 Insert Delete GetRandom O(1) | `array_hash_random_set` | 40 | — |
 | Data structure design | leetcode:981 Time Based Key-Value Store | `versioned_binary_search_store` | 40 | leetcode:35 Search Insert Position |
 | Directed graphs and topological sort | leetcode:802 Find Eventual Safe States | `reverse_topological_safety` | 45 | leetcode:207 Course Schedule |
@@ -36,18 +42,18 @@ To approve a row, set its `confidence` to `reviewed` and its `source` to who rev
 | Greedy | leetcode:678 Valid Parenthesis String | `greedy_range_balance` | 40 | leetcode:20 Valid Parentheses |
 | Greedy | leetcode:846 Hand of Straights | `greedy_consecutive_grouping` | 40 | — |
 | Heaps and priority queues | leetcode:621 Task Scheduler | `greedy_heap_scheduling` | 45 | — |
-| Heaps and priority queues | leetcode:973 K Closest Points to Origin | `bounded_heap_selection` | 35 | leetcode:215 Kth Largest Element in an Array |
-| Linked lists | leetcode:2 Add Two Numbers | `digit_carry_list_arithmetic` | 35 | — |
-| Linked lists | leetcode:19 Remove Nth Node From End of List | `offset_two_pointer_removal` | 30 | — |
+| Heaps and priority queues | leetcode:973 K Closest Points to Origin | `bounded_heap_selection` | 35 → 40 | leetcode:215 Kth Largest Element in an Array |
+| Linked lists | leetcode:2 Add Two Numbers | `digit_carry_list_arithmetic` | 35 → 40 | — |
+| Linked lists | leetcode:19 Remove Nth Node From End of List | `offset_two_pointer_removal` | 30 → 40 | — |
 | Linked lists | leetcode:25 Reverse Nodes in k-Group | `k_group_reversal` | 70 | leetcode:206 Reverse Linked List |
 | Linked lists | leetcode:138 Copy List with Random Pointer | `random_pointer_list_copy` | 45 | — |
 | Linked lists | leetcode:143 Reorder List | `split_reverse_interleave` | 45 | leetcode:206 Reverse Linked List |
 | Linked lists | leetcode:160 Intersection of Two Linked Lists | `pointer_switch_intersection` | 30 | — |
-| Math and number theory | leetcode:172 Factorial Trailing Zeroes | `prime_factor_counting` | 25 | — |
-| Math and number theory | leetcode:1979 Find Greatest Common Divisor of Array | `euclidean_gcd` | 15 | — |
-| Matrices | leetcode:36 Valid Sudoku | `constraint_hash_validation` | 30 | — |
+| Math and number theory | leetcode:172 Factorial Trailing Zeroes | `prime_factor_counting` | 25 → 40 | — |
+| Math and number theory | leetcode:1979 Find Greatest Common Divisor of Array | `euclidean_gcd` | 15 → 25 | — |
+| Matrices | leetcode:36 Valid Sudoku | `constraint_hash_validation` | 30 → 40 | — |
 | Matrices | leetcode:289 Game of Life | `in_place_state_encoding` | 40 | — |
-| Prefix sums | leetcode:303 Range Sum Query - Immutable | `prefix_sum_range_query` | 20 | — |
+| Prefix sums | leetcode:303 Range Sum Query - Immutable | `prefix_sum_range_query` | 20 → 25 | — |
 | Prefix sums | leetcode:304 Range Sum Query 2D - Immutable | `prefix_sum_2d` | 45 | leetcode:303 Range Sum Query - Immutable |
 | Prefix sums | leetcode:560 Subarray Sum Equals K | `prefix_sum_hash_count` | 45 | leetcode:303 Range Sum Query - Immutable, leetcode:1 Two Sum |
 | Range query structures | leetcode:307 Range Sum Query - Mutable | `fenwick_point_update_range_sum` | 60 | leetcode:303 Range Sum Query - Immutable |
@@ -56,13 +62,13 @@ To approve a row, set its `confidence` to `reviewed` and its `source` to who rev
 | Shortest paths | leetcode:1631 Path With Minimum Effort | `minimax_dijkstra` | 45 | leetcode:743 Network Delay Time |
 | Sliding window | leetcode:424 Longest Repeating Character Replacement | `replacement_bounded_window` | 45 | leetcode:3 Longest Substring Without Repeating Characters |
 | Sliding window | leetcode:567 Permutation in String | `fixed_frequency_window` | 40 | leetcode:242 Valid Anagram |
-| String algorithms | leetcode:14 Longest Common Prefix | `character_column_scan` | 20 | — |
+| String algorithms | leetcode:14 Longest Common Prefix | `character_column_scan` | 20 → 25 | — |
 | String algorithms | leetcode:28 Find the Index of the First Occurrence in a String | `prefix_function_matching` | 45 | — |
-| String algorithms | leetcode:187 Repeated DNA Sequences | `rolling_hash_substrings` | 35 | leetcode:217 Contains Duplicate |
+| String algorithms | leetcode:187 Repeated DNA Sequences | `rolling_hash_substrings` | 35 → 40 | leetcode:217 Contains Duplicate |
 | String algorithms | leetcode:459 Repeated Substring Pattern | `prefix_function_period` | 35 | leetcode:28 Find the Index of the First Occurrence in a String |
 | Two pointers | leetcode:11 Container With Most Water | `two_pointer_area_maximization` | 40 | leetcode:167 Two Sum II - Input Array Is Sorted |
-| Two pointers | leetcode:125 Valid Palindrome | `converging_pointer_validation` | 20 | — |
-| Two pointers | leetcode:167 Two Sum II - Input Array Is Sorted | `sorted_two_pointer_pair` | 25 | leetcode:125 Valid Palindrome |
+| Two pointers | leetcode:125 Valid Palindrome | `converging_pointer_validation` | 20 → 25 | — |
+| Two pointers | leetcode:167 Two Sum II - Input Array Is Sorted | `sorted_two_pointer_pair` | 25 → 40 | leetcode:125 Valid Palindrome |
 | Union-find and spanning trees | leetcode:721 Accounts Merge | `disjoint_set_grouping` | 45 | leetcode:547 Number of Provinces |
 
 ## Known gaps

@@ -44,7 +44,7 @@ failure to fit work is not a mathematical proof that no arrangement exists.
 | Striver A2Z | 511 memberships: 453 practice, 42 lessons, 16 contests; 437 unique practice identities | Preserve public syllabus order and grouping | Current public syllabus, not the older 455-question edition; lessons/contests retained but not scheduled |
 | Love Babbar | 448 community-source memberships: 444 practice, 3 theory, 1 code link; 416 unique practice identities | Preserve topic and source order | Matches GeeksforGeeks' independent 445-row copy apart from 3 extra rows; no 450-row copy found; first-party completeness unverified |
 | User-selected CP roadmap | 790 memberships across ten tiers; 709 unique identities | Preserve tier and section progression | Community competitive-programming roadmap, not an official ACM syllabus |
-| Custom LeetCode | 3,511 historical metadata records; 711 premium; 71 topic labels | Curated concept coverage, prerequisites and seeded tie-breaking | April 2025 snapshot; 123 reviewed concept mappings in 27 families, 58 more awaiting review, 10 recorded gaps |
+| Custom LeetCode | 3,511 historical metadata records; 711 premium; 71 topic labels | Curated concept coverage, prerequisites and seeded tie-breaking | April 2025 snapshot; 181 reviewed concept mappings in 27 families, 10 recorded gaps |
 
 Imported metadata contains titles, IDs, URLs, difficulty/topics and access flags
 where available. It does not include problem statements, solutions or test cases.
@@ -240,11 +240,14 @@ and the event loop's internal loopback socket.
    between saved attempts/confirmed scopes and task synchronization. Done when a
    student can choose, preview, confirm, study, log and replan without manual edits,
    duplicate tasks or cross-user access.
-2. **Done (2026-12-10), owner review pending: expand curated concept coverage.**
+2. **Done (2026-12-10), owner-reviewed (2026-12-12): expand curated concept coverage.**
    `data/taxonomy.json` (`dsa-taxonomy-v1`) groups concepts into 27 families and
    records 10 gaps. Every mapping records `confidence` and `source`; only
-   `reviewed` mappings are planned or offered as targets. 58 `proposed` mappings
-   are listed in `docs/CONCEPT_REVIEW.md`. `GET /v1/coverage` reports it all.
+   `reviewed` mappings are planned or offered as targets. The 58 expansion
+   mappings were owner-reviewed on 2026-12-12 and are now planned (181 in all);
+   18 estimates below the reviewed floor (easy 25, medium 40 minutes) were raised
+   to it. `docs/CONCEPT_REVIEW.md` records the review and the remaining gaps.
+   `GET /v1/coverage` reports it all.
    Original brief: Define a versioned taxonomy and validated
    problem/prerequisite mappings beyond the 12 starter problems. Record confidence,
    provenance and gaps. Done when supported targets have explicit reviewed coverage

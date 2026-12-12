@@ -130,9 +130,13 @@ class PostgresBackupTests(unittest.TestCase):
         restore(store, backup)
         self.assertEqual(verify(store, backup), [])
         again = dump(store)
+        # Rows are dumped in student order, and the renamed students sort differently
+        # from the originals, so compare the rows without depending on their order.
+        def rows(table):
+            return sorted(table, key=lambda r: json.dumps(r, sort_keys=True))
         for name in ("proposals", "versions", "session_changes"):
             mine = [r for r in again["tables"][name] if r["student"] in names.values()]
-            self.assertEqual(mine, backup["tables"][name])
+            self.assertEqual(rows(mine), rows(backup["tables"][name]))
         with self.assertRaisesRegex(ValueError, "already holds data"):
             restore(store, backup)
 

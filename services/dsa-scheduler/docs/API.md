@@ -80,8 +80,8 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8001/v1/plans/sheet' -Head
   persisted attempts/proposals with idempotent attempt UUIDs and confirmation.
   Conflicts with newer history or confirmed versions return **409**.
 
-Concept coverage: 123 reviewed problem mappings are planned; 58 proposed ones
-wait for review (`docs/CONCEPT_REVIEW.md`) and known gaps are listed by
+Concept coverage: all 181 problem mappings are reviewed and planned; any new
+`proposed` ones wait for review (`docs/CONCEPT_REVIEW.md`) and known gaps are listed by
 `GET /v1/coverage`. Targeting a concept with no reviewed problem returns 422. Sheet planning
 needs study estimates; lessons and contests are not scheduled.
 The returned `source_sheet_scope` distinguishes an explicit subset from all unique

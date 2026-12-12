@@ -2,6 +2,7 @@ from copy import deepcopy
 from datetime import datetime, timedelta
 from importlib.util import find_spec
 import json
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -21,10 +22,28 @@ def load(name):
 CATALOGUE, CURATION, TAXONOMY = load("leetcode-catalogue.json"), load("curation.json"), load("taxonomy.json")
 
 
+def with_proposed():
+    """A copy of the shipped curation with one mapping awaiting review.
+
+    The shipped data may have none waiting, so the review rules are tested on a
+    copy. leetcode:1979 is the only problem for its concept and nothing depends on it.
+    """
+    curation = deepcopy(CURATION)
+    curation["problems"]["leetcode:1979"]["confidence"] = "proposed"
+    return curation
+
+
 class TaxonomyTests(unittest.TestCase):
     def test_shipped_data_is_consistent(self):
         taxonomy.validate(CURATION, TAXONOMY, CATALOGUE)
         self.assertEqual(CURATION["taxonomy_version"], TAXONOMY["version"])
+
+    def test_reviewed_estimates_respect_the_difficulty_floor(self):
+        floor = {"easy": 25, "medium": 40, "hard": 70}
+        difficulty = {p["id"]: p["difficulty"] for p in CATALOGUE["problems"]}
+        for identity, mapping in CURATION["problems"].items():
+            if mapping["confidence"] == "reviewed":
+                self.assertGreaterEqual(mapping["estimated_minutes"], floor[difficulty[identity]], identity)
 
     def test_every_mapping_records_confidence_source_and_catalogue_title(self):
         titles = {p["id"]: p["title"] for p in CATALOGUE["problems"]}
@@ -34,25 +53,28 @@ class TaxonomyTests(unittest.TestCase):
             self.assertEqual(mapping["title"], titles[identity])
 
     def test_only_reviewed_mappings_are_planned(self):
-        proposed = {i for i, m in CURATION["problems"].items() if m["confidence"] == "proposed"}
-        self.assertTrue(proposed)
+        curation = with_proposed()
+        proposed = {i for i, m in curation["problems"].items() if m["confidence"] == "proposed"}
+        self.assertEqual(proposed, {"leetcode:1979"})
         request = {"include_paid": True, "completed_problem_ids": []}
-        planned = {p["id"] for p in prepare_request(request, CATALOGUE, CURATION)["problems"]}
+        planned = {p["id"] for p in prepare_request(request, CATALOGUE, curation)["problems"]}
         self.assertFalse(planned & proposed)
-        self.assertEqual(planned, {i for i, m in CURATION["problems"].items() if m["confidence"] == "reviewed"})
+        self.assertEqual(planned, {i for i, m in curation["problems"].items() if m["confidence"] == "reviewed"})
 
     def test_targetable_concepts_have_reviewed_problems_and_a_family(self):
-        listed = taxonomy.concept_list(CURATION, TAXONOMY)
-        self.assertEqual(sorted(c["id"] for c in listed), taxonomy.reviewed_concepts(CURATION))
+        curation = with_proposed()
+        listed = taxonomy.concept_list(curation, TAXONOMY)
+        self.assertEqual(sorted(c["id"] for c in listed), taxonomy.reviewed_concepts(curation))
         self.assertTrue(all(c["family"] and c["family_label"] for c in listed))
-        proposed_only = {c for m in CURATION["problems"].values() if m["confidence"] == "proposed" for c in m["concepts"]}
-        proposed_only -= set(taxonomy.reviewed_concepts(CURATION))
-        self.assertTrue(proposed_only)
+        proposed_only = {c for m in curation["problems"].values() if m["confidence"] == "proposed" for c in m["concepts"]}
+        proposed_only -= set(taxonomy.reviewed_concepts(curation))
+        self.assertEqual(proposed_only, {"euclidean_gcd"})
         self.assertFalse(proposed_only & {c["id"] for c in listed})
 
     def test_coverage_reports_review_status_and_gaps(self):
-        report = taxonomy.coverage(CURATION, TAXONOMY)
-        self.assertEqual(report["reviewed_problems"] + report["proposed_problems"], len(CURATION["problems"]))
+        curation = with_proposed()
+        report = taxonomy.coverage(curation, TAXONOMY)
+        self.assertEqual(report["reviewed_problems"] + report["proposed_problems"], len(curation["problems"]))
         statuses = {c["status"] for f in report["families"] for c in f["concepts"]}
         self.assertEqual(statuses, {"reviewed", "awaiting_review"})
         self.assertTrue(report["gaps"])
@@ -70,8 +92,8 @@ class TaxonomyTests(unittest.TestCase):
         bad = deepcopy(CURATION)
         bad["problems"]["leetcode:1"]["confidence"] = "guessed"
         cases.append((bad, TAXONOMY, "confidence"))
-        bad = deepcopy(CURATION)
-        bad["problems"]["leetcode:1"]["prerequisite_ids"] = ["leetcode:217"]  # proposed
+        bad = with_proposed()
+        bad["problems"]["leetcode:1"]["prerequisite_ids"] = ["leetcode:1979"]  # proposed
         cases.append((bad, TAXONOMY, "unreviewed"))
         bad = deepcopy(CURATION)
         bad["problems"]["leetcode:704"]["prerequisite_ids"] = ["leetcode:33"]  # 33 already needs 704
@@ -113,12 +135,19 @@ class TaxonomyAPITests(unittest.TestCase):
         self.assertEqual(len(coverage["families"]), len(TAXONOMY["families"]))
 
     def test_a_concept_without_reviewed_problems_cannot_be_targeted(self):
+        from fastapi.testclient import TestClient
+        from dsa_scheduler.api import create_app
+        from support import store
+        data = Path(self.temp.name) / "data"
+        shutil.copytree(ROOT / "data", data, ignore=shutil.ignore_patterns("raw", "runtime", "source-snapshots"))
+        (data / "curation.json").write_text(json.dumps(with_proposed()), encoding="utf-8")
+        client = TestClient(create_app(data_dir=data, api_key=self.KEY, **store(Path(self.temp.name) / "p.sqlite")))
         today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
         body = {"goal_id": str(uuid4()), "sheet_id": "custom-leetcode-starter", "timezone": "Asia/Kolkata",
                 "start_date": today.isoformat(), "deadline": (today + timedelta(days=2)).isoformat(),
-                "target_concepts": ["hash_set_membership"],
+                "target_concepts": ["euclidean_gcd"],
                 "daily_budgets": [{"date": (today + timedelta(days=i)).isoformat(), "minutes": 60} for i in range(3)]}
-        response = self.client.post("/v1/proposals", json=body, headers=self.headers)
+        response = client.post("/v1/proposals", json=body, headers=self.headers)
         self.assertEqual(response.status_code, 422)
         self.assertIn("no reviewed problems", response.json()["detail"])
 
