@@ -125,7 +125,11 @@ not: account deletion removes DSA history by design.
 Postgres in CI (`tests/test_backup.py`). In production, every `dsa` row was
 re-inserted under a temporary name inside a transaction, compared by checksum
 (all four student tables identical) and rolled back; production was unchanged.
-The first full `backup-drill.ps1` run needs the connection string, so it is yours.
+2026-12-13: the owner ran the first full `backup-drill.ps1` against production.
+It backed up every `dsa` table, verified production against the backup, restored
+it into a scratch copy with every student reading back identically, and passed.
+The backup is kept outside the repository in `%USERPROFILE%\dsa-backups`. Repeat
+weekly.
 
 A single student's data can also be exported through the app (Settings → export,
 which includes the DSA history) or `GET /v1/student-data`.
