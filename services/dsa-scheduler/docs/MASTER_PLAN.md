@@ -252,7 +252,7 @@ and the event loop's internal loopback socket.
    problem/prerequisite mappings beyond the 12 starter problems. Record confidence,
    provenance and gaps. Done when supported targets have explicit reviewed coverage
    and unsupported targets remain visible rather than inferred from topic tags.
-3. **Mostly done (2026-12-10), first-party check pending: resolve source gaps.**
+3. **Done (2026-12-13): resolve source gaps.**
    Babbar matches GeeksforGeeks' independent copy row for row apart from three
    extra rows; no 450-row copy exists in either. A reviewed free-host list
    (`access-rules.json`, owner-reviewed 2026-12-12) settles access for every Babbar
@@ -263,8 +263,12 @@ and the event loop's internal loopback socket.
    `source-reviews.json` records the `implement-strstr` rename, two LeetCode slugs
    in the CP roadmap that no longer exist, and one Babbar code link that is not an
    exercise. Re-importing the pinned sources reproduces all three sheets exactly,
-   with membership and order unchanged. Remaining: a verified first-party Babbar
-   export and the 150 Babbar article-only
+   with membership and order unchanged. First-party check (2026-12-13): Love
+   Babbar's own platform, CodeHelp, publishes a revised 437-problem edition, not
+   the original list; 215 of our rows link to the same problems there. No
+   first-party copy of the original was found, so the GeeksforGeeks-confirmed
+   community snapshot stays, and the mostly paid CodeHelp edition is not
+   imported. Left as is by policy: the 150 Babbar article-only
    links (no cross-platform aliases are inferred). See `data/SHEETS.md`.
    Original brief: Verify Babbar against a first-party export; review
    unknown slugs, URL-only identities, access flags and alternate-platform aliases.
