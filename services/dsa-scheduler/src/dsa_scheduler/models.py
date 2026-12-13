@@ -110,6 +110,7 @@ class SheetScope(Contract):
     selected_source_entries: int
     learning_and_contests_scheduled: Literal[False]
     repeated_problem_policy: str
+    skipped_not_found: list[Text] = Field(default_factory=list)
 
 
 class PlanResponse(Contract):

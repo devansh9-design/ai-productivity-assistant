@@ -258,12 +258,13 @@ and the event loop's internal loopback socket.
    (`access-rules.json`, owner-reviewed 2026-12-12) settles access for every Babbar
    problem; Striver's own items use the page's per-item TUF+ flag (76 paid, 86
    free, 2 trial items unverified). Two Babbar links found dead on 2026-12-12 are
-   recorded as not found, and
+   recorded as not found; since 2026-12-13 plans leave every not-found link out
+   and say how many were skipped, and
    `source-reviews.json` records the `implement-strstr` rename, two LeetCode slugs
    in the CP roadmap that no longer exist, and one Babbar code link that is not an
    exercise. Re-importing the pinned sources reproduces all three sheets exactly,
    with membership and order unchanged. Remaining: a verified first-party Babbar
-   export, a decision on the two dead CP links, and the 150 Babbar article-only
+   export and the 150 Babbar article-only
    links (no cross-platform aliases are inferred). See `data/SHEETS.md`.
    Original brief: Verify Babbar against a first-party export; review
    unknown slugs, URL-only identities, access flags and alternate-platform aliases.

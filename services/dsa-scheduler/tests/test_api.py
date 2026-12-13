@@ -111,15 +111,19 @@ class APITests(unittest.TestCase):
 
     def test_known_premium_and_unknown_access_are_not_silently_skipped(self):
         request = load("examples/sheet-request.json")
-        sheet = load("data/sheets/competitive-programming-roadmap.json")
-        problem = next(p for p in sheet["problems"] if p["paid_only"] is None)
-        entry = next(e for e in sheet["entries"] if e["problem_id"] == problem["id"])
-        request.update(selected_entry_ids=[entry["entry_id"]], estimates={problem["id"]: 25})
+        # The roadmap's unknown-access problems are dead links, which are left out,
+        # so use one of Striver's trial items for the unknown-access case.
+        striver = load("data/sheets/striver-a2z.json")
+        problem = next(p for p in striver["problems"] if p["paid_only"] is None and p["id"] not in striver["not_found"])
+        entry = next(e for e in striver["entries"] if e["problem_id"] == problem["id"])
+        request.update(sheet_id="striver-a2z", selected_entry_ids=[entry["entry_id"]], estimates={problem["id"]: 25})
         response = self.client.post("/v1/plans/sheet", json=request, headers=self.headers)
         self.assertEqual(response.status_code, 422)
         self.assertIn("unknown", response.json()["detail"])
         response = self.client.post("/v1/plans/sheet", json={**request, "include_unknown_access": True}, headers=self.headers)
         self.assertEqual(response.status_code, 200, response.text)
+        sheet = load("data/sheets/competitive-programming-roadmap.json")
+        request["sheet_id"] = sheet["sheet_id"]
         premium = next(p for p in sheet["problems"] if p["paid_only"] is True)
         entry = next(e for e in sheet["entries"] if e["problem_id"] == premium["id"])
         request.update(selected_entry_ids=[entry["entry_id"]], estimates={premium["id"]: 25})

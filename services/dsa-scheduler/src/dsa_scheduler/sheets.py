@@ -217,8 +217,20 @@ def import_striver(raw, source, catalogue, access_rules=None, reviews=None):
     return builder.result()
 
 
+def skipped_not_found(request, sheet):
+    """Problems in the selected scope whose links are recorded as no longer existing."""
+    selected = request.get("selected_entry_ids")
+    entries = [e for e in sheet["entries"] if selected is None or e["entry_id"] in selected]
+    dead = set(sheet.get("not_found", []))
+    return list(dict.fromkeys(e["problem_id"] for e in entries if e["kind"] == "practice" and e["problem_id"] in dead))
+
+
 def prepare_sheet_request(request, sheet):
-    """Require explicit estimates/access decisions; never silently drop sheet rows."""
+    """Require explicit estimates/access decisions; never silently drop sheet rows.
+
+    The one exception is a link recorded as not found (source-reviews.json): it cannot
+    be studied, so it is left out and reported in the plan's scope instead.
+    """
     if request.get("sheet_id") != sheet["sheet_id"]:
         raise ValueError("request sheet_id does not match selected sheet")
     estimates = request.get("estimates", {})
@@ -234,6 +246,10 @@ def prepare_sheet_request(request, sheet):
     ordered = list(dict.fromkeys(e["problem_id"] for e in entries if e["kind"] == "practice"))
     if None in ordered:
         raise ValueError("sheet has practice entries without a problem identity")
+    dead = set(sheet.get("not_found", []))
+    ordered = [i for i in ordered if i not in dead]
+    if not ordered:
+        raise ValueError("every selected problem's link is recorded as no longer existing; choose other entries")
     catalogue = {p["id"]: p for p in sheet["problems"]}
     problems = []
     for identity in ordered:
@@ -261,6 +277,7 @@ def generate_sheet_plan(request, sheet):
         "selected_source_entries": len(request.get("selected_entry_ids", sheet["entries"])),
         "learning_and_contests_scheduled": False,
         "repeated_problem_policy": "Keep all source memberships; schedule each canonical problem once.",
+        "skipped_not_found": skipped_not_found(request, sheet),
     }
     return result
 

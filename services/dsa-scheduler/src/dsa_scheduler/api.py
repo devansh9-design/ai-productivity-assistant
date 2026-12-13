@@ -22,7 +22,7 @@ from .models import AttemptRequest, StudyRequest, RecommendationRequest, Recomme
 from .models import ChangeConfirmRequest, SessionChangeRequest
 from .adaptive import adaptive_plan, progress, recommend
 from .history import History, PostgresHistory, Conflict
-from .sheets import prepare_sheet_request
+from .sheets import prepare_sheet_request, skipped_not_found
 from . import taxonomy as concept_taxonomy
 
 MAX_BODY_BYTES = 1_048_576
@@ -245,6 +245,7 @@ def create_app(*, data_dir: Path | None = None, api_key: str | None = None, db_p
                     "selected_source_entries": len(body.selected_entry_ids) if body.selected_entry_ids else len(sheet["entries"]),
                     "learning_and_contests_scheduled": False,
                     "repeated_problem_policy": "Keep all memberships; schedule each canonical problem once.",
+                    "skipped_not_found": skipped_not_found(req, sheet),
                 }
             return history.save(actor, body.goal_id, req, result, version,
                                 max((a["recorded_order"] for a in attempts), default=0))

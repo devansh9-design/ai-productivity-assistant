@@ -76,7 +76,8 @@ titles, links, tier and section names are normalized; explanatory prose is not i
 - `source-reviews.json` holds exact, evidenced corrections only: LeetCode slug
   renames (`implement-strstr` is problem 28, marked `reviewed_alias`), slugs that
   no longer exist (listed under each sheet's `not_found`), and source rows that
-  are not exercises.
+  are not exercises. Planning leaves `not_found` problems out, since they cannot
+  be studied, and lists them in the plan's `source_sheet_scope.skipped_not_found`.
 - Access: the LeetCode catalogue decides premium status. Striver's own items carry
   the page's per-item premium flag (`source_flag`): 76 are TUF+ and count as paid,
   86 are free, and 2 trial items stay `unverified`. Otherwise a problem is
