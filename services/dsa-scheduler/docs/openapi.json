@@ -2019,6 +2019,16 @@
           "repeated_problem_policy": {
             "type": "string",
             "title": "Repeated Problem Policy"
+          },
+          "skipped_not_found": {
+            "items": {
+              "type": "string",
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": "array",
+            "title": "Skipped Not Found"
           }
         },
         "additionalProperties": false,

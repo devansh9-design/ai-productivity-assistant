@@ -143,6 +143,24 @@ class SheetTests(unittest.TestCase):
                                   "Trial one": (None, "unverified"), "No flag": (None, "unverified")})
         self.assertNotIn("takeuforward.org", rules["free_hosts"])
 
+    def test_planning_leaves_out_links_recorded_as_not_found(self):
+        def build(reviews=None):
+            builder = SheetBuilder("test", SOURCE, CATALOGUE, reviews=reviews)
+            builder.add("A", ["Arrays"], 1, "https://leetcode.com/problems/two-sum/")
+            builder.add("Dead", ["Arrays"], 2, "https://leetcode.com/problems/no-such-problem-here/")
+            return builder.result()
+        dead = build()["entries"][1]["problem_id"]
+        sheet = build({"version": "t", "not_found": {dead: "gone"}})
+        self.assertEqual(sheet["not_found"], [dead])
+        request = {"sheet_id": "test", "timezone": "Asia/Kolkata", "start_date": "2026-11-01", "deadline": "2026-11-02",
+                   "daily_budgets": [{"date": "2026-11-01", "minutes": 60}, {"date": "2026-11-02", "minutes": 60}],
+                   "estimates": {"leetcode:1": 25}}
+        plan = generate_sheet_plan(request, sheet)
+        self.assertEqual({a["problem_id"] for d in plan["days"] for a in d["assignments"]}, {"leetcode:1"})
+        self.assertEqual(plan["source_sheet_scope"]["skipped_not_found"], [dead])
+        with self.assertRaisesRegex(ValueError, "no longer existing"):
+            generate_sheet_plan({**request, "selected_entry_ids": ["test:2"]}, sheet)
+
     def test_planning_requires_estimates_and_explicit_access_and_reports_scope(self):
         builder = SheetBuilder("test", SOURCE, CATALOGUE)
         builder.add("A", ["Arrays"], 1, "https://leetcode.com/problems/two-sum/")
