@@ -48,8 +48,22 @@ sum" (Searching & Sorting), "Find the first non-repeating character from a
 stream" (LinkedList) and "Create a Graph (for practice)" (Graph). Neither copy
 has 450 rows, so "450" appears to be the sheet's name rather than its exact
 size. The commonly linked Google Drive PDF is only referenced by third-party
-repositories; it has not been verified as Love Babbar's own export, so
-first-party completeness remains unverified.
+repositories; it has not been verified as Love Babbar's own export.
+
+*First-party check (2026-12-13).* Love Babbar's own platform, CodeHelp, publishes
+the sheet at https://www.codehelp.in/sheets/love-babbar-450. It is a revised
+edition, not a copy of the original list: 437 problems in the same 15 topics,
+many retitled (for example "Reverse the array" became "Reverse a Vector"), with
+101 moved onto CodeHelp's own judge, 334 linking to GeeksforGeeks and 2 to
+LeetCode. On CodeHelp, 433 of the 437 sit behind its paid plan. Compared with this
+snapshot, 215 rows link to the very same GeeksforGeeks or LeetCode problem and
+about 150 more have closely similar titles; the remaining rows (about 70 on
+CodeHelp, 80 here) are reworded, replaced or moved to CodeHelp's judge, so
+row-for-row equivalence cannot be established without manual review. No
+first-party copy of the original 2020 list was found, so this community
+snapshot, which GeeksforGeeks' copy confirms, stays the "classic" sheet. The
+CodeHelp edition is not imported: most of it is paid, and it is a commercial
+platform's own listing.
 
 Row 329, "Create a Graph, print it (implemented code)", links to the author's
 code on OneDrive rather than an exercise. `source-reviews.json` records it as a
