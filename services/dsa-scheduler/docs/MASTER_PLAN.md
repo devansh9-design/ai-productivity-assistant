@@ -276,7 +276,7 @@ and the event loop's internal loopback socket.
    completed history, reconcile daily tasks and reject stale concurrent changes.
    Done when a confirmed assignment can change only through an explicit, auditable
    action with stable history and no accidental calendar edits.
-5. **Live (2026-12-10), isolation verified (2026-12-12): production readiness.** Chosen: a
+5. **Done: live (2026-12-10), isolation verified (2026-12-12), first backup drill passed (2026-12-13): production readiness.** Chosen: a
    Postgres adapter storing data in the app's Supabase project (`dsa` schema,
    `dsa_scheduler` role) and the service as its own Vercel Python project at
    `dsa-scheduler-devansh.vercel.app`. See `HOSTING.md`. Account deletion now
@@ -294,7 +294,8 @@ and the event loop's internal loopback socket.
    goals, drafts and sessions through the production app. Every attempt was
    refused (404/422) or returned none of the other's data, and the database
    showed each account's rows only under its own id, with nothing written by
-   the refused requests. Remaining: the owner's first full backup drill run.
+   the refused requests. The owner's first full backup drill against production
+   passed on 2026-12-13; it repeats weekly.
    Original brief: Choose hosting with durable SQLite storage or implement
    a reviewed alternative persistence adapter. Verify TLS, secrets, backups/restore,
    host identity/goal authorization, quotas, concurrency limits and observability.
