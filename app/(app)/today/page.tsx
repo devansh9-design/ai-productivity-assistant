@@ -21,6 +21,7 @@ import { ActionForm } from "@/components/action-form";
 import { ActionSubmitButton } from "@/components/action-submit-button";
 import { TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
 import { getCompletedToday, getTodayTasks, getTopPriorities } from "@/lib/tasks/filters";
+import { questRank } from "@/lib/quest-rank";
 import { DEFAULT_TIMEZONE } from "@/lib/tasks/timezone";
 import { generateDraftPlan } from "@/lib/plans/actions";
 import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
@@ -177,6 +178,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const openTasks = [...topPriorities, ...todayTasks.filter((t) => !topPriorityIds.has(t.id))];
   const completedToday = getCompletedToday(allTasks, todayISODate, timeZone);
   const totalToday = todayTasks.length + completedToday.length;
+  const rank = questRank(completedToday.length, totalToday);
 
   const activeSessionByTaskId = new Map((activeSessions ?? []).map((session) => [session.task_id, session]));
 
@@ -260,6 +262,20 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           <h2 id="tasks-title" className="text-lg font-semibold text-slate-900">Tasks</h2>
           {totalToday > 0 && <span className="text-sm text-slate-500">{completedToday.length} of {totalToday} done</span>}
         </div>
+        {/* Solo Leveling theme only: today's tasks as a "daily quest" with a rank. */}
+        {rank && (
+          <div className="solo-only">
+            <div className="quest-panel card mt-3 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="quest-tag">[ DAILY QUEST ]</p>
+                <p className="quest-rank">Rank {rank}</p>
+              </div>
+              <div className="quest-bar mt-3" role="progressbar" aria-label="Daily quest" aria-valuemin={0} aria-valuemax={totalToday} aria-valuenow={completedToday.length}>
+                <span style={{ width: `${Math.round((completedToday.length / totalToday) * 100)}%` }} />
+              </div>
+            </div>
+          </div>
+        )}
         <NewTaskForm goals={goalOptions ?? []} today={todayISODate} />
         {tasksError ? (
           <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">Could not load today&apos;s tasks. Refresh to try again.</p>

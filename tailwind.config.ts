@@ -69,21 +69,45 @@ const themedColors = Object.fromEntries(THEMED.map((name) => [
   Object.fromEntries(SHADES.map((shade) => [shade, `rgb(var(--${name}-${shade}) / <alpha-value>)`])),
 ]));
 
-const themeVariables = plugin(({ addBase }) => {
-  const light: Record<string, string> = { "--white": "255 255 255" };
-  const dark: Record<string, string> = { "--white": rgb(DARK_SURFACE) };
+/**
+ * Solo Leveling theme: the dark theme's rules with a near-black navy scale, a
+ * deeper card surface, and "System window" blue in place of indigo (purple,
+ * for the odd highlight, in place of violet). Glow effects are in globals.css.
+ */
+const SOLO_NEUTRAL: Record<Shade, string> = {
+  50: "#05070f", 100: "#111a30", 200: "#16223d", 300: "#22335a", 400: "#4a5f8c", 500: "#7088b8",
+  600: "#9fb3d9", 700: "#c4d4f2", 800: "#d6e2f8", 900: "#e6eefc", 950: "#f3f7fe",
+};
+const SOLO_SURFACE = "#0a1020";
+const SOLO_HUES: Partial<Record<(typeof ACCENTS)[number], keyof typeof colors>> = { indigo: "blue", violet: "purple" };
+
+/** CSS variables for a dark theme built on `neutral` and `surface`, with some accents swapped for other hues. */
+function darkVariables(neutral: Record<Shade, string>, surface: string, hues: Partial<Record<(typeof ACCENTS)[number], keyof typeof colors>> = {}) {
+  const vars: Record<string, string> = { "--white": rgb(surface) };
   for (const name of THEMED) {
+    const source = name === "slate" ? null : (colors[hues[name] ?? name] as Record<Shade, string>);
     for (const shade of SHADES) {
-      light[`--${name}-${shade}`] = rgb(palette(name)[shade]);
       const tint = DARK_TINTS[shade];
-      dark[`--${name}-${shade}`] = name === "slate"
-        ? rgb(DARK_NEUTRAL[shade])
+      vars[`--${name}-${shade}`] = !source
+        ? rgb(neutral[shade])
         : tint
-          ? mix(palette(name)[tint.from], DARK_SURFACE, tint.amount)
-          : rgb(palette(name)[ACCENT_MIRROR[shade]]);
+          ? mix(source[tint.from], surface, tint.amount)
+          : rgb(source[ACCENT_MIRROR[shade]]);
     }
   }
-  addBase({ ":root": light, ".dark": dark });
+  return vars;
+}
+
+const themeVariables = plugin(({ addBase }) => {
+  const light: Record<string, string> = { "--white": "255 255 255" };
+  for (const name of THEMED) {
+    for (const shade of SHADES) light[`--${name}-${shade}`] = rgb(palette(name)[shade]);
+  }
+  addBase({
+    ":root": light,
+    ".dark": darkVariables(DARK_NEUTRAL, DARK_SURFACE),
+    ".dark.solo-leveling": darkVariables(SOLO_NEUTRAL, SOLO_SURFACE, SOLO_HUES),
+  });
 });
 
 const config: Config = {

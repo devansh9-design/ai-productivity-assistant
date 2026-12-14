@@ -82,3 +82,41 @@ button, input, select, textarea { font: inherit; }
 .dark .day-level-1 { background-color: #047857; }
 .dark .day-level-2 { background-color: #10b981; }
 .dark .day-level-3 { background-color: #6ee7b7; }
+
+/*
+ * Solo Leveling theme (lib/theme.ts): its colours come from tailwind.config.ts;
+ * these add the "System window" look — glowing blue panel borders, a glowing
+ * primary button and progress bar, and a faint blue/purple haze on the page.
+ * Anything marked .solo-only shows in this theme alone.
+ */
+.solo-only { display: none; }
+.solo-leveling .solo-only { display: revert; }
+.dark.solo-leveling body {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(59 130 246 / 0.10), transparent 70%),
+    radial-gradient(50rem 30rem at -10% 110%, rgb(139 92 246 / 0.08), transparent 70%),
+    rgb(var(--slate-50));
+  background-attachment: fixed;
+}
+.dark.solo-leveling .text-indigo-600 { color: rgb(125 211 252); }
+.dark.solo-leveling :focus-visible { outline-color: #38bdf8; }
+.dark.solo-leveling .card {
+  border-color: rgb(56 189 248 / 0.22);
+  box-shadow: 0 0 16px -8px rgb(56 189 248 / 0.45);
+}
+.dark.solo-leveling .quest-panel {
+  border-color: rgb(56 189 248 / 0.55);
+  box-shadow: 0 0 18px -6px rgb(56 189 248 / 0.7), inset 0 0 20px -12px rgb(56 189 248 / 0.5);
+}
+.dark.solo-leveling .btn-primary { box-shadow: 0 0 14px -2px rgb(59 130 246 / 0.75); }
+.dark.solo-leveling [role="radio"][aria-checked="true"] {
+  box-shadow: 0 0 8px -2px rgb(56 189 248 / 0.6);
+  --tw-ring-color: rgb(37 99 235);
+}
+.quest-tag { font-size: 0.6875rem; letter-spacing: 0.15em; color: rgb(125 211 252); }
+.quest-bar { height: 6px; border-radius: 3px; background: rgb(var(--slate-100)); overflow: hidden; }
+.quest-bar > span { display: block; height: 100%; border-radius: 3px; background: rgb(59 130 246); box-shadow: 0 0 8px rgb(59 130 246 / 0.8); }
+.quest-rank {
+  border: 1px solid rgb(139 92 246 / 0.6); box-shadow: 0 0 12px -5px rgb(139 92 246 / 0.8);
+  color: rgb(196 181 253); border-radius: 9999px; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600;
+}

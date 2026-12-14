@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
-import { isThemePreference, THEME_STORAGE_KEY, type ThemePreference } from "@/lib/theme";
+import { Monitor, Moon, Sun, Swords, type LucideIcon } from "lucide-react";
+import { isThemePreference, SOLO_THEME_CLASS, themeClasses, THEME_STORAGE_KEY, type ThemePreference } from "@/lib/theme";
 
-const OPTIONS: Array<{ value: ThemePreference; label: string; icon: LucideIcon }> = [
+// `short` is the visible label where the full name would wrap in the narrow sidebar.
+const OPTIONS: Array<{ value: ThemePreference; label: string; short?: string; icon: LucideIcon }> = [
   { value: "light", label: "Light", icon: Sun },
   { value: "dark", label: "Dark", icon: Moon },
   { value: "system", label: "System", icon: Monitor },
+  { value: "solo-leveling", label: "Solo Leveling", short: "Solo", icon: Swords },
 ];
 
 // One shared value for every switch on the page (the sidebar renders a
@@ -43,13 +45,14 @@ function savePreference(next: ThemePreference) {
 }
 
 function apply(preference: ThemePreference) {
-  const dark = preference === "dark"
-    || (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.classList.toggle("dark", dark);
+  const { dark, solo } = themeClasses(preference, window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const classes = document.documentElement.classList;
+  classes.toggle("dark", dark);
+  classes.toggle(SOLO_THEME_CLASS, solo);
 }
 
 /**
- * Light / Dark / System. The choice is kept in this browser only (it is a
+ * Light / Dark / System / Solo Leveling. The choice is kept in this browser only (it is a
  * display preference, not account data); "System" follows the device and
  * updates live when the device switches.
  */
@@ -66,16 +69,16 @@ export function ThemeSwitch() {
   }, [preference]);
 
   return (
-    <div role="radiogroup" aria-label="Theme" className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1">
-      {OPTIONS.map(({ value, label, icon: Icon }) => {
+    <div role="radiogroup" aria-label="Theme" className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
+      {OPTIONS.map(({ value, label, short, icon: Icon }) => {
         const selected = preference === value;
         return (
-          <button key={value} type="button" role="radio" aria-checked={selected} onClick={() => savePreference(value)}
+          <button key={value} type="button" role="radio" aria-checked={selected} aria-label={label} title={label} onClick={() => savePreference(value)}
             className={`flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${selected
               ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200"
               : "text-slate-500 hover:text-slate-900"}`}>
             <Icon aria-hidden="true" className="h-3.5 w-3.5" />
-            {label}
+            {short ?? label}
           </button>
         );
       })}
