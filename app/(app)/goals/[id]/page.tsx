@@ -52,7 +52,7 @@ export default async function GoalPage({ params }: { params: Promise<{ id: strin
       <p className="mt-2 text-slate-600">
         {goal.target_date
           ? <>{goal.start_date ? `${longDate(goal.start_date)} → ` : "By "}{longDate(goal.target_date)}{daysLeft !== null && goal.status === "active" && ` · ${daysLeft < 0 ? `${-daysLeft} days past the target` : `${daysLeft} days left`}`}</>
-          : "No target date yet. Add one to plan the roadmap."}
+          : null}
         {goal.weekly_hours && ` · ${goal.weekly_hours} h a week`}
       </p>
       {goal.description && <p className="mt-2 max-w-2xl text-sm text-slate-600">{goal.description}</p>}

@@ -104,15 +104,14 @@ export function AIRoadmapBuilder({ goal, existingMetrics, hasRoadmap, today }: P
     setSections((current) => (current.includes(section) ? current.filter((item) => item !== section) : [...current, section]));
 
   return (
-    <section aria-labelledby="ai-builder-title" className="card overflow-hidden">
-      <div className="bg-indigo-50 px-5 py-4 sm:px-6">
+    // Open for a goal with no plan yet, where it's the quickest start; folded once a roadmap exists.
+    <details aria-labelledby="ai-builder-title" className="card overflow-hidden" open={!hasRoadmap}>
+      <summary className="cursor-pointer list-none bg-indigo-50 px-5 py-4 sm:px-6">
         <h2 id="ai-builder-title" className="inline-flex items-center gap-2 text-lg font-semibold text-slate-900">
           <Sparkles aria-hidden="true" className="h-5 w-5 text-indigo-600" />Build with AI
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          The AI drafts metrics, phases, weekly targets and routines that fit your week. You review and edit everything before it&apos;s saved.
-        </p>
-      </div>
+        <p className="mt-1 text-sm text-slate-600">Drafts metrics, phases, targets and routines. You check them before saving.</p>
+      </summary>
 
       <div className="p-5 sm:p-6">
         {!draft && (
@@ -310,6 +309,6 @@ export function AIRoadmapBuilder({ goal, existingMetrics, hasRoadmap, today }: P
         {error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
         {notice && <p role="status" className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p>}
       </div>
-    </section>
+    </details>
   );
 }

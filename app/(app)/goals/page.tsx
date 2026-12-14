@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { CalendarRange, ChevronRight, Clock, Plus } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { createGoal } from "@/lib/goals/actions";
 import { daysBetween } from "@/lib/goals/roadmap";
@@ -8,7 +8,7 @@ import { loadGoalSummaries, type GoalSummary } from "@/lib/goals/load";
 import { DEFAULT_TIMEZONE, getTodayISODate, TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
 import { ActionForm } from "@/components/action-form";
 import { ActionSubmitButton } from "@/components/action-submit-button";
-import { CategoryBadge, GoalFields } from "@/components/goals/goal-fields";
+import { GoalFields } from "@/components/goals/goal-fields";
 import { EmptyState, StatusBadge } from "@/components/status-badge";
 
 function dateLabel(value: string) {
@@ -17,37 +17,20 @@ function dateLabel(value: string) {
 
 function GoalCard({ goal, today }: { goal: GoalSummary; today: string }) {
   const daysLeft = goal.target_date ? daysBetween(today, goal.target_date) - 1 : null;
-  const missing = [!goal.target_date && "a target date", !goal.metricCount && "a metric", !goal.phaseCount && "a roadmap", !goal.routineCount && "a routine"].filter(Boolean);
+  const when = goal.target_date && goal.status === "active" && daysLeft !== null
+    ? daysLeft < 0 ? `${-daysLeft} days over` : daysLeft === 0 ? "Due today" : `${daysLeft} days left`
+    : goal.target_date ? `By ${dateLabel(goal.target_date)}` : null;
   return (
-    <Link href={`/goals/${goal.id}`} className="group block card p-5 transition-colors hover:border-indigo-300">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base font-semibold text-slate-900">{goal.title}</h2>
-            <CategoryBadge category={goal.category} />
-            {goal.status !== "active" && <StatusBadge status={goal.status} />}
-          </div>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
-            {goal.target_date && (
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarRange aria-hidden="true" className="h-4 w-4 text-slate-400" />
-                {goal.start_date ? `${dateLabel(goal.start_date)} → ` : "By "}{dateLabel(goal.target_date)}
-                {daysLeft !== null && goal.status === "active" && (
-                  <span className={daysLeft < 0 ? "font-medium text-rose-600" : "text-slate-500"}>
-                    · {daysLeft < 0 ? `${-daysLeft} days over` : daysLeft === 0 ? "due today" : `${daysLeft} days left`}
-                  </span>
-                )}
-              </span>
-            )}
-            {goal.weekly_hours && <span className="inline-flex items-center gap-1.5"><Clock aria-hidden="true" className="h-4 w-4 text-slate-400" />{goal.weekly_hours} h / week</span>}
-          </div>
-          <p className="mt-2 text-xs text-slate-500">
-            {goal.phaseCount} phases · {goal.metricCount} metrics · {goal.routineCount} active routines
-            {missing.length > 0 && goal.status === "active" && <span className="text-amber-700"> · Add {missing.join(", ")}</span>}
+    <Link href={`/goals/${goal.id}`} className="group flex items-center justify-between gap-3 card px-5 py-4 transition-colors hover:border-indigo-300">
+      <div className="min-w-0">
+        <h2 className="font-semibold text-slate-900">{goal.title}</h2>
+        {(when || goal.status !== "active") && (
+          <p className={`mt-0.5 text-sm ${daysLeft !== null && daysLeft < 0 && goal.status === "active" ? "text-rose-600" : "text-slate-500"}`}>
+            {goal.status !== "active" ? <StatusBadge status={goal.status} /> : when}
           </p>
-        </div>
-        <ChevronRight aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+        )}
       </div>
+      <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
     </Link>
   );
 }
@@ -67,11 +50,7 @@ export default async function GoalsPage() {
 
   return (
     <section aria-labelledby="page-title" className="mx-auto max-w-4xl">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Long-term</p>
-      <h1 id="page-title" className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Goals</h1>
-      <p className="mt-2 max-w-2xl text-slate-600">
-        What you&apos;re working towards, with a deadline. Open a goal to build its roadmap: the numbers you&apos;ll track, phases, weekly targets and routines.
-      </p>
+      <h1 id="page-title" className="text-3xl font-bold tracking-tight text-slate-900">Goals</h1>
 
       <details className="group mt-8 card">
         <summary className="flex cursor-pointer list-none items-center gap-2 p-5 text-base font-semibold text-slate-900">
@@ -85,14 +64,16 @@ export default async function GoalsPage() {
 
       {loadError && <p role="alert" className="mt-6 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">{loadError}</p>}
       {!loadError && goals.length === 0 && (
-        <div className="mt-6"><EmptyState title="No goals yet" description="Add your first goal above, for example getting fit or preparing for placements." /></div>
+        <div className="mt-6"><EmptyState title="No goals yet" description="Add one above, like getting fit or preparing for placements." /></div>
       )}
 
       {active.length > 0 && <div className="mt-6 space-y-3">{active.map((goal) => <GoalCard key={goal.id} goal={goal} today={today} />)}</div>}
       {others.length > 0 && (
         <>
-          <h2 className="mt-10 text-sm font-semibold uppercase tracking-wide text-slate-500">Completed and archived</h2>
-          <div className="mt-3 space-y-3">{others.map((goal) => <GoalCard key={goal.id} goal={goal} today={today} />)}</div>
+          <details className="mt-8">
+            <summary className="cursor-pointer text-sm font-medium text-slate-600">Completed and archived ({others.length})</summary>
+            <div className="mt-3 space-y-3">{others.map((goal) => <GoalCard key={goal.id} goal={goal} today={today} />)}</div>
+          </details>
         </>
       )}
     </section>

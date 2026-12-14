@@ -24,19 +24,31 @@ function amount(value: number | null, unit: string | null) {
   return `${Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 })}${unit ? ` ${unit}` : ""}`;
 }
 
-export function Section({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) {
+/** A goal section. With nothing in it yet it folds to one line, so empty parts don't crowd the page. */
+export function Section({ id, title, description, empty, children }: { id: string; title: string; description: string; empty: boolean; children: ReactNode }) {
+  if (empty) {
+    return (
+      <details className="group card px-5 py-3">
+        <summary id={id} className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-slate-700">
+          <Plus aria-hidden="true" className="h-4 w-4 text-indigo-600 transition-transform group-open:rotate-45" />Add {title.toLowerCase()}
+        </summary>
+        <p className="mt-2 text-sm text-slate-500">{description}</p>
+        {children}
+      </details>
+    );
+  }
   return (
     <section aria-labelledby={id} className="card p-5 sm:p-6">
       <h2 id={id} className="text-lg font-semibold text-slate-900">{title}</h2>
-      <p className="mt-1 text-sm text-slate-600">{description}</p>
       {children}
     </section>
   );
 }
 
-function AddForm({ label, children }: { label: string; children: ReactNode }) {
+function AddForm({ label, open = false, children }: { label: string; open?: boolean; children: ReactNode }) {
+  // Inside a folded empty section the form is already what the student opened, so it starts open.
   return (
-    <details className="group mt-4 rounded-xl border border-dashed border-slate-300">
+    <details className="group mt-4 rounded-xl border border-dashed border-slate-300" open={open}>
       <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-indigo-600">
         <Plus aria-hidden="true" className="h-4 w-4 transition-transform group-open:rotate-45" />{label}
       </summary>
@@ -111,7 +123,7 @@ export interface MetricChartData { series: MetricSeries | null; finish: string }
 
 export function MetricsSection({ goal, metrics, progress, charts }: { goal: Goal; metrics: GoalMetric[]; progress: Record<string, MetricProgress>; charts: Record<string, MetricChartData> }) {
   return (
-    <Section id="metrics-title" title="Metrics" description="The numbers that show progress. You'll log them in the evening, and they feed the progress charts.">
+    <Section id="metrics-title" title="Metrics" empty={metrics.length === 0} description="Numbers to track, like body weight or problems solved. You log them when you close the day.">
       {metrics.length > 0 && (
         <ul className="mt-4 space-y-2">
           {metrics.map((metric) => (
@@ -138,7 +150,7 @@ export function MetricsSection({ goal, metrics, progress, charts }: { goal: Goal
           ))}
         </ul>
       )}
-      <AddForm label="Add a metric">
+      <AddForm label="Add a metric" open={metrics.length === 0}>
         <ActionForm action={saveMetric}>
           <input type="hidden" name="goal_id" value={goal.id} />
           <MetricFields />
@@ -227,7 +239,7 @@ function PhaseFields({ phase, goal }: { phase?: GoalPhase; goal: Goal }) {
 
 export function RoadmapSection({ goal, phases, today }: { goal: Goal; phases: GoalPhase[]; today: string }) {
   return (
-    <Section id="roadmap-title" title="Roadmap" description="Phases from start to target date, in order. Each one says what to focus on and where you should be by its end.">
+    <Section id="roadmap-title" title="Roadmap" empty={phases.length === 0} description="Phases from start to target date, each with what to focus on.">
       <RoadmapTimeline goal={goal} phases={phases} today={today} />
       {phases.length > 0 && (
         <ol className="mt-4 space-y-2">
@@ -257,7 +269,7 @@ export function RoadmapSection({ goal, phases, today }: { goal: Goal; phases: Go
           })}
         </ol>
       )}
-      <AddForm label="Add a phase">
+      <AddForm label="Add a phase" open={phases.length === 0}>
         <ActionForm action={savePhase}>
           <input type="hidden" name="goal_id" value={goal.id} />
           <PhaseFields goal={goal} />
@@ -300,7 +312,7 @@ export function TargetsSection({ goal, targets, metrics, today }: { goal: Goal; 
   const pastCount = targets.length - upcoming.length;
   const metricName = (metricId: string | null) => metrics.find((metric) => metric.id === metricId);
   return (
-    <Section id="targets-title" title="Weekly targets" description="What each week should achieve. The weekly review compares these with what you logged.">
+    <Section id="targets-title" title="Weekly targets" empty={targets.length === 0} description="What each week should achieve.">
       {upcoming.length > 0 && (
         <ul className="mt-4 space-y-2">
           {upcoming.map((target) => {
@@ -325,7 +337,7 @@ export function TargetsSection({ goal, targets, metrics, today }: { goal: Goal; 
         </ul>
       )}
       {pastCount > 0 && <p className="mt-3 text-xs text-slate-500">{pastCount} earlier {pastCount === 1 ? "week" : "weeks"} not shown.</p>}
-      <AddForm label="Add a weekly target">
+      <AddForm label="Add a weekly target" open={targets.length === 0}>
         <ActionForm action={saveWeeklyTarget}>
           <input type="hidden" name="goal_id" value={goal.id} />
           <TargetFields metrics={metrics} today={today} />
@@ -398,7 +410,7 @@ export function RoutinesSection({ goal, routines, metrics }: { goal: Goal; routi
   const used = routines.filter((routine) => routine.active).reduce((total, routine) => total + weeklyMinutes(routine), 0);
   const budget = goal.weekly_hours ? Math.round(goal.weekly_hours * 60) : null;
   return (
-    <Section id="routines-title" title="Routines" description="Recurring work that turns into tasks on its days, like gym on Mon/Wed/Fri or 2 problems every weekday.">
+    <Section id="routines-title" title="Routines" empty={routines.length === 0} description="Repeating work that becomes tasks on its days, like gym on Mon/Wed/Fri.">
       <div className="mt-4">
         <div className="flex justify-between text-xs text-slate-600">
           <span>{formatMinutes(used)} a week in active routines</span>
@@ -449,7 +461,7 @@ export function RoutinesSection({ goal, routines, metrics }: { goal: Goal; routi
           })}
         </ul>
       )}
-      <AddForm label="Add a routine">
+      <AddForm label="Add a routine" open={routines.length === 0}>
         <ActionForm action={saveRoutine}>
           <input type="hidden" name="goal_id" value={goal.id} />
           <RoutineFields metrics={metrics} />
