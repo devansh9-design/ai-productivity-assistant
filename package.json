@@ -9,9 +9,14 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:rls": "node scripts/rls-regression-test.mjs"
+    "test:rls": "node scripts/rls-regression-test.mjs",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.49.1",
     "lucide-react": "^1.60.0",
@@ -21,6 +26,8 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
     "@eslint/eslintrc": "^3.2.0",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",

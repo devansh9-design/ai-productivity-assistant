@@ -25,6 +25,7 @@ import { LevelUp } from "@/components/level-up";
 import { currentStreak } from "@/lib/analytics/metrics";
 import { SetScore, TasksLabel, ThemeQuest, type LiveTask } from "@/components/theme-quest";
 import { focusMinutesByTask } from "@/lib/tasks/focus";
+import { ReminderSync } from "@/components/native-reminders";
 import { DEFAULT_TIMEZONE } from "@/lib/tasks/timezone";
 import { generateDraftPlan } from "@/lib/plans/actions";
 import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
@@ -283,6 +284,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         <LevelUp done={completedToday.length} total={totalToday} today={todayISODate} streak={streak} />
         {/* Anime themes only: today's progress in the theme's style. */}
         <ThemeQuest done={completedToday.length} total={totalToday} streak={streak} live={live} />
+          <ReminderSync done={completedToday.length} total={totalToday} />
         <NewTaskForm goals={goalOptions ?? []} today={todayISODate} />
         {tasksError ? (
           <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">Could not load today&apos;s tasks. Refresh to try again.</p>

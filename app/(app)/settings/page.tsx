@@ -7,6 +7,7 @@ import { ActionSubmitButton } from "@/components/action-submit-button";
 import { createAvailabilityRule, createFixedCommitment, deleteAvailabilityRule, deleteFixedCommitment } from "@/lib/scheduler/actions";
 import { CalendarStatusCard } from "@/components/settings/calendar-status-card";
 import { DeleteAccountForm } from "@/components/delete-account-form";
+import { ReminderSettingsCard } from "@/components/native-reminders";
 import { getGoogleConnectUrl } from "@/lib/google/actions";
 import { isGoogleCalendarConnected } from "@/lib/google/oauth";
 import { loadCalendarStatus } from "@/lib/integrations/status";
@@ -79,6 +80,7 @@ export default async function SettingsPage({
         <ActionSubmitButton pendingLabel="Saving…" className="btn-secondary">Save</ActionSubmitButton>
       </ActionForm>
 
+      <ReminderSettingsCard />
       <CalendarStatusCard connected={googleConnected} status={calendarStatus} timeZone={timeZone}
         oauthResult={googleStatus} oauthError={googleError} connectAction={connectGoogleCalendar} />
 
