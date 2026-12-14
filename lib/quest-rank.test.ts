@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dragonBalls, missionRank, powerLevel, questRank, shouldLevelUp, volleyStage } from "@/lib/quest-rank";
+import { CORPS_RANKS, corpsRank, dragonBalls, missionRank, powerLevel, questRank, shouldLevelUp, volleyStage } from "@/lib/quest-rank";
 
 describe("questRank", () => {
   it("has no rank when nothing is due", () => {
@@ -73,5 +73,20 @@ describe("volleyStage", () => {
     expect(volleyStage(2, 3)).toBe("set");
     expect(volleyStage(3, 3)).toBe("spike");
     expect(volleyStage(0, 0)).toBe("serve");
+  });
+});
+
+describe("corpsRank", () => {
+  it("climbs one rank every 6 days of streak", () => {
+    expect(corpsRank(0)).toEqual({ name: "Mizunoto", level: 0, daysToNext: 6 });
+    expect(corpsRank(5).name).toBe("Mizunoto");
+    expect(corpsRank(6).name).toBe("Mizunoe");
+    expect(corpsRank(12)).toEqual({ name: "Kanoto", level: 2, daysToNext: 6 });
+    expect(corpsRank(59).name).toBe("Kinoe");
+  });
+
+  it("reaches Hashira at a 60-day streak and stays there", () => {
+    expect(corpsRank(60)).toEqual({ name: "Hashira", level: CORPS_RANKS.length - 1, daysToNext: null });
+    expect(corpsRank(400).name).toBe("Hashira");
   });
 });

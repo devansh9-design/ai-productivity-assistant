@@ -22,6 +22,7 @@ import { ActionSubmitButton } from "@/components/action-submit-button";
 import { TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
 import { getCompletedToday, getTodayTasks, getTopPriorities } from "@/lib/tasks/filters";
 import { LevelUp } from "@/components/level-up";
+import { currentStreak } from "@/lib/analytics/metrics";
 import { TasksLabel, ThemeQuest } from "@/components/theme-quest";
 import { DEFAULT_TIMEZONE } from "@/lib/tasks/timezone";
 import { generateDraftPlan } from "@/lib/plans/actions";
@@ -179,6 +180,8 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const openTasks = [...topPriorities, ...todayTasks.filter((t) => !topPriorityIds.has(t.id))];
   const completedToday = getCompletedToday(allTasks, todayISODate, timeZone);
   const totalToday = todayTasks.length + completedToday.length;
+  // Days in a row with a task done, for the anime themes' Corps rank and Rally.
+  const streak = currentStreak(allTasks, todayISODate, timeZone);
 
   const activeSessionByTaskId = new Map((activeSessions ?? []).map((session) => [session.task_id, session]));
 
@@ -262,9 +265,9 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           <h2 id="tasks-title" className="text-lg font-semibold text-slate-900"><TasksLabel /></h2>
           {totalToday > 0 && <span className="text-sm text-slate-500">{completedToday.length} of {totalToday} done</span>}
         </div>
-        <LevelUp done={completedToday.length} total={totalToday} today={todayISODate} />
+        <LevelUp done={completedToday.length} total={totalToday} today={todayISODate} streak={streak} />
         {/* Anime themes only: today's progress in the theme's style. */}
-        <ThemeQuest done={completedToday.length} total={totalToday} />
+        <ThemeQuest done={completedToday.length} total={totalToday} streak={streak} />
         <NewTaskForm goals={goalOptions ?? []} today={todayISODate} />
         {tasksError ? (
           <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">Could not load today&apos;s tasks. Refresh to try again.</p>

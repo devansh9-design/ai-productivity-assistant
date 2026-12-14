@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LEVEL_UP_STORAGE_KEY, shouldLevelUp } from "@/lib/quest-rank";
+import { corpsRank, LEVEL_UP_STORAGE_KEY, shouldLevelUp } from "@/lib/quest-rank";
 import { useAnimeTheme } from "@/components/theme-store";
 import type { AnimeThemeId } from "@/lib/theme";
 
@@ -68,24 +68,26 @@ function DragonBall() {
   );
 }
 
-function DemonSlayer({ total }: { total: number }) {
+function DemonSlayer({ total, streak }: { total: number; streak: number }) {
   return (
     <div className="sunrise-panel">
       <span aria-hidden="true" className="sunrise-slash" />
       <p className="text-[11px] tracking-[0.25em] text-[#6fcf9f]">EVERY FORM COMPLETE</p>
       <p className="sunrise-title">THE SUN RISES</p>
       <p className="text-xs text-[#f6c89f]">Total concentration held · {total} {total === 1 ? "form" : "forms"}</p>
+      <p className="mt-1 text-xs text-[#6fcf9f]">Corps rank: {corpsRank(streak).name} · {streak}-day streak</p>
     </div>
   );
 }
 
-function Haikyuu({ total }: { total: number }) {
+function Haikyuu({ total, streak }: { total: number; streak: number }) {
   return (
     <div className="match-panel">
       <span aria-hidden="true" className="match-ball" />
       {Array.from({ length: 12 }, (_, index) => <span key={index} aria-hidden="true" className="confetti" style={{ left: `${(index * 8.3) % 100}%`, animationDelay: `${(index % 4) * 120}ms` }} />)}
       <p className="match-final">FINAL · {total} – 0</p>
       <p className="match-title">MATCH WON</p>
+      <p className="mt-1 text-xs text-[#4d4d4d]">Rally: {streak} {streak === 1 ? "day" : "days"} in a row</p>
       <p className="match-fly">FLY</p>
     </div>
   );
@@ -118,7 +120,7 @@ const ANNOUNCEMENTS: Record<AnimeThemeId, string> = {
  * and closes early on a click or Escape. In Light, Dark and System it renders
  * nothing and records nothing, so switching to an anime theme later still shows it.
  */
-export function LevelUp({ done, total, today }: { done: number; total: number; today: string }) {
+export function LevelUp({ done, total, today, streak }: { done: number; total: number; today: string; streak: number }) {
   const theme = useAnimeTheme();
   const [open, setOpen] = useState(false);
 
@@ -148,8 +150,8 @@ export function LevelUp({ done, total, today }: { done: number; total: number; t
       <div aria-hidden="true">
         {theme === "solo-leveling" && <SoloLeveling />}
         {theme === "dragon-ball" && <DragonBall />}
-        {theme === "demon-slayer" && <DemonSlayer total={total} />}
-        {theme === "haikyuu" && <Haikyuu total={total} />}
+        {theme === "demon-slayer" && <DemonSlayer total={total} streak={streak} />}
+        {theme === "haikyuu" && <Haikyuu total={total} streak={streak} />}
         {theme === "naruto" && <Naruto />}
       </div>
     </div>

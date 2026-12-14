@@ -280,3 +280,9 @@ button, input, select, textarea { font: inherit; }
   .level-up-demon-slayer::before { animation: none; transform: none; }
   .over-9000-crack, .sunrise-slash, .match-ball, .confetti, .smoke, .leaf { display: none; }
 }
+
+/* Demon Slayer: the Corps rank ladder, one notch per rank, Hashira last in flame orange. */
+.corps-ladder { display: flex; gap: 2px; }
+.corps-ladder > span { flex: 1; height: 4px; background: rgb(var(--slate-300)); }
+.corps-ladder > .corps-earned { background: #6fcf9f; }
+.corps-ladder > .corps-hashira { background: #f08a4b; }

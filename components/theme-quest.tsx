@@ -1,10 +1,11 @@
 "use client";
 
-import { dragonBalls, missionRank, powerLevel, questRank, volleyStage } from "@/lib/quest-rank";
+import { CORPS_RANKS, corpsRank, dragonBalls, missionRank, powerLevel, questRank, volleyStage } from "@/lib/quest-rank";
 import { useAnimeTheme } from "@/components/theme-store";
 import type { AnimeThemeId } from "@/lib/theme";
 
-type Progress = { done: number; total: number };
+/** `streak`: consecutive days with a completed task (lib/analytics/metrics.ts). */
+type Progress = { done: number; total: number; streak: number };
 
 /** What the Tasks heading reads in each anime theme. */
 const TASKS_LABEL: Partial<Record<AnimeThemeId, string>> = {
@@ -66,17 +67,32 @@ function DragonBall(progress: Progress) {
 }
 
 function DemonSlayer(progress: Progress) {
+  const rank = corpsRank(progress.streak);
   return (
-    <div className="quest-panel card mt-3 p-4">
-      <div className="flex justify-between text-[11px] tracking-[0.2em]">
-        <span className="font-semibold text-orange-400">NICHIRIN BLADE</span>
-        <span className="text-slate-500">{progress.done} of {progress.total} forms</span>
+    <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="quest-panel card p-4">
+        <div className="flex justify-between text-[11px] tracking-[0.2em]">
+          <span className="font-semibold text-orange-400">NICHIRIN BLADE</span>
+          <span className="text-slate-500">{progress.done} of {progress.total} forms</span>
+        </div>
+        <div className="mt-3 flex items-center" aria-hidden="true">
+          <span className="blade-handle" /><span className="blade-guard" />
+          <Bar progress={progress} label="Nichirin blade" className="blade" />
+        </div>
+        <p className="mt-2 text-xs text-slate-500">The blade takes colour as you finish each form</p>
       </div>
-      <div className="mt-3 flex items-center" aria-hidden="true">
-        <span className="blade-handle" /><span className="blade-guard" />
-        <Bar progress={progress} label="Nichirin blade" className="blade" />
+      <div className="quest-panel card p-4">
+        <p className="text-[11px] tracking-[0.2em] text-slate-500">CORPS RANK</p>
+        <p className="mt-1 text-lg font-semibold text-slate-900">{rank.name}</p>
+        <p className="text-xs text-indigo-600">
+          {progress.streak}-day streak · {rank.daysToNext === null ? "Hashira reached" : `${CORPS_RANKS[rank.level + 1]} in ${rank.daysToNext} ${rank.daysToNext === 1 ? "day" : "days"}`}
+        </p>
+        <div className="corps-ladder mt-2" role="img" aria-label={`Rank ${rank.level + 1} of ${CORPS_RANKS.length}`}>
+          {CORPS_RANKS.map((name, index) => (
+            <span key={name} className={index === CORPS_RANKS.length - 1 ? "corps-hashira" : index <= rank.level ? "corps-earned" : ""} />
+          ))}
+        </div>
       </div>
-      <p className="mt-2 text-xs text-slate-500">The blade takes colour as you finish each form</p>
     </div>
   );
 }
@@ -98,6 +114,7 @@ function Haikyuu(progress: Progress) {
         <span className="score-bug-orange">YOU {progress.done}</span>
         <span>{progress.done >= progress.total ? "FINAL" : `SET ${current}`}</span>
         <span className="font-mono">of {progress.total}</span>
+        <span className="score-bug-dark ml-auto" title="Days in a row with a task done">RALLY {progress.streak}</span>
       </div>
       <div className="court" role="img" aria-label={`Ball at ${stage}: ${progress.done} of ${progress.total} sets won`}>
         {VOLLEY_STEPS.map((step, index) => (
@@ -131,8 +148,8 @@ const PANELS: Record<AnimeThemeId, (progress: Progress) => React.ReactNode> = {
 };
 
 /** Today's progress in the active anime theme's style; nothing in Light, Dark or System, or when nothing is due. */
-export function ThemeQuest({ done, total }: Progress) {
+export function ThemeQuest({ done, total, streak }: Progress) {
   const theme = useAnimeTheme();
   if (!theme || total <= 0) return null;
-  return PANELS[theme]({ done, total });
+  return PANELS[theme]({ done, total, streak });
 }
