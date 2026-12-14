@@ -17,7 +17,7 @@ export function RecentReflections({
         <div className="mt-4">
           <EmptyState
             title="No reflections yet"
-            description="Add a note in the evening log above and it will show up here."
+            description="Add a note when you close the day on Today and it will show up here."
           />
         </div>
       ) : (

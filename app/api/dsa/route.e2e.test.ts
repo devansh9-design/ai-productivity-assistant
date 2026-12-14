@@ -17,11 +17,11 @@ const TIMEZONE = "Asia/Kolkata";
 const ORIGIN = "https://planner.example";
 
 type Row = Record<string, unknown>;
-const db: { goals: Row[]; tasks: Row[] } = { goals: [], tasks: [] };
+const db: { goals: Row[]; tasks: Row[]; profiles: Row[] } = { goals: [], tasks: [], profiles: [] };
 const state = { userId: "", failTaskUpdate: false };
 
 /** Just enough of the Supabase query builder for the DSA route, scoped like RLS. */
-function table(name: "goals" | "tasks") {
+function table(name: "goals" | "tasks" | "profiles") {
   const filters: Array<[string, unknown]> = [];
   let patch: Row | null = null;
   const visible = () => db[name].filter((row) => row.user_id === state.userId && filters.every(([k, v]) => row[k] === v));
@@ -54,7 +54,7 @@ function table(name: "goals" | "tasks") {
 vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({
     auth: { getUser: async () => ({ data: { user: state.userId ? { id: state.userId } : null } }) },
-    from: (name: "goals" | "tasks") => table(name),
+    from: (name: "goals" | "tasks" | "profiles") => table(name),
   }),
 }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => ({ value: TIMEZONE }) }) }));
@@ -72,6 +72,7 @@ describe.skipIf(!url)("DSA planner end to end", () => {
   beforeAll(async () => {
     vi.stubEnv("DSA_SERVICE_URL", url!);
     db.goals.push({ id: alice.goal, user_id: alice.id, status: "active" }, { id: bob.goal, user_id: bob.id, status: "active" });
+    db.profiles.push({ id: alice.id, user_id: alice.id, dsa_enabled: true }, { id: bob.id, user_id: bob.id, dsa_enabled: true });
     route = await import("./route");
   });
 

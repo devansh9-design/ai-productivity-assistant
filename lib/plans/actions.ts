@@ -23,6 +23,7 @@ import { errorFields, log } from "@/lib/log";
 import { materializeRoutineTasks } from "@/lib/routines/materialize";
 import { materializeDSATasks } from "@/lib/dsa/service";
 import { eligibleDSATask } from "@/lib/dsa/tasks";
+import { loadDSASettings } from "@/lib/dsa/settings";
 import { minutesFromHHMM } from "@/lib/time";
 import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
 import { describePlanFit, morningPolicy, weeklyTargetTaskIds } from "@/lib/checkins/morning";
@@ -68,7 +69,8 @@ export async function generateDraftPlan(formData?: FormData) {
   // Confirmed DSA sessions become tasks too. The DSA service is optional: if it is
   // down, the plan is still built from everything else, and the sessions arrive
   // with the next plan or a Sync from the DSA page.
-  try { await materializeDSATasks(supabase, user.id, planDate); }
+  // Only for students who turned DSA practice on.
+  try { if ((await loadDSASettings(supabase, user.id)).enabled) await materializeDSATasks(supabase, user.id, planDate); }
   catch (error) { log("error", "plans.dsa_sessions_failed", errorFields(error)); }
 
   const [{ data: rules, error: rulesError }, { data: commitments, error: commitmentsError }, { data: tasks, error: tasksError }, { data: existingActivePlan }, { data: morningCheckin, error: checkinError }] = await Promise.all([

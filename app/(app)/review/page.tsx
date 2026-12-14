@@ -15,6 +15,12 @@ import { loadTargetPlanning } from "@/lib/review/targets-load";
 import { proposeTargets } from "@/lib/review/targets";
 import { weekTargetLine } from "@/lib/week/view";
 import { errorFields, log } from "@/lib/log";
+import { InsightsCard } from "@/components/insights-card";
+import { RecentReflections } from "@/components/recent-reflections";
+import { loadPersonalization } from "@/lib/preferences/load";
+import type { Checkin, JournalEntry } from "@/lib/types";
+
+const RECENT_REFLECTIONS_LIMIT = 7;
 
 function weekLabel(weekStart: string): string {
   return `${formatDay(weekStart)} to ${formatDay(weekEnd(weekStart))}`;
@@ -29,14 +35,18 @@ export default async function WeeklyReviewPage({ searchParams }: { searchParams:
 
   let data;
   try {
-    const [facts, saved, plan, openTasks, targetGoals] = await Promise.all([
+    const [facts, saved, plan, openTasks, targetGoals, personalization, journal, eveningCheckins] = await Promise.all([
       loadWeekFacts(supabase, user.id, reviewWeek, timeZone, today),
       loadSavedReview(supabase, reviewWeek),
       loadWeeklyPlan(supabase, planningWeek),
       loadOpenTasks(supabase, user.id),
       loadTargetPlanning(supabase, reviewWeek, planningWeek),
+      loadPersonalization(supabase, timeZone),
+      supabase.from("journal_entries").select("*").order("entry_date", { ascending: false }).limit(RECENT_REFLECTIONS_LIMIT).returns<JournalEntry[]>(),
+      supabase.from("checkins").select("*").eq("type", "evening").order("checkin_date", { ascending: false }).limit(RECENT_REFLECTIONS_LIMIT).returns<Checkin[]>(),
     ]);
-    data = { facts, saved, plan, openTasks, targetGoals };
+    data = { facts, saved, plan, openTasks, targetGoals, personalization, reflections: journal.data ?? [],
+      checkinsByDate: new Map((eveningCheckins.data ?? []).map((checkin) => [checkin.checkin_date, checkin])) };
   } catch (error) {
     log("error", "review.load_failed", errorFields(error));
   }
@@ -58,7 +68,7 @@ export default async function WeeklyReviewPage({ searchParams }: { searchParams:
     );
   }
 
-  const { facts, saved, plan, openTasks, targetGoals } = data;
+  const { facts, saved, plan, openTasks, targetGoals, personalization, reflections, checkinsByDate } = data;
   const reviewFinished = weekEnd(reviewWeek) < today;
   const nextWeekGoals: NextWeekGoal[] = targetGoals.map((goal) => ({
     goalId: goal.goalId,
@@ -120,6 +130,9 @@ export default async function WeeklyReviewPage({ searchParams }: { searchParams:
           shortlist={savedShortlist ?? suggestion.shortlist}
         />
       </AnalyticsSection>
+
+      <InsightsCard insights={personalization.insights} durationFactor={personalization.durationFactor} />
+      <RecentReflections entries={reflections} checkinsByDate={checkinsByDate} />
     </section>
   );
 }

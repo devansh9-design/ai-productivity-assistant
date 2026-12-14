@@ -6,19 +6,13 @@ describe("resolveTaskStatusUpdate", () => {
     expect(() => resolveTaskStatusUpdate("bogus", null, null)).toThrow("Invalid task status.");
   });
 
-  it("requires a reason to skip a task", () => {
-    expect(() => resolveTaskStatusUpdate("skipped", null, null)).toThrow(
-      "A reason is required to skip or defer a task.",
-    );
-    expect(() => resolveTaskStatusUpdate("skipped", "   ", null)).toThrow(
-      "A reason is required to skip or defer a task.",
-    );
+  it("skips a task without a reason", () => {
+    expect(resolveTaskStatusUpdate("skipped", null, null)).toEqual({ status: "skipped", status_reason: null });
+    expect(resolveTaskStatusUpdate("skipped", "   ", null)).toEqual({ status: "skipped", status_reason: null });
   });
 
-  it("requires a reason to defer a task", () => {
-    expect(() => resolveTaskStatusUpdate("deferred", "", null)).toThrow(
-      "A reason is required to skip or defer a task.",
-    );
+  it("defers a task without a reason", () => {
+    expect(resolveTaskStatusUpdate("deferred", "", null)).toEqual({ status: "deferred", status_reason: null });
   });
 
   it("stores a trimmed reason when skipping", () => {

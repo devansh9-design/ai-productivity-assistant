@@ -11,6 +11,8 @@ import { getGoogleConnectUrl } from "@/lib/google/actions";
 import { isGoogleCalendarConnected } from "@/lib/google/oauth";
 import { loadCalendarStatus } from "@/lib/integrations/status";
 import { savePlanningPreferences } from "@/lib/preferences/actions";
+import { setDSAEnabled } from "@/lib/dsa/actions";
+import { loadDSASettings } from "@/lib/dsa/settings";
 import { loadPersonalization } from "@/lib/preferences/load";
 import { MIN_DURATION_SAMPLES } from "@/lib/preferences/preferences";
 import { DEFAULT_TIMEZONE, TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
@@ -49,6 +51,7 @@ export default async function SettingsPage({
   const calendarStatus = user ? await loadCalendarStatus(supabase, user.id).catch(() => null) : null;
   const timeZone = (await cookies()).get(TIMEZONE_COOKIE_NAME)?.value || DEFAULT_TIMEZONE;
   const { preferences, durationFactor, durationSamples } = await loadPersonalization(supabase, timeZone);
+  const dsa = user ? await loadDSASettings(supabase, user.id).catch(() => ({ enabled: false, goalId: null })) : { enabled: false, goalId: null };
 
   const params = await searchParams;
   const googleStatus = typeof params.google === "string" ? params.google : null;
@@ -66,6 +69,17 @@ export default async function SettingsPage({
         </div>
         <Link href="/onboarding?edit=1" className="btn-secondary">Edit profile and week</Link>
       </div>
+
+      <ActionForm action={setDSAEnabled} resetOnSuccess={false} className="mt-6 flex flex-wrap items-center justify-between gap-3 card p-5">
+        <label className="flex items-center gap-3">
+          <input type="checkbox" name="enabled" defaultChecked={dsa.enabled} className="h-5 w-5" />
+          <span>
+            <span className="block text-lg font-semibold text-slate-900">DSA practice</span>
+            <span className="block text-sm text-slate-600">Plan coding problems from Striver, Love Babbar and more.</span>
+          </span>
+        </label>
+        <ActionSubmitButton pendingLabel="Saving…" className="btn-secondary">Save</ActionSubmitButton>
+      </ActionForm>
 
       <ActionForm action={createAvailabilityRule} className="mt-8 card p-6">
         <h2 className="text-lg font-semibold text-slate-900">Recurring schedule rule</h2>

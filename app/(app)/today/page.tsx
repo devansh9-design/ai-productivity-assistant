@@ -2,8 +2,8 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
-import { StatusBadge, PriorityBadge, EmptyState, RoutineBadge } from "@/components/status-badge";
-import { TaskActionForm } from "@/components/task-action-form";
+import { TaskCheckbox, TaskMenu } from "@/components/task-action-form";
+import { taskMeta } from "@/lib/tasks/meta";
 import { TaskTimer } from "@/components/task-timer";
 import { TaskRowStatus } from "@/components/task-row-status";
 import { EveningLogForm } from "@/components/evening-log-form";
@@ -16,8 +16,7 @@ import { DailyFeedbackCard, type FeedbackCardData } from "@/components/daily-fee
 import { loadDayFacts, loadFeedbackState } from "@/lib/feedback/load";
 import { dayLine, describeCandidate, sessionsLine, targetLine } from "@/lib/feedback/daily";
 import { loadEveningLog, type EveningLogData } from "@/lib/evening/load";
-import { MorningCheckinForm, morningSummary } from "@/components/morning-checkin-form";
-import { RecentReflections } from "@/components/recent-reflections";
+import { MorningCheckinForm } from "@/components/morning-checkin-form";
 import { ActionForm } from "@/components/action-form";
 import { ActionSubmitButton } from "@/components/action-submit-button";
 import { TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
@@ -26,53 +25,30 @@ import { DEFAULT_TIMEZONE } from "@/lib/tasks/timezone";
 import { generateDraftPlan } from "@/lib/plans/actions";
 import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
 import { PlanTimeline } from "@/components/plan-timeline";
-import { PlanHistory } from "@/components/plan-history";
 import { ReplanPanel } from "@/components/replan-panel";
-import { InsightsCard } from "@/components/insights-card";
 import { loadPersonalization } from "@/lib/preferences/load";
 import { loadWeeklyPlan, type SavedWeeklyPlan } from "@/lib/review/load";
 import { mondayOf } from "@/lib/review/week";
 import { WeekPrioritiesCard } from "@/components/review/week-priorities-card";
-import type { Checkin, DailyPlan, FixedCommitment, JournalEntry, PlanBlock, PlanUnscheduledTask, Task, TaskSession } from "@/lib/types";
+import type { Checkin, DailyPlan, FixedCommitment, PlanBlock, PlanUnscheduledTask, Task, TaskSession } from "@/lib/types";
 import { errorFields, log } from "@/lib/log";
 import { materializeRoutineTasks } from "@/lib/routines/materialize";
 
-const RECENT_REFLECTIONS_LIMIT = 7;
-
-function TaskRow({ task, activeSession }: { task: Task; activeSession: TaskSession | null }) {
+function TaskRow({ task, activeSession, today }: { task: Task; activeSession: TaskSession | null; today: string }) {
+  const done = task.status === "completed";
+  const meta = taskMeta(task, today);
   return (
-    // The timer and buttons share a just-saved status, so both update when a save returns.
+    // The tick box, timer and menu share a just-saved status, so all update when a save returns.
     <TaskRowStatus pageStatus={task.status}>
-    <article className="card p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-semibold text-slate-900">{task.title}</h3>
-            <StatusBadge status={task.status} />
-            <PriorityBadge priority={task.priority} />
-            {task.routine_id && <RoutineBadge />}
-            {task.due_date && <span className="text-xs font-medium text-slate-500">Due {task.due_date}</span>}
-          </div>
-          {task.description && <p className="mt-1 text-sm text-slate-600">{task.description}</p>}
-          <p className="mt-1 text-xs text-slate-500">
-            {task.estimated_minutes ? `${task.estimated_minutes} min estimated` : "No estimate"}
-            {task.actual_minutes ? ` · ${task.actual_minutes} min actual` : ""}
-            {task.energy_level ? ` · ${task.energy_level} energy` : " · energy not set"}
-          </p>
-          {task.status_reason && (task.status === "skipped" || task.status === "deferred") && (
-            <p className="mt-1 text-xs text-amber-700">
-              {task.status === "skipped" ? "Skipped" : "Deferred"}: {task.status_reason}
-            </p>
-          )}
-          {task.status !== "completed" && (
-            <div className="mt-2">
-              <TaskTimer taskId={task.id} activeSession={activeSession} />
-            </div>
-          )}
+      <li className="flex items-center gap-3 py-3">
+        <TaskCheckbox task={task} />
+        <div className="min-w-0 flex-1">
+          <p className={`font-medium ${done ? "text-slate-400 line-through" : "text-slate-900"}`}>{task.title}</p>
+          {meta && <p className="text-xs text-slate-500">{meta}</p>}
         </div>
-        <TaskActionForm task={task} />
-      </div>
-    </article>
+        {!done && <TaskTimer taskId={task.id} activeSession={activeSession} />}
+        <TaskMenu task={task} />
+      </li>
     </TaskRowStatus>
   );
 }
@@ -132,8 +108,6 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const [
     { data: tasks, error: tasksError },
     { data: activeSessions },
-    { data: recentJournalEntries },
-    { data: recentCheckins },
     { data: allPlans },
     { blocks: allBlocks, unscheduled: allUnscheduled },
     { data: fixedCommitments },
@@ -148,19 +122,6 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   ] = await Promise.all([
     afterMaterialize(() => supabase.from("tasks").select("*").order("due_date", { ascending: true }).returns<Task[]>()),
     supabase.from("task_sessions").select("*").is("ended_at", null).returns<TaskSession[]>(),
-    supabase
-      .from("journal_entries")
-      .select("*")
-      .order("entry_date", { ascending: false })
-      .limit(RECENT_REFLECTIONS_LIMIT)
-      .returns<JournalEntry[]>(),
-    supabase
-      .from("checkins")
-      .select("*")
-      .eq("type", "evening")
-      .order("checkin_date", { ascending: false })
-      .limit(RECENT_REFLECTIONS_LIMIT)
-      .returns<Checkin[]>(),
     plansPromise,
     planDetailsPromise,
     supabase.from("fixed_commitments").select("*").eq("commitment_date", planDate).order("start_time").returns<FixedCommitment[]>(),
@@ -195,7 +156,6 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const plans = (allPlans ?? []).filter((p) => p.plan_date === planDate);
   const activePlan = plans.find((p) => ACTIVE_PLAN_STATUSES.includes(p.status)) ?? null;
   const hasTodayPlan = (allPlans ?? []).some((p) => p.plan_date === todayISODate && ACTIVE_PLAN_STATUSES.includes(p.status));
-  const historyPlans = plans.filter((p) => p.status === "superseded" || p.status === "completed");
   const blocksByPlan = new Map<string, PlanBlock[]>();
   const unscheduledByPlan = new Map<string, PlanUnscheduledTask[]>();
   for (const b of allBlocks) {
@@ -211,16 +171,14 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
 
   const allTasks = tasks ?? [];
   const todayTasks = getTodayTasks(allTasks, todayISODate);
+  // Highest priority first, then the rest of today's work.
   const topPriorities = getTopPriorities(todayTasks, 3);
   const topPriorityIds = new Set(topPriorities.map((t) => t.id));
-  const restOfToday = todayTasks.filter((t) => !topPriorityIds.has(t.id));
+  const openTasks = [...topPriorities, ...todayTasks.filter((t) => !topPriorityIds.has(t.id))];
   const completedToday = getCompletedToday(allTasks, todayISODate, timeZone);
-
   const totalToday = todayTasks.length + completedToday.length;
-  const progressPercent = totalToday === 0 ? 0 : Math.round((completedToday.length / totalToday) * 100);
 
   const activeSessionByTaskId = new Map((activeSessions ?? []).map((session) => [session.task_id, session]));
-  const checkinsByDate = new Map((recentCheckins ?? []).map((checkin) => [checkin.checkin_date, checkin]));
 
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     timeZone,
@@ -230,24 +188,21 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   }).format(new Date());
   // planDate is a calendar date, so it is formatted at noon UTC to show that same date.
   const planDateLabel = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" }).format(new Date(`${planDate}T12:00:00Z`));
-  const scheduleDescription = activePlan
-    ? `${planningTomorrow ? `Tomorrow's plan, ${planDateLabel}: ` : ""}Plan v${activePlan.version} with ${activePlan.buffer_minutes} minutes of protected buffer.`
-    : planningTomorrow
-      ? `Plan ${planDateLabel} tonight from your routines, weekly targets, deadlines and tomorrow's calendar.`
-      : morningCheckin
-        ? "Generate a plan from your check-in, routines, weekly targets and deadlines."
-        : "Start with the morning check-in above, and your plan is built from it.";
-  const generateLabel = `${activePlan ? "Regenerate" : "Generate"} ${planningTomorrow ? "tomorrow's plan" : "plan"}`;
+  const scheduleDescription = planningTomorrow ? planDateLabel : !activePlan && !morningCheckin ? "Answer the two questions above to get a plan." : "";
+  const generateLabel = activePlan ? "Replan" : planningTomorrow ? "Plan tomorrow" : "Make my plan";
 
   return (
     // The heading and today's cards fill the left column; the month calendar has its own
     // column at the top right, level with the heading (below everything on a phone).
     <section aria-labelledby="page-title" className="grid gap-x-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="mx-auto w-full min-w-0 max-w-4xl">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">{formattedDate}</p>
-      <h1 id="page-title" className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
-        Today
-      </h1>
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <p className="text-sm font-medium text-slate-500">{formattedDate}</p>
+          <h1 id="page-title" className="mt-1 text-3xl font-bold tracking-tight text-slate-900">Today</h1>
+        </div>
+        <Link href="/ai" className="btn-secondary">Ask AI</Link>
+      </div>
 
       <MorningCheckinForm existingCheckin={morningCheckin ?? null} hasPlan={hasTodayPlan} />
 
@@ -255,7 +210,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-lg font-semibold text-slate-900">Daily schedule</h2>
+              <h2 className="text-lg font-semibold text-slate-900">Plan</h2>
               <nav aria-label="Day to plan" className="inline-flex rounded-lg bg-slate-100 p-0.5 text-sm font-medium">
                 {(["today", "tomorrow"] as const).map((day) => (
                   <Link
@@ -270,8 +225,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
                 ))}
               </nav>
             </div>
-            <p className="mt-1 text-sm text-slate-600">{scheduleDescription}</p>
-            {!planningTomorrow && morningCheckin && <p className="mt-1 text-sm text-slate-600">Today&apos;s check-in: {morningSummary(morningCheckin)}.</p>}
+            {scheduleDescription && <p className="mt-1 text-sm text-slate-600">{scheduleDescription}</p>}
             {calendarPauseNote && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{calendarPauseNote} <Link href="/settings" className="font-semibold underline">Change in Settings</Link></p>}</div>
           {(planningTomorrow || morningCheckin || activePlan) && (
             <ActionForm action={generateDraftPlan} resetOnSuccess={false}>
@@ -300,84 +254,31 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         <ReplanPanel lowEnergyMaxBlockMinutes={personalization.preferences.lowEnergyMaxBlockMinutes} />
       )}
 
-      <InsightsCard insights={personalization.insights} durationFactor={personalization.durationFactor} />
 
-      <PlanHistory
-        entries={historyPlans.map((plan) => ({
-          plan,
-          blocks: blocksByPlan.get(plan.id) ?? [],
-        }))}
-      />
-
-      <NewTaskForm goals={goalOptions ?? []} today={todayISODate} />
-
-      {tasksError && (
-        <p role="alert" className="mt-4 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          Could not load today&apos;s tasks: {tasksError.message}
-        </p>
-      )}
-
-      {!tasksError && totalToday === 0 && (
-        <div className="mt-6">
-          <EmptyState
-            title="Nothing scheduled for today"
-            description="Use Add a task above to add something due today."
-          />
+      <section aria-labelledby="tasks-title" className="mt-8">
+        <div className="flex items-baseline justify-between">
+          <h2 id="tasks-title" className="text-lg font-semibold text-slate-900">Tasks</h2>
+          {totalToday > 0 && <span className="text-sm text-slate-500">{completedToday.length} of {totalToday} done</span>}
         </div>
-      )}
-
-      {!tasksError && totalToday > 0 && (
-        <>
-          <div className="mt-6 card p-5">
-            <div className="flex items-center justify-between text-sm font-medium text-slate-700">
-              <span>
-                {completedToday.length} of {totalToday} done today
-              </span>
-              <span>{progressPercent}%</span>
-            </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-              <div
-                className="h-full rounded-full bg-emerald-500 transition-all"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-          </div>
-
-          {topPriorities.length > 0 && (
-            <div className="mt-8">
-              <h2 className="text-lg font-semibold text-slate-900">Top priorities</h2>
-              <p className="mt-1 text-sm text-slate-600">The highest-priority work due today or overdue.</p>
-              <div className="mt-4 space-y-3">
-                {topPriorities.map((task) => (
-                  <TaskRow key={task.id} task={task} activeSession={activeSessionByTaskId.get(task.id) ?? null} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {restOfToday.length > 0 && (
-            <div className="mt-8">
-              <h2 className="text-lg font-semibold text-slate-900">Also today</h2>
-              <div className="mt-4 space-y-3">
-                {restOfToday.map((task) => (
-                  <TaskRow key={task.id} task={task} activeSession={activeSessionByTaskId.get(task.id) ?? null} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {completedToday.length > 0 && (
-            <div className="mt-8">
-              <h2 className="text-lg font-semibold text-slate-900">Done today</h2>
-              <div className="mt-4 space-y-3">
-                {completedToday.map((task) => (
-                  <TaskRow key={task.id} task={task} activeSession={null} />
-                ))}
-              </div>
-            </div>
-          )}
-        </>
-      )}
+        <NewTaskForm goals={goalOptions ?? []} today={todayISODate} />
+        {tasksError ? (
+          <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">Could not load today&apos;s tasks. Refresh to try again.</p>
+        ) : openTasks.length > 0 ? (
+          <ul className="mt-3 divide-y divide-slate-100 card px-4">
+            {openTasks.map((task) => <TaskRow key={task.id} task={task} today={todayISODate} activeSession={activeSessionByTaskId.get(task.id) ?? null} />)}
+          </ul>
+        ) : (
+          <p className="mt-3 text-sm text-slate-500">{completedToday.length ? "All done for today." : "Nothing due today."}</p>
+        )}
+        {completedToday.length > 0 && (
+          <details className="mt-3">
+            <summary className="cursor-pointer text-sm font-medium text-slate-600">Done ({completedToday.length})</summary>
+            <ul className="mt-2 divide-y divide-slate-100 card px-4">
+              {completedToday.map((task) => <TaskRow key={task.id} task={task} today={todayISODate} activeSession={null} />)}
+            </ul>
+          </details>
+        )}
+      </section>
 
       {eveningLog ? (
         <EveningLogForm data={eveningLog} />
@@ -387,7 +288,6 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         </p>
       )}
       {feedbackCard && <DailyFeedbackCard data={feedbackCard} />}
-      <RecentReflections entries={recentJournalEntries ?? []} checkinsByDate={checkinsByDate} />
       </div>
 
       <aside aria-label="Month calendar" className="mt-8 self-start lg:sticky lg:top-6 lg:mt-0">

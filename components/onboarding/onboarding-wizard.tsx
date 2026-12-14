@@ -46,12 +46,13 @@ export function OnboardingWizard({ editing, initialName, initialYear, initialTim
   const [timeZone, setTimeZone] = useState(() => browserTimeZone(initialTimeZone));
   const [week, setWeek] = useState<WizardDay[]>(initialWeek);
   const [goals, setGoals] = useState<WizardGoal[]>([]);
+  const [practiseDSA, setPractiseDSA] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saving, startSaving] = useTransition();
   const zones = useMemo(() => timeZones(timeZone), [timeZone]);
 
   const input = (overrides: Partial<OnboardingInput> = {}): OnboardingInput =>
-    ({ displayName, collegeYear, timeZone, saveWeek: true, week, goals, ...overrides });
+    ({ displayName, collegeYear, timeZone, saveWeek: true, week, goals, ...(editing ? {} : { practiseDSA }), ...overrides });
   const check = (overrides: Partial<OnboardingInput>) => {
     const result = parseOnboarding(input(overrides), getTodayISODate(timeZone));
     return result.ok ? null : result.error;
@@ -248,6 +249,13 @@ export function OnboardingWizard({ editing, initialName, initialYear, initialTim
               ))}
               {!goals.length && <p className="text-sm text-slate-500">No goals yet. You can also skip this and add them later.</p>}
             </div>
+            {!editing && (
+              <label className="mt-5 flex items-center gap-3 rounded-xl border border-slate-200 p-3 text-sm">
+                <input type="checkbox" className="h-4 w-4" checked={practiseDSA} onChange={(event) => setPractiseDSA(event.target.checked)} />
+                <span><span className="font-semibold text-slate-900">I practise DSA</span>
+                  <span className="block text-slate-500">Adds a planner for coding problems. You can change this in Settings.</span></span>
+              </label>
+            )}
           </section>
         )}
 

@@ -33,10 +33,17 @@ function goalsTable() {
   return builder;
 }
 
+const profile = { dsaEnabled: true };
+function profilesTable() {
+  const builder = { select: () => builder, eq: () => builder,
+    maybeSingle: async () => ({ data: { dsa_enabled: profile.dsaEnabled }, error: null }) };
+  return builder;
+}
+
 vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({
     auth: { getUser: async () => ({ data: { user: { id: userId } } }) },
-    from: (name: string) => (name === "tasks" ? tasksTable() : goalsTable()),
+    from: (name: string) => (name === "tasks" ? tasksTable() : name === "profiles" ? profilesTable() : goalsTable()),
   }),
 }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => ({ value: "Asia/Kolkata" }) }) }));
@@ -67,6 +74,15 @@ describe("DSA session changes through /api/dsa", () => {
     state.updates = [];
     dsaRequest.mockReset();
     materializeDSATasks.mockReset();
+    profile.dsaEnabled = true;
+  });
+
+  it("refuses students who have not turned DSA practice on", async () => {
+    profile.dsaEnabled = false;
+    const result = await post("change_preview", { goal_id: goalId, session_id: sessionId, change: "cancel" });
+    expect(result.status).toBe(403);
+    expect(result.body.error).toContain("Turn on DSA practice");
+    expect(dsaRequest).not.toHaveBeenCalled();
   });
 
   it("previews a move through the service without touching Today", async () => {

@@ -4,24 +4,12 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  CalendarCheck, CalendarDays, CalendarRange, LogOut, Menu, NotebookPen, Settings, Sparkles, Target,
-  type LucideIcon,
+  CalendarCheck, LogOut, Menu,
 } from "lucide-react";
+import { navigationItems } from "@/lib/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { SIDEBAR_COLLAPSED_CLASS, SIDEBAR_STORAGE_KEY } from "@/lib/theme";
-
-// Phase 2 order (student-planner-plan.md, Step 11). Tasks, Projects, Milestones
-// and Analytics are no longer in the menu; their pages still open by address.
-const navigation: Array<{ href: string; label: string; icon: LucideIcon }> = [
-  { href: "/today", label: "Today", icon: CalendarCheck },
-  { href: "/week", label: "Week", icon: CalendarDays },
-  { href: "/month", label: "Month", icon: CalendarRange },
-  { href: "/goals", label: "Goals", icon: Target },
-  { href: "/ai", label: "AI", icon: Sparkles },
-  { href: "/review", label: "Review", icon: NotebookPen },
-  { href: "/settings", label: "Settings", icon: Settings },
-];
 
 function Brand() {
   return (
@@ -37,11 +25,11 @@ function Brand() {
   );
 }
 
-function Navigation({ onNavigate }: { onNavigate?: () => void }) {
+function Navigation({ showDSA, onNavigate }: { showDSA: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Main navigation" className="space-y-1">
-      {navigation.map(({ href, label, icon: Icon }) => {
+      {navigationItems(showDSA).map(({ href, label, icon: Icon }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);
         return (
           <Link key={href} href={href} onClick={onNavigate} aria-current={active ? "page" : undefined}
@@ -114,7 +102,7 @@ function setCollapsed(collapsed: boolean) {
   window.dispatchEvent(new Event(SIDEBAR_EVENT));
 }
 
-export function AppSidebar({ email }: { email: string }) {
+export function AppSidebar({ email, showDSA = false }: { email: string; showDSA?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const collapsed = useSyncExternalStore(subscribeSidebar, isCollapsed, () => false);
   useEffect(() => {
@@ -137,7 +125,7 @@ export function AppSidebar({ email }: { email: string }) {
           <Brand />
           <MenuButton label="Close menu" expanded={isOpen} controls="mobile-navigation" onClick={() => setIsOpen(false)} />
         </div>
-        <div className="mt-8"><Navigation onNavigate={() => setIsOpen(false)} /></div>
+        <div className="mt-8"><Navigation showDSA={showDSA} onNavigate={() => setIsOpen(false)} /></div>
         <Account email={email} />
       </aside>
 
@@ -148,7 +136,7 @@ export function AppSidebar({ email }: { email: string }) {
           <Brand />
           <MenuButton label="Hide menu" expanded={!collapsed} controls="desktop-navigation" onClick={() => setCollapsed(true)} />
         </div>
-        <div className="mt-8"><Navigation /></div>
+        <div className="mt-8"><Navigation showDSA={showDSA} /></div>
         <Account email={email} />
       </aside>
       <MenuButton label="Show menu" expanded={!collapsed} controls="desktop-navigation" onClick={() => setCollapsed(false)}

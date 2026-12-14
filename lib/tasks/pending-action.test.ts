@@ -39,13 +39,13 @@ describe("timerButtonLabel", () => {
 
   it("never shows the other action's pending text", () => {
     // The session can switch before pending clears; the label must still read right.
-    expect(timerButtonLabel(true, "starting")).toBe("Stop timer");
-    expect(timerButtonLabel(false, "stopping")).toBe("Start timer");
+    expect(timerButtonLabel(true, "starting")).toBe("Stop");
+    expect(timerButtonLabel(false, "stopping")).toBe("Start");
   });
 
   it("shows the action when nothing is pending", () => {
-    expect(timerButtonLabel(false, null)).toBe("Start timer");
-    expect(timerButtonLabel(true, null)).toBe("Stop timer");
+    expect(timerButtonLabel(false, null)).toBe("Start");
+    expect(timerButtonLabel(true, null)).toBe("Stop");
   });
 });
 

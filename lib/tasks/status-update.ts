@@ -26,7 +26,7 @@ export interface TaskStatusUpdate {
  *
  * Rules:
  * - status must be one of the known TaskStatus values.
- * - skipping or deferring requires a non-empty reason.
+ * - skipping or deferring may carry a reason; it is optional, so one tap is enough.
  * - any other transition clears status_reason, so a reopened or completed
  *   task never keeps showing a stale skip/defer explanation.
  * - actual_minutes, when present, must be a non-negative integer.
@@ -42,9 +42,6 @@ export function resolveTaskStatusUpdate(
   const typedStatus = status as TaskStatus;
 
   const trimmedReason = reason?.trim() || null;
-  if ((typedStatus === "skipped" || typedStatus === "deferred") && !trimmedReason) {
-    throw new Error("A reason is required to skip or defer a task.");
-  }
 
   const update: TaskStatusUpdate = {
     status: typedStatus,
