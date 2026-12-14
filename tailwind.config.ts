@@ -69,23 +69,20 @@ const themedColors = Object.fromEntries(THEMED.map((name) => [
   Object.fromEntries(SHADES.map((shade) => [shade, `rgb(var(--${name}-${shade}) / <alpha-value>)`])),
 ]));
 
-/**
- * Solo Leveling theme: the dark theme's rules with a near-black navy scale, a
- * deeper card surface, and "System window" blue in place of indigo (purple,
- * for the odd highlight, in place of violet). Glow effects are in globals.css.
- */
-const SOLO_NEUTRAL: Record<Shade, string> = {
-  50: "#05070f", 100: "#111a30", 200: "#16223d", 300: "#22335a", 400: "#4a5f8c", 500: "#7088b8",
-  600: "#9fb3d9", 700: "#c4d4f2", 800: "#d6e2f8", 900: "#e6eefc", 950: "#f3f7fe",
-};
-const SOLO_SURFACE = "#0a1020";
-const SOLO_HUES: Partial<Record<(typeof ACCENTS)[number], keyof typeof colors>> = { indigo: "blue", violet: "purple" };
+type Scale = Record<Shade, string>;
+/** An accent swapped for another Tailwind hue by name, or for a hand-made scale. */
+type Hues = Partial<Record<(typeof ACCENTS)[number], keyof typeof colors | Scale>>;
 
-/** CSS variables for a dark theme built on `neutral` and `surface`, with some accents swapped for other hues. */
-function darkVariables(neutral: Record<Shade, string>, surface: string, hues: Partial<Record<(typeof ACCENTS)[number], keyof typeof colors>> = {}) {
+function accentScale(name: (typeof ACCENTS)[number], hues: Hues): Scale {
+  const hue = hues[name] ?? name;
+  return typeof hue === "string" ? (colors[hue] as Scale) : hue;
+}
+
+/** CSS variables for a dark theme built on `neutral` and `surface`, with some accents swapped. */
+function darkVariables(neutral: Scale, surface: string, hues: Hues = {}) {
   const vars: Record<string, string> = { "--white": rgb(surface) };
   for (const name of THEMED) {
-    const source = name === "slate" ? null : (colors[hues[name] ?? name] as Record<Shade, string>);
+    const source = name === "slate" ? null : accentScale(name, hues);
     for (const shade of SHADES) {
       const tint = DARK_TINTS[shade];
       vars[`--${name}-${shade}`] = !source
@@ -98,15 +95,90 @@ function darkVariables(neutral: Record<Shade, string>, surface: string, hues: Pa
   return vars;
 }
 
-const themeVariables = plugin(({ addBase }) => {
-  const light: Record<string, string> = { "--white": "255 255 255" };
+/** CSS variables for a light theme: `neutral` for slate, `surface` for cards, accents used as they are. */
+function lightVariables(neutral: Scale, surface: string, hues: Hues = {}) {
+  const vars: Record<string, string> = { "--white": rgb(surface) };
   for (const name of THEMED) {
-    for (const shade of SHADES) light[`--${name}-${shade}`] = rgb(palette(name)[shade]);
+    const source = name === "slate" ? neutral : accentScale(name, hues);
+    for (const shade of SHADES) vars[`--${name}-${shade}`] = rgb(source[shade]);
   }
+  return vars;
+}
+
+/*
+ * Anime themes (lib/theme.ts). Each neutral scale follows DARK_NEUTRAL's roles
+ * (50 page, 100 hovers, 200-300 borders, 400-600 icons and muted text, 700-950
+ * text); light themes run the other way round, like Tailwind's slate. Indigo
+ * (buttons, links, selection) becomes each theme's accent, with its 600 shade
+ * dark enough for white text. The coloured sidebars of the light themes get a
+ * dark palette of their own. Glow and other effects are in globals.css.
+ */
+const SOLO_NEUTRAL: Scale = {
+  50: "#05070f", 100: "#111a30", 200: "#16223d", 300: "#22335a", 400: "#4a5f8c", 500: "#7088b8",
+  600: "#9fb3d9", 700: "#c4d4f2", 800: "#d6e2f8", 900: "#e6eefc", 950: "#f3f7fe",
+};
+const SOLO_SURFACE = "#0a1020";
+const SOLO_HUES: Hues = { indigo: "blue", violet: "purple" };
+
+/** Orange accent for Dragon Ball Z, Haikyuu!! and Naruto; 600 is the button shade. */
+const ORANGE: Scale = {
+  50: "#fff7ed", 100: "#ffedd5", 200: "#fed7aa", 300: "#fdba74", 400: "#fb923c", 500: "#f26b1d",
+  600: "#c2410c", 700: "#9a3412", 800: "#7c2d12", 900: "#5c210d", 950: "#431407",
+};
+
+const DRAGON_BALL_NEUTRAL: Scale = {
+  50: "#fff6e8", 100: "#fbe9cf", 200: "#f1d6b0", 300: "#e2bf8f", 400: "#b8976a", 500: "#7f6342",
+  600: "#5f4a33", 700: "#3f3550", 800: "#2c2a45", 900: "#1d2340", 950: "#121630",
+};
+/** Capsule-blue sidebar. */
+const DRAGON_BALL_SIDEBAR: Scale = {
+  50: "#183f86", 100: "#2a5cb3", 200: "#3566bd", 300: "#4a78c8", 400: "#a9bfe6", 500: "#c3d3ef",
+  600: "#dbe5f7", 700: "#eaf0fb", 800: "#f3f7fd", 900: "#ffffff", 950: "#ffffff",
+};
+
+const NARUTO_NEUTRAL: Scale = {
+  50: "#f4ecdc", 100: "#ecdfc4", 200: "#d9c9a8", 300: "#c9b58e", 400: "#a8977a", 500: "#6f5f45",
+  600: "#55493a", 700: "#3a3f52", 800: "#2a2f3d", 900: "#1c2740", 950: "#121a2e",
+};
+/** Headband-navy sidebar. */
+const NARUTO_SIDEBAR: Scale = {
+  50: "#16203a", 100: "#26324f", 200: "#2f3d5e", 300: "#3d4d72", 400: "#8d9bbd", 500: "#a9b5d0",
+  600: "#c9d3e8", 700: "#dfe5f2", 800: "#eef1f8", 900: "#ffffff", 950: "#ffffff",
+};
+
+const HAIKYUU_NEUTRAL: Scale = {
+  50: "#fbf7ef", 100: "#f0e8d8", 200: "#e6dcc8", 300: "#d8ccb4", 400: "#a39a88", 500: "#666666",
+  600: "#4d4d4d", 700: "#2e2e2e", 800: "#1f1f1f", 900: "#141414", 950: "#0a0a0a",
+};
+/** Jersey-black sidebar. */
+const HAIKYUU_SIDEBAR: Scale = {
+  50: "#0f0f0f", 100: "#1f1f1f", 200: "#2a2a2a", 300: "#3a3a3a", 400: "#8a8a8a", 500: "#a3a3a3",
+  600: "#c4c4c4", 700: "#e0e0e0", 800: "#eeeeee", 900: "#ffffff", 950: "#ffffff",
+};
+
+const DEMON_SLAYER_NEUTRAL: Scale = {
+  50: "#121615", 100: "#1c2321", 200: "#232b28", 300: "#2f3a35", 400: "#5b6a63", 500: "#84928b",
+  600: "#a9b5af", 700: "#c9d3ce", 800: "#dbe3df", 900: "#e6ece8", 950: "#f2f5f3",
+};
+const DEMON_SLAYER_SURFACE = "#171c1a";
+/** Haori green; its 300 is the light text shade on the dark surface. */
+const HAORI_GREEN: Scale = {
+  50: "#ecf7f1", 100: "#d2ecdf", 200: "#a6d9c0", 300: "#6fcf9f", 400: "#3fae7c", 500: "#23885f",
+  600: "#1c6b4f", 700: "#175a43", 800: "#134836", 900: "#0f392b", 950: "#08201a",
+};
+
+const themeVariables = plugin(({ addBase }) => {
   addBase({
-    ":root": light,
+    ":root": lightVariables(palette("slate"), "#ffffff"),
     ".dark": darkVariables(DARK_NEUTRAL, DARK_SURFACE),
     ".dark.solo-leveling": darkVariables(SOLO_NEUTRAL, SOLO_SURFACE, SOLO_HUES),
+    ".dark.demon-slayer": darkVariables(DEMON_SLAYER_NEUTRAL, DEMON_SLAYER_SURFACE, { indigo: HAORI_GREEN }),
+    ".dragon-ball": lightVariables(DRAGON_BALL_NEUTRAL, "#ffffff", { indigo: ORANGE }),
+    ".dragon-ball .theme-sidebar": darkVariables(DRAGON_BALL_SIDEBAR, "#1f4fa3", { indigo: ORANGE }),
+    ".naruto": lightVariables(NARUTO_NEUTRAL, "#fffaf0", { indigo: ORANGE }),
+    ".naruto .theme-sidebar": darkVariables(NARUTO_SIDEBAR, "#1c2740", { indigo: ORANGE }),
+    ".haikyuu": lightVariables(HAIKYUU_NEUTRAL, "#ffffff", { indigo: ORANGE }),
+    ".haikyuu .theme-sidebar": darkVariables(HAIKYUU_SIDEBAR, "#141414", { indigo: ORANGE }),
   });
 });
 

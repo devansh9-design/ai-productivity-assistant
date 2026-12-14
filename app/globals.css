@@ -87,10 +87,7 @@ button, input, select, textarea { font: inherit; }
  * Solo Leveling theme (lib/theme.ts): its colours come from tailwind.config.ts;
  * these add the "System window" look — glowing blue panel borders, a glowing
  * primary button and progress bar, and a faint blue/purple haze on the page.
- * Anything marked .solo-only shows in this theme alone.
  */
-.solo-only { display: none; }
-.solo-leveling .solo-only { display: revert; }
 .dark.solo-leveling body {
   background:
     radial-gradient(60rem 30rem at 85% -10%, rgb(59 130 246 / 0.10), transparent 70%),
@@ -124,7 +121,7 @@ button, input, select, textarea { font: inherit; }
 /* Solo Leveling level-up (components/level-up.tsx): the System window pops in,
    a ring bursts out, a light sweeps across, and the overlay fades away. */
 .level-up-overlay {
-  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; cursor: pointer;
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; cursor: pointer; overflow: hidden;
   background: rgb(2 4 10 / 0.6); animation: level-up-overlay 3.6s ease forwards;
 }
 .level-up-panel {
@@ -155,4 +152,131 @@ button, input, select, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .level-up-panel, .level-up-title { animation: none; }
   .level-up-panel::after, .level-up-ring { display: none; }
+}
+
+/*
+ * The other anime themes (lib/theme.ts). Colours come from tailwind.config.ts;
+ * these are the coloured sidebars of the light ones, each theme's progress
+ * panel on Today (components/theme-quest.tsx) and its day-complete moment
+ * (components/level-up.tsx).
+ */
+:is(.dragon-ball, .naruto, .haikyuu) .theme-sidebar { color-scheme: dark; border-color: transparent; }
+:is(.dragon-ball, .naruto, .haikyuu) .theme-sidebar .text-indigo-600 { color: rgb(var(--indigo-300)); }
+.theme-sidebar [aria-current="page"] svg { color: inherit; }
+.dragon-ball .theme-sidebar [aria-current="page"] { background-color: #f26b1d; color: #1d2340; }
+.naruto .theme-sidebar [aria-current="page"] { background-color: #f7931e; color: #1c2740; }
+.haikyuu .theme-sidebar [aria-current="page"] { background-color: #f47b20; color: #141414; }
+.haikyuu .btn-primary { background-color: #141414; color: #fff; }
+.haikyuu .btn-primary:hover { background-color: #2e2e2e; }
+.dark.demon-slayer .text-indigo-600 { color: #6fcf9f; }
+.dark.demon-slayer :focus-visible { outline-color: #6fcf9f; }
+/* Demon Slayer: a green-and-black checkered haori strip along the top of the window. */
+.demon-slayer body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 55; pointer-events: none;
+  background-image: repeating-conic-gradient(#1c6b4f 0 25%, #0b0d0c 0 50%); background-size: 12px 12px;
+}
+
+/* Dragon Ball Z: scouter and Dragon Balls. */
+.scouter { border-radius: 1rem; border: 1px solid #2f8f4e; background: #0f1a12; padding: 1rem; color: #4ade80; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.scouter-bar { height: 5px; background: #163322; }
+.scouter-bar > span { display: block; height: 100%; background: #4ade80; }
+.dragon-ball .quest-panel { border-top: 4px solid #f26b1d; }
+.dragon-ball-orb {
+  display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 9999px; font-size: 0.625rem;
+  background: #f9c80e; border: 1px solid #d98e04; color: #d62828;
+}
+.dragon-ball-orb-empty { background: transparent; border: 1px dashed #c9a46c; }
+
+/* Demon Slayer: the Nichirin blade fills with colour. */
+.blade-handle { width: 1.4rem; height: 0.9rem; border-radius: 2px; background: #3a2a1c; border: 1px solid #6b4a2b; }
+.blade-guard { width: 0.5rem; height: 1.4rem; margin: 0 2px; border-radius: 2px; background: #c9a646; }
+.blade { flex: 1; height: 0.65rem; background: #252d2a; clip-path: polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%); }
+.blade > span { display: block; height: 100%; background: linear-gradient(90deg, #3d8fd6, #7fc0f0); }
+
+/* Haikyuu!!: broadcast score bar and a court the ball moves across. */
+.score-bug { display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 0.375rem; border: 1px solid rgb(var(--slate-200)); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; }
+.score-bug > span { padding: 0.5rem 0.75rem; background: #fff; color: #141414; }
+.score-bug > .score-bug-dark { background: #141414; color: #fff; }
+.score-bug > .score-bug-orange { background: #f47b20; color: #141414; }
+.court { display: grid; grid-template-columns: repeat(3, 1fr); height: 6rem; overflow: hidden; border-radius: 0.375rem; background: #e9b97a; border: 3px solid #fff; outline: 1px solid rgb(var(--slate-300)); }
+.court-zone { display: grid; place-content: center; justify-items: center; gap: 0.25rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.15em; color: #5a3410; }
+.court-far { border-left: 6px solid #141414; }
+.court-reached { background: rgb(244 123 32 / 0.28); }
+.court-ball::before { content: ""; width: 1.1rem; height: 1.1rem; border-radius: 9999px; background: radial-gradient(circle at 35% 35%, #fff, #f6d860 55%, #2563eb); box-shadow: 0 2px 4px rgb(0 0 0 / 0.25); }
+
+/* Naruto: a mission scroll with wooden rods and a D-S rank. */
+.naruto .quest-panel { border-top: 6px solid #8b5a2b; border-bottom: 6px solid #8b5a2b; border-radius: 0.375rem; }
+.naruto .quest-bar > span { background: #f7931e; box-shadow: none; }
+.mission-rank { border-radius: 9999px; background: #1c2740; color: #f7931e; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; }
+
+/* Day complete: It's over 9000! */
+.over-9000-panel {
+  position: relative; overflow: hidden; min-width: 18rem; padding: 1.5rem 2.5rem; text-align: center; border-radius: 0.75rem;
+  background: #0f1a12; border: 2px solid #4ade80; box-shadow: 0 0 40px -8px #4ade80;
+  animation: level-up-pop 650ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.over-9000-title { margin-top: 0.25rem; font-size: 2.25rem; font-weight: 800; color: #f9c80e; text-shadow: 0 0 14px rgb(249 200 14 / 0.7); animation: over-9000-slam 500ms 1.1s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.over-9000-crack {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; animation: over-9000-crack 700ms 1.1s forwards;
+  background: linear-gradient(115deg, transparent 48.5%, rgb(255 255 255 / 0.85) 49%, transparent 49.8%),
+    linear-gradient(62deg, transparent 63%, rgb(255 255 255 / 0.6) 63.5%, transparent 64.2%),
+    linear-gradient(160deg, transparent 30%, rgb(255 255 255 / 0.5) 30.4%, transparent 31%);
+}
+@keyframes over-9000-slam { 0% { opacity: 0; transform: scale(2.2); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes over-9000-crack { 0% { opacity: 0; background-color: rgb(255 255 255 / 0.6); } 25% { opacity: 1; background-color: transparent; } 100% { opacity: 0.6; } }
+
+/* Day complete: The sun rises. */
+.level-up-demon-slayer::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, #c2410c 0%, #2a1a14 45%, transparent 80%);
+  transform: translateY(70%); animation: sunrise 2.4s 0.3s ease-out forwards;
+}
+.sunrise-panel { position: relative; padding: 1.5rem 2.5rem; text-align: center; }
+.sunrise-title { margin: 0.25rem 0; font-size: 2.25rem; font-weight: 800; letter-spacing: 0.15em; color: #fff4e6; text-shadow: 0 0 18px rgb(240 138 75 / 0.8); animation: level-up-pop 650ms 0.45s both; }
+.sunrise-slash {
+  position: absolute; left: -40%; right: -40%; top: 50%; height: 4px; transform-origin: left; opacity: 0;
+  background: linear-gradient(90deg, transparent, #7fc0f0, #3d8fd6 60%, #f08a4b 85%, transparent);
+  animation: sunrise-slash 800ms 0.1s ease-out;
+}
+@keyframes sunrise { to { transform: translateY(0); } }
+@keyframes sunrise-slash { 0% { opacity: 1; transform: rotate(-12deg) scaleX(0); } 60% { opacity: 1; transform: rotate(-12deg) scaleX(1); } 100% { opacity: 0; transform: rotate(-12deg) scaleX(1); } }
+
+/* Day complete: Match won. */
+.match-panel { position: relative; min-width: 16rem; padding-bottom: 1.25rem; text-align: center; border-radius: 0.75rem; background: #fbf7ef; animation: level-up-pop 600ms 0.6s both, match-shake 300ms 1.2s; }
+.match-final { border-radius: 0.75rem 0.75rem 0 0; background: #f47b20; color: #141414; padding: 0.4rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.25em; }
+.match-title { margin-top: 0.75rem; font-size: 2rem; font-weight: 800; letter-spacing: 0.15em; color: #141414; }
+.match-fly { display: inline-block; margin-top: 0.5rem; background: #141414; color: #fff; padding: 0.125rem 0.75rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.4em; animation: match-unfurl 450ms 1.3s both; }
+.match-ball {
+  position: absolute; left: 50%; top: 50%; width: 2rem; height: 2rem; margin: -1rem; border-radius: 9999px; opacity: 0;
+  background: radial-gradient(circle at 35% 35%, #fff, #f6d860 55%, #2563eb); animation: match-ball 900ms ease-in;
+}
+.confetti { position: absolute; top: 0; width: 0.5rem; height: 0.75rem; background: #f47b20; opacity: 0; animation: confetti 1.6s 1.2s ease-in both; }
+.confetti:nth-child(even) { background: #141414; }
+@keyframes match-ball { 0% { opacity: 1; transform: translate(-14rem, 4rem) scale(0.8); } 45% { opacity: 1; transform: translate(-4rem, -12rem) scale(1); } 100% { opacity: 1; transform: translate(2rem, 2rem) scale(1.3); } }
+@keyframes match-shake { 25% { transform: translateY(4px); } 50% { transform: translateY(-3px); } 75% { transform: translateY(2px); } }
+@keyframes match-unfurl { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes confetti { 0% { opacity: 1; transform: translateY(-4rem) rotate(0); } 100% { opacity: 0; transform: translateY(14rem) rotate(540deg); } }
+
+/* Day complete: Mission complete. */
+.mission-panel {
+  position: relative; padding: 1.25rem 2.5rem; text-align: center; border-radius: 0.5rem; background: #fffaf0;
+  border: 2px solid #1c2740; border-top: 8px solid #8b5a2b; border-bottom: 8px solid #8b5a2b;
+  animation: mission-open 600ms 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+.mission-title { margin: 0.25rem 0 0.5rem; font-size: 2rem; font-weight: 800; letter-spacing: 0.12em; color: #1c2740; }
+.smoke {
+  position: absolute; left: 50%; top: 50%; width: 10rem; height: 10rem; margin: -5rem; border-radius: 9999px; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.95), rgb(220 220 220 / 0.6) 50%, transparent 70%); animation: smoke 900ms ease-out;
+}
+.smoke-2 { margin-left: -9rem; animation-delay: 60ms; }
+.smoke-3 { margin-left: -1rem; margin-top: -6rem; animation-delay: 120ms; }
+.leaf { position: absolute; top: -2rem; width: 0.75rem; height: 0.5rem; border-radius: 0 100% 0 100%; background: #4d8b31; opacity: 0; animation: leaf 1.8s 0.4s ease-in both; }
+@keyframes mission-open { 0% { opacity: 0; transform: scaleY(0.05); } 100% { opacity: 1; transform: scaleY(1); } }
+@keyframes smoke { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(2.2); } }
+@keyframes leaf { 0% { opacity: 0; transform: translate(0, -2rem) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(3rem, 12rem) rotate(400deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .over-9000-panel, .over-9000-title, .sunrise-title, .match-panel, .match-fly, .mission-panel { animation: none; }
+  .level-up-demon-slayer::before { animation: none; transform: none; }
+  .over-9000-crack, .sunrise-slash, .match-ball, .confetti, .smoke, .leaf { display: none; }
 }

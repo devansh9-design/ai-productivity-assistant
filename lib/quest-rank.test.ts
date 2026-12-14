@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { questRank, shouldLevelUp } from "@/lib/quest-rank";
+import { dragonBalls, missionRank, powerLevel, questRank, shouldLevelUp, volleyStage } from "@/lib/quest-rank";
 
 describe("questRank", () => {
   it("has no rank when nothing is due", () => {
@@ -33,5 +33,45 @@ describe("shouldLevelUp", () => {
   it("plays once a day", () => {
     expect(shouldLevelUp(3, 3, "2026-12-14", "2026-12-14")).toBe(false);
     expect(shouldLevelUp(3, 3, "2026-12-15", "2026-12-14")).toBe(true);
+  });
+});
+
+describe("missionRank", () => {
+  it("goes from D to S as more of today is done", () => {
+    expect(missionRank(0, 0)).toBeNull();
+    expect(missionRank(0, 4)).toBe("D");
+    expect(missionRank(1, 4)).toBe("C");
+    expect(missionRank(2, 4)).toBe("B");
+    expect(missionRank(3, 4)).toBe("A");
+    expect(missionRank(4, 4)).toBe("S");
+  });
+});
+
+describe("powerLevel", () => {
+  it("passes 9000 only when every task is done", () => {
+    expect(powerLevel(0, 3)).toBe(0);
+    expect(powerLevel(2, 3)).toBe(6000);
+    expect(powerLevel(9, 10)).toBe(8100);
+    expect(powerLevel(3, 3)).toBe(9001);
+    expect(powerLevel(0, 0)).toBe(0);
+  });
+});
+
+describe("dragonBalls", () => {
+  it("gathers all seven only when the day is complete", () => {
+    expect(dragonBalls(2, 3)).toBe(4);
+    expect(dragonBalls(9, 10)).toBe(6);
+    expect(dragonBalls(3, 3)).toBe(7);
+    expect(dragonBalls(0, 0)).toBe(0);
+  });
+});
+
+describe("volleyStage", () => {
+  it("moves receive, set, spike through the day", () => {
+    expect(volleyStage(0, 3)).toBe("serve");
+    expect(volleyStage(1, 3)).toBe("receive");
+    expect(volleyStage(2, 3)).toBe("set");
+    expect(volleyStage(3, 3)).toBe("spike");
+    expect(volleyStage(0, 0)).toBe("serve");
   });
 });
