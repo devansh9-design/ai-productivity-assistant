@@ -67,3 +67,19 @@ export function volleyStage(done: number, total: number): VolleyStage {
   if (done * 3 >= total) return "receive";
   return "serve";
 }
+
+/** Demon Slayer Corps ranks, lowest first; Hashira is the top. */
+export const CORPS_RANKS = [
+  "Mizunoto", "Mizunoe", "Kanoto", "Kanoe", "Tsuchinoto", "Tsuchinoe", "Hinoto", "Hinoe", "Kinoto", "Kinoe", "Hashira",
+] as const;
+export const DAYS_PER_CORPS_RANK = 6;
+
+/**
+ * Demon Slayer theme: the Corps rank earned by the current day streak, one
+ * rank every 6 days, so Hashira takes a 60-day streak. `daysToNext` is null at Hashira.
+ */
+export function corpsRank(streak: number): { name: (typeof CORPS_RANKS)[number]; level: number; daysToNext: number | null } {
+  const level = Math.min(Math.floor(Math.max(streak, 0) / DAYS_PER_CORPS_RANK), CORPS_RANKS.length - 1);
+  const top = level === CORPS_RANKS.length - 1;
+  return { name: CORPS_RANKS[level], level, daysToNext: top ? null : (level + 1) * DAYS_PER_CORPS_RANK - Math.max(streak, 0) };
+}

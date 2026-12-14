@@ -145,6 +145,28 @@ function progress(id: string, title: string, linked: AnalyticsTask[]): ProgressI
   return { id, title, completed, total: countable.length, percent: countable.length ? Math.round((completed / countable.length) * 100) : null };
 }
 
+/** The local days on which at least one task was completed. */
+function completedDays(tasks: Array<Pick<AnalyticsTask, "status" | "completed_at">>, timeZone: string): Set<string> {
+  return new Set(tasks
+    .filter((task) => task.status === "completed" && task.completed_at)
+    .map((task) => getTodayISODate(timeZone, new Date(task.completed_at as string))));
+}
+
+function streakFrom(days: Set<string>, today: string): number {
+  let current = 0;
+  for (let day = days.has(today) ? today : addDaysToISODate(today, -1); days.has(day); day = addDaysToISODate(day, -1)) current += 1;
+  return current;
+}
+
+/**
+ * The current streak: consecutive days, up to today, with at least one
+ * completed task. Today only counts once something is done today, so the
+ * streak does not drop to zero every morning before the first task.
+ */
+export function currentStreak(tasks: Array<Pick<AnalyticsTask, "status" | "completed_at">>, today: string, timeZone: string): number {
+  return streakFrom(completedDays(tasks, timeZone), today);
+}
+
 /**
  * Pure analytics over one user's rows. All day boundaries are the user's
  * local days. Every time figure is built from one list of time entries, in
@@ -222,9 +244,8 @@ export function computeAnalytics(input: AnalyticsInput): AnalyticsResult {
     .filter((bar) => bar.value > 0);
 
   // Streaks of days with at least one completed task.
-  const completionDays = new Set(input.tasks.filter((task) => task.status === "completed" && task.completed_at).map((task) => localDate(task.completed_at as string)));
-  let current = 0;
-  for (let day = completionDays.has(today) ? today : addDaysToISODate(today, -1); completionDays.has(day); day = addDaysToISODate(day, -1)) current += 1;
+  const completionDays = completedDays(input.tasks, timeZone);
+  const current = streakFrom(completionDays, today);
   let longestInRange = 0;
   let run = 0;
   for (const day of range.days) {
