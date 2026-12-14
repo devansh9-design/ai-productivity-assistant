@@ -96,7 +96,7 @@ export function DSAManager({ goalId, today, deadline, level }: { goalId: string;
       if (choice === "auto") {
         const pick = await request("recommend", { focus, level, daily_minutes: daily, days });
         sheetId = pick.sheet_id;
-        intro = `We picked ${LIST_NAMES[sheetId]} because ${LIST_REASONS[sheetId]}. `;
+        intro = `We picked ${LIST_NAMES[sheetId]}: ${LIST_REASONS[sheetId]}. `;
       } else sheetId = choice;
       let selected: string[] | undefined;
       let leftOut = "";

@@ -21,7 +21,7 @@ export const LIST_NAMES: Record<SheetId, string> = {
 
 // Plain-language reasons for the automatic pick; the rules themselves live in the scheduler.
 export const LIST_REASONS: Record<SheetId, string> = {
-  "custom-leetcode-starter": "your time is short, so the plan sticks to core topics",
+  "custom-leetcode-starter": "your time is short, so it focuses on the most important topics",
   "striver-a2z": "it builds the basics step by step",
   "love-babbar-450": "it covers a broad range of common interview questions",
   "competitive-programming-roadmap": "it is a tiered roadmap made for competitive programming",
