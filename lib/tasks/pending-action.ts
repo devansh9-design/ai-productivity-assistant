@@ -24,8 +24,8 @@ export type TimerPending = "starting" | "stopping" | null;
 
 /** The timer button's label: each action shows its own pending text. */
 export function timerButtonLabel(running: boolean, pending: TimerPending): string {
-  if (running) return pending === "stopping" ? "Stopping…" : "Stop timer";
-  return pending === "starting" ? "Starting…" : "Start timer";
+  if (running) return pending === "stopping" ? "Stopping…" : "Stop";
+  return pending === "starting" ? "Starting…" : "Start";
 }
 
 /** A status the student just saved, remembered against the status the page showed then. */

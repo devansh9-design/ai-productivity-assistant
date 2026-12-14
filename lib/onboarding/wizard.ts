@@ -36,6 +36,8 @@ export interface OnboardingInput {
   saveWeek: boolean;
   week: WizardDay[];
   goals: WizardGoal[];
+  /** Turns on the DSA practice planner; left out when re-running onboarding. */
+  practiseDSA?: boolean;
 }
 
 export interface OnboardingPayload {

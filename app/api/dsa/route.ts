@@ -13,6 +13,9 @@ async function actor() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new DSAError("Sign in to use the DSA planner.", 401);
+  // DSA is opt-in: only students who turned it on in Settings reach the scheduler.
+  const { data: profile } = await supabase.from("profiles").select("dsa_enabled").eq("id", user.id).maybeSingle();
+  if (!profile?.dsa_enabled) throw new DSAError("Turn on DSA practice in Settings first.", 403);
   return { supabase, user };
 }
 function fail(error: unknown) {

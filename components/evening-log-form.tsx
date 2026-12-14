@@ -32,11 +32,11 @@ export function EveningLogForm({ data }: { data: EveningLogData }) {
   const suggestions = suggestedMetricValues(data.routineSources, outcomes);
 
   return (
-    <details className="mt-8 card p-5" open={!data.saved} suppressHydrationWarning>
+    // Closed until the student wants it, so it doesn't crowd the day.
+    <details className="mt-8 card p-5" suppressHydrationWarning>
       <summary className="cursor-pointer text-lg font-semibold text-slate-900">
-        Evening log {data.saved && <span className="ml-2 text-sm font-normal text-emerald-700">Saved for today ✓</span>}
+        Close the day {data.saved && <span className="ml-2 text-sm font-normal text-emerald-700">Done ✓</span>}
       </summary>
-      <p className="mt-2 text-sm text-slate-600">Close the day: mark each item, add today&apos;s numbers, and a note if you like.</p>
 
       <ActionForm action={saveEveningLog} resetOnSuccess={false} className="mt-4 space-y-6">
         <fieldset>
