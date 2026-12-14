@@ -125,3 +125,17 @@ export function wallsPassed(done: number, total: number): number {
   if (done >= total) return WALLS.length;
   return Math.min(WALLS.length - 1, Math.floor((WALLS.length * done) / total));
 }
+
+/** Hunter x Hunter theme: the four basics of Nen, in the order they're learned. */
+export const NEN_STAGES = ["Ten", "Zetsu", "Ren", "Hatsu"] as const;
+
+/**
+ * Hunter x Hunter theme: the Nen stage the day's aura has reached, from the
+ * share of today done. Ten to start, Zetsu from a third, Ren from two thirds,
+ * and Hatsu only when every task is done.
+ */
+export function nenStage(done: number, total: number): (typeof NEN_STAGES)[number] {
+  if (total > 0 && done >= total) return "Hatsu";
+  if (total <= 0) return "Ten";
+  return NEN_STAGES[Math.min(2, Math.floor((3 * done) / total))];
+}

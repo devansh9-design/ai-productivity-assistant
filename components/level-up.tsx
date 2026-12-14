@@ -117,6 +117,17 @@ function AttackOnTitan({ total }: { total: number }) {
   );
 }
 
+function HunterXHunter({ total }: { total: number }) {
+  return (
+    <div className="license-card">
+      <span aria-hidden="true" className="license-shine" />
+      <p className="text-[11px] tracking-[0.3em] text-[#e9cf7a]">HUNTER LICENSE</p>
+      <p className="license-title">EXAM PASSED</p>
+      <p className="text-xs text-[#a3a3a3]">All {total} {total === 1 ? "phase" : "phases"} cleared · Aura: Hatsu</p>
+    </div>
+  );
+}
+
 const ANNOUNCEMENTS: Record<AnimeThemeId, string> = {
   "solo-leveling": "Daily quest complete. Level up!",
   "dragon-ball": "All seven Dragon Balls gathered. It's over 9000!",
@@ -124,12 +135,13 @@ const ANNOUNCEMENTS: Record<AnimeThemeId, string> = {
   haikyuu: "Match won.",
   naruto: "Mission complete. S-rank.",
   "attack-on-titan": "All walls passed. Expedition complete.",
+  "hunter-x-hunter": "Hunter Exam passed. License earned.",
 };
 
 /**
  * Anime themes only: the theme's day-complete moment when the last of today's
  * tasks is done (Level up, It's over 9000, The sun rises, Match won, Mission
- * complete, Expedition complete). Plays once a day per browser, closes itself after a few seconds,
+ * complete, Expedition complete, Exam passed). Plays once a day per browser, closes itself after a few seconds,
  * and closes early on a click or Escape. In Light, Dark and System it renders
  * nothing and records nothing, so switching to an anime theme later still shows it.
  */
@@ -167,6 +179,7 @@ export function LevelUp({ done, total, today, streak }: { done: number; total: n
         {theme === "haikyuu" && <Haikyuu total={total} streak={streak} />}
         {theme === "naruto" && <Naruto />}
         {theme === "attack-on-titan" && <AttackOnTitan total={total} />}
+        {theme === "hunter-x-hunter" && <HunterXHunter total={total} />}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, missionRank, powerLevel, questRank, SET_POINTS, setScore, volleyStage, WALLS, wallsPassed } from "@/lib/quest-rank";
+import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, missionRank, powerLevel, questRank, SET_POINTS, setScore, volleyStage, WALLS, wallsPassed, NEN_STAGES, nenStage } from "@/lib/quest-rank";
 import { useAnimeTheme } from "@/components/theme-store";
 import type { AnimeThemeId } from "@/lib/theme";
 
@@ -34,6 +34,7 @@ const TASKS_LABEL: Partial<Record<AnimeThemeId, string>> = {
   haikyuu: "Rotation",
   naruto: "Missions",
   "attack-on-titan": "Expedition orders",
+  "hunter-x-hunter": "Exam phases",
 };
 
 /** The Tasks heading: "Tasks", or the anime theme's own word for them. */
@@ -200,6 +201,38 @@ function AttackOnTitan(progress: Progress) {
   );
 }
 
+/** Phase pips show up to this many tasks; past it the phase line says it all. */
+const MAX_PHASE_PIPS = 8;
+
+function HunterXHunter(progress: Progress) {
+  const stage = nenStage(progress.done, progress.total);
+  const passedAll = progress.done >= progress.total;
+  return (
+    <div className="quest-panel card mt-3 p-4">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[11px] font-semibold tracking-[0.2em] text-indigo-600">HUNTER EXAM</p>
+        <p className="text-xs text-slate-500">
+          {passedAll ? `All ${progress.total} phases passed` : `Phase ${progress.done + 1} of ${progress.total}`}
+        </p>
+      </div>
+      {progress.total <= MAX_PHASE_PIPS && (
+        <ol className="phase-pips mt-3" aria-hidden="true">
+          {Array.from({ length: progress.total }, (_, index) => (
+            <li key={index} className={index < progress.done ? "phase-pip phase-passed" : index === progress.done ? "phase-pip phase-current" : "phase-pip"} />
+          ))}
+        </ol>
+      )}
+      <div className="mt-3 flex items-baseline justify-between text-xs">
+        <span className="text-slate-500">Aura</span>
+        <span className="nen-stages">
+          {NEN_STAGES.map((name) => <span key={name} className={name === stage ? "nen-stage nen-current" : "nen-stage"}>{name}</span>)}
+        </span>
+      </div>
+      <Bar progress={progress} label="Aura" className="quest-bar aura-bar mt-1" />
+    </div>
+  );
+}
+
 const PANELS: Record<AnimeThemeId, (progress: Progress) => React.ReactNode> = {
   "solo-leveling": SoloLeveling,
   "dragon-ball": DragonBall,
@@ -207,6 +240,7 @@ const PANELS: Record<AnimeThemeId, (progress: Progress) => React.ReactNode> = {
   haikyuu: Haikyuu,
   naruto: Naruto,
   "attack-on-titan": AttackOnTitan,
+  "hunter-x-hunter": HunterXHunter,
 };
 
 /** Today's progress in the active anime theme's style; nothing in Light, Dark or System, or when nothing is due. */

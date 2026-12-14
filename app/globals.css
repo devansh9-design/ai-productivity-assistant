@@ -160,8 +160,8 @@ button, input, select, textarea { font: inherit; }
  * panel on Today (components/theme-quest.tsx) and its day-complete moment
  * (components/level-up.tsx).
  */
-:is(.dragon-ball, .naruto, .haikyuu) .theme-sidebar { color-scheme: dark; border-color: transparent; }
-:is(.dragon-ball, .naruto, .haikyuu) .theme-sidebar .text-indigo-600 { color: rgb(var(--indigo-300)); }
+:is(.dragon-ball, .naruto, .haikyuu, .hunter-x-hunter) .theme-sidebar { color-scheme: dark; border-color: transparent; }
+:is(.dragon-ball, .naruto, .haikyuu, .hunter-x-hunter) .theme-sidebar .text-indigo-600 { color: rgb(var(--indigo-300)); }
 .theme-sidebar [aria-current="page"] svg { color: inherit; }
 .dragon-ball .theme-sidebar [aria-current="page"] { background-color: #f26b1d; color: #1d2340; }
 .naruto .theme-sidebar [aria-current="page"] { background-color: #f7931e; color: #1c2740; }
@@ -318,4 +318,38 @@ button, input, select, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .expedition-panel { animation: none; }
   .expedition-gate, .dust { display: none; }
+}
+
+/*
+ * Hunter x Hunter: fresh light green with a black sidebar. Today is a Hunter
+ * Exam (a pip per phase, the aura climbing Ten, Zetsu, Ren, Hatsu), and the
+ * day ends with a black-and-gold Hunter license flipping in.
+ */
+.hunter-x-hunter .theme-sidebar [aria-current="page"] { background-color: #3fbf6a; color: #0f0f0f; }
+.hunter-x-hunter .quest-panel { border-top: 4px solid #1e7a3c; }
+.phase-pips { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.phase-pip { flex: 1; height: 0.5rem; border-radius: 9999px; background: rgb(var(--slate-200)); }
+.phase-passed { background: #1e7a3c; }
+.phase-current { background: transparent; border: 2px solid #1e7a3c; }
+.nen-stages { display: inline-flex; gap: 0.5rem; }
+.nen-stage { color: rgb(var(--slate-500)); }
+.nen-current { font-weight: 700; color: #1e7a3c; }
+.aura-bar > span { background: linear-gradient(90deg, #3fbf6a, #1e7a3c); }
+
+.license-card {
+  position: relative; overflow: hidden; min-width: 20rem; padding: 1.5rem 2.5rem; text-align: center;
+  border-radius: 0.75rem; background: #141414; border: 2px solid #d4af37; box-shadow: 0 0 0 1px #000, 0 12px 40px rgb(0 0 0 / 0.45);
+  animation: license-flip 800ms cubic-bezier(0.2, 1, 0.4, 1) both;
+}
+.license-title { margin: 0.25rem 0; font-size: 1.875rem; font-weight: 800; letter-spacing: 0.15em; color: #d4af37; }
+.license-shine {
+  position: absolute; inset: -50% auto -50% -40%; width: 30%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(233 207 122 / 0.45), transparent); transform: rotate(20deg);
+  animation: license-shine 1.2s 0.8s ease-in-out both;
+}
+@keyframes license-flip { 0% { opacity: 0; transform: perspective(800px) rotateY(-90deg); } 100% { opacity: 1; transform: perspective(800px) rotateY(0); } }
+@keyframes license-shine { 0% { left: -40%; } 100% { left: 120%; } }
+@media (prefers-reduced-motion: reduce) {
+  .license-card { animation: none; }
+  .license-shine { display: none; }
 }

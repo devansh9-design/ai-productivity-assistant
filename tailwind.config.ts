@@ -178,6 +178,16 @@ const BRICK: Scale = {
   600: "#8c3b2b", 700: "#732f22", 800: "#5c261c", 900: "#451c15", 950: "#2b110c",
 };
 
+const HUNTER_NEUTRAL: Scale = {
+  50: "#eef5ea", 100: "#e2ecdc", 200: "#d2dfcb", 300: "#bccdb3", 400: "#8a9a83", 500: "#5c6b57",
+  600: "#46533f", 700: "#2c3529", 800: "#1f261c", 900: "#141a12", 950: "#0b0f0a",
+};
+/** Gon green; 600 is the button shade. */
+const GON_GREEN: Scale = {
+  50: "#ecf8f0", 100: "#d2f0dc", 200: "#a6e0b9", 300: "#6fcb8f", 400: "#3fbf6a", 500: "#2a9a50",
+  600: "#1e7a3c", 700: "#186331", 800: "#144f28", 900: "#0f3b1e", 950: "#082312",
+};
+
 const themeVariables = plugin(({ addBase }) => {
   addBase({
     ":root": lightVariables(palette("slate"), "#ffffff"),
@@ -190,6 +200,8 @@ const themeVariables = plugin(({ addBase }) => {
     ".naruto": lightVariables(NARUTO_NEUTRAL, "#fffaf0", { indigo: ORANGE }),
     ".naruto .theme-sidebar": darkVariables(NARUTO_SIDEBAR, "#1c2740", { indigo: ORANGE }),
     ".haikyuu": lightVariables(HAIKYUU_NEUTRAL, "#ffffff", { indigo: ORANGE }),
+    ".hunter-x-hunter": lightVariables(HUNTER_NEUTRAL, "#ffffff", { indigo: GON_GREEN }),
+    ".hunter-x-hunter .theme-sidebar": darkVariables(HAIKYUU_SIDEBAR, "#141414", { indigo: GON_GREEN }),
     ".haikyuu .theme-sidebar": darkVariables(HAIKYUU_SIDEBAR, "#141414", { indigo: ORANGE }),
   });
 });
