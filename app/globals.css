@@ -353,3 +353,33 @@ button, input, select, textarea { font: inherit; }
   .license-card { animation: none; }
   .license-shine { display: none; }
 }
+
+/*
+ * Death Note: black notebook, red ink, serif type and square corners. Today's
+ * tasks are entries under a "How to use it" rule, finished ones struck through
+ * in red ink, and the day ends with the last line struck and "Just as planned."
+ */
+.death-note :is(.card, .input, .btn-primary, .btn-secondary) { border-radius: 0; }
+.dark.death-note .text-indigo-600 { color: #e86a70; }
+.dark.death-note :focus-visible { outline-color: #e86a70; }
+.death-note .theme-sidebar [aria-current="page"] { background-color: transparent; color: #ebe7e0; border-left: 3px solid #b3121b; border-radius: 0; }
+.death-note :is(h1, h2, .notebook-title, .notebook-rule, .planned-title, .planned-line) { font-family: Georgia, "Times New Roman", serif; }
+.death-note .line-through { text-decoration-color: #d93b43; text-decoration-thickness: 2px; }
+.notebook { background-image: repeating-linear-gradient(transparent 0 27px, rgb(var(--slate-200)) 27px 28px); }
+.notebook-title { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #e86a70; }
+.notebook-rule { font-size: 0.875rem; font-style: italic; color: rgb(var(--slate-700)); }
+.death-note .quest-bar > span { background: #b3121b; box-shadow: none; }
+
+.planned-page {
+  min-width: 20rem; padding: 1.75rem 2.5rem; text-align: center; background: #0b0b0b; border: 1px solid #333333;
+  animation: planned-open 500ms ease-out both;
+}
+.planned-line { position: relative; display: inline-block; font-size: 0.875rem; color: #b3ada3; }
+.planned-strike { position: absolute; left: -4%; top: 52%; height: 2px; width: 108%; background: #d93b43; transform-origin: left; animation: planned-strike 600ms 0.5s ease-in both; }
+.planned-title { margin-top: 0.75rem; font-size: 2rem; font-style: italic; color: #ebe7e0; animation: planned-ink 900ms 1.1s ease-out both; }
+@keyframes planned-open { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes planned-strike { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes planned-ink { 0% { opacity: 0; letter-spacing: 0.2em; } 100% { opacity: 1; letter-spacing: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .planned-page, .planned-strike, .planned-title { animation: none; }
+}

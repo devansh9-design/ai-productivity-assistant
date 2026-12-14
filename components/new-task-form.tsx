@@ -1,6 +1,7 @@
 import { createTask } from "@/lib/tasks/actions";
 import { ActionForm } from "@/components/action-form";
 import { ActionSubmitButton } from "@/components/action-submit-button";
+import { AddTaskLabel } from "@/components/theme-quest";
 
 /**
  * Adding a task takes only a title; it is due today. Goal, estimate, priority,
@@ -12,7 +13,7 @@ export function NewTaskForm({ goals, today }: { goals: Array<{ id: string; title
       <div className="flex gap-2">
         <label htmlFor="new-task-title" className="sr-only">New task</label>
         <input id="new-task-title" name="title" required maxLength={200} className="input" placeholder="Add a task…" />
-        <ActionSubmitButton pendingLabel="Adding…" className="btn-primary shrink-0">Add</ActionSubmitButton>
+        <ActionSubmitButton pendingLabel="Adding…" className="btn-primary shrink-0"><AddTaskLabel /></ActionSubmitButton>
       </div>
       <details className="mt-2" id="add-task">
         <summary className="cursor-pointer text-sm text-slate-500">Details</summary>
