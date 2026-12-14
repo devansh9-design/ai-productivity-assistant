@@ -23,7 +23,8 @@ import { TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
 import { getCompletedToday, getTodayTasks, getTopPriorities } from "@/lib/tasks/filters";
 import { LevelUp } from "@/components/level-up";
 import { currentStreak } from "@/lib/analytics/metrics";
-import { TasksLabel, ThemeQuest } from "@/components/theme-quest";
+import { SetScore, TasksLabel, ThemeQuest, type LiveTask } from "@/components/theme-quest";
+import { focusMinutesByTask } from "@/lib/tasks/focus";
 import { DEFAULT_TIMEZONE } from "@/lib/tasks/timezone";
 import { generateDraftPlan } from "@/lib/plans/actions";
 import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
@@ -37,7 +38,7 @@ import type { Checkin, DailyPlan, FixedCommitment, PlanBlock, PlanUnscheduledTas
 import { errorFields, log } from "@/lib/log";
 import { materializeRoutineTasks } from "@/lib/routines/materialize";
 
-function TaskRow({ task, activeSession, today }: { task: Task; activeSession: TaskSession | null; today: string }) {
+function TaskRow({ task, activeSession, today, focusMinutes }: { task: Task; activeSession: TaskSession | null; today: string; focusMinutes: number }) {
   const done = task.status === "completed";
   const meta = taskMeta(task, today);
   return (
@@ -49,6 +50,7 @@ function TaskRow({ task, activeSession, today }: { task: Task; activeSession: Ta
           <p className={`font-medium ${done ? "text-slate-400 line-through" : "text-slate-900"}`}>{task.title}</p>
           {meta && <p className="text-xs text-slate-500">{meta}</p>}
         </div>
+        <SetScore done={done} minutes={focusMinutes} estimate={task.estimated_minutes} startedAt={activeSession?.started_at ?? null} />
         {!done && <TaskTimer taskId={task.id} activeSession={activeSession} />}
         <TaskMenu task={task} />
       </li>
@@ -185,6 +187,19 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
 
   const activeSessionByTaskId = new Map((activeSessions ?? []).map((session) => [session.task_id, session]));
 
+  // Focus time already logged on the tasks shown, for the Haikyuu!! theme's set
+  // scores and live points. Without it those simply don't show.
+  const shownTasks = [...openTasks, ...completedToday];
+  const { data: finishedSessions, error: finishedSessionsError } = shownTasks.length
+    ? await supabase.from("task_sessions").select("id,task_id,started_at,ended_at,minutes").in("task_id", shownTasks.map((task) => task.id)).not("ended_at", "is", null)
+    : { data: [], error: null };
+  if (finishedSessionsError) log("warn", "today.focus_sessions_failed", errorFields(finishedSessionsError));
+  const focusByTask = focusMinutesByTask(shownTasks, finishedSessions ?? []);
+  const liveTask = openTasks.find((task) => activeSessionByTaskId.has(task.id));
+  const live: LiveTask | null = liveTask
+    ? { title: liveTask.title, estimate: liveTask.estimated_minutes, minutes: focusByTask.get(liveTask.id) ?? 0, startedAt: (activeSessionByTaskId.get(liveTask.id) as TaskSession).started_at }
+    : null;
+
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     timeZone,
     weekday: "long",
@@ -267,13 +282,13 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         </div>
         <LevelUp done={completedToday.length} total={totalToday} today={todayISODate} streak={streak} />
         {/* Anime themes only: today's progress in the theme's style. */}
-        <ThemeQuest done={completedToday.length} total={totalToday} streak={streak} />
+        <ThemeQuest done={completedToday.length} total={totalToday} streak={streak} live={live} />
         <NewTaskForm goals={goalOptions ?? []} today={todayISODate} />
         {tasksError ? (
           <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700">Could not load today&apos;s tasks. Refresh to try again.</p>
         ) : openTasks.length > 0 ? (
           <ul className="mt-3 divide-y divide-slate-100 card px-4">
-            {openTasks.map((task) => <TaskRow key={task.id} task={task} today={todayISODate} activeSession={activeSessionByTaskId.get(task.id) ?? null} />)}
+            {openTasks.map((task) => <TaskRow key={task.id} task={task} today={todayISODate} activeSession={activeSessionByTaskId.get(task.id) ?? null} focusMinutes={focusByTask.get(task.id) ?? 0} />)}
           </ul>
         ) : (
           <p className="mt-3 text-sm text-slate-500">{completedToday.length ? "All done for today." : "Nothing due today."}</p>
@@ -282,7 +297,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           <details className="mt-3">
             <summary className="cursor-pointer text-sm font-medium text-slate-600">Done ({completedToday.length})</summary>
             <ul className="mt-2 divide-y divide-slate-100 card px-4">
-              {completedToday.map((task) => <TaskRow key={task.id} task={task} today={todayISODate} activeSession={null} />)}
+              {completedToday.map((task) => <TaskRow key={task.id} task={task} today={todayISODate} activeSession={null} focusMinutes={focusByTask.get(task.id) ?? 0} />)}
             </ul>
           </details>
         )}

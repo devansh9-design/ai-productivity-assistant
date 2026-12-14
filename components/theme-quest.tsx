@@ -1,11 +1,31 @@
 "use client";
 
-import { CORPS_RANKS, corpsRank, dragonBalls, missionRank, powerLevel, questRank, volleyStage } from "@/lib/quest-rank";
+import { useEffect, useState } from "react";
+import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, missionRank, powerLevel, questRank, SET_POINTS, setScore, volleyStage } from "@/lib/quest-rank";
 import { useAnimeTheme } from "@/components/theme-store";
 import type { AnimeThemeId } from "@/lib/theme";
 
-/** `streak`: consecutive days with a completed task (lib/analytics/metrics.ts). */
-type Progress = { done: number; total: number; streak: number };
+/** The task whose timer is running: its title, estimate, minutes logged before this session, and when this session started. */
+export type LiveTask = { title: string; estimate: number | null; minutes: number; startedAt: string };
+
+/**
+ * `streak`: consecutive days with a completed task (lib/analytics/metrics.ts).
+ * `live`: the task being timed right now, if any.
+ */
+type Progress = { done: number; total: number; streak: number; live?: LiveTask | null };
+
+/** Minutes logged plus the running session's elapsed time, re-read every 30 seconds. */
+function useLiveMinutes(minutes: number, startedAt: string | null): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!startedAt) return;
+    setNow(Date.now());
+    const interval = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(interval);
+  }, [startedAt]);
+  if (!startedAt) return minutes;
+  return minutes + Math.max(0, Math.floor((now - new Date(startedAt).getTime()) / 60_000));
+}
 
 /** What the Tasks heading reads in each anime theme. */
 const TASKS_LABEL: Partial<Record<AnimeThemeId, string>> = {
@@ -103,6 +123,25 @@ const VOLLEY_STEPS = [
   { stage: "spike", label: "SPIKE" },
 ] as const;
 
+function LivePoints({ live, set }: { live: LiveTask; set: number }) {
+  const minutes = useLiveMinutes(live.minutes, live.startedAt);
+  const points = focusPoints(minutes, live.estimate);
+  return (
+    <div>
+      <div className="flex justify-between gap-3 text-xs text-slate-500">
+        <span className="truncate">Set {set} points · {live.title}</span>
+        <span className="shrink-0 font-mono text-slate-900">{points} – {SET_POINTS}</span>
+      </div>
+      <div className="quest-bar mt-1" role="progressbar" aria-label={`Set ${set} points`} aria-valuemin={0} aria-valuemax={SET_POINTS} aria-valuenow={points}>
+        <span style={{ width: `${(points / SET_POINTS) * 100}%` }} />
+      </div>
+      <p className="mt-1 text-[11px] text-slate-500">
+        Points come from focus time: {minutes} {live.estimate ? `of ${live.estimate} min` : "min, one a minute"} · set point holds at {SET_POINTS - 1} until you tick it off
+      </p>
+    </div>
+  );
+}
+
 function Haikyuu(progress: Progress) {
   const stage = volleyStage(progress.done, progress.total);
   const reached = VOLLEY_STEPS.findIndex((step) => step.stage === stage);
@@ -123,6 +162,7 @@ function Haikyuu(progress: Progress) {
           </div>
         ))}
       </div>
+      {progress.live && progress.done < progress.total && <LivePoints live={progress.live} set={current} />}
     </div>
   );
 }
@@ -148,8 +188,29 @@ const PANELS: Record<AnimeThemeId, (progress: Progress) => React.ReactNode> = {
 };
 
 /** Today's progress in the active anime theme's style; nothing in Light, Dark or System, or when nothing is due. */
-export function ThemeQuest({ done, total, streak }: Progress) {
+export function ThemeQuest({ done, total, streak, live = null }: Progress) {
   const theme = useAnimeTheme();
   if (!theme || total <= 0) return null;
-  return PANELS[theme]({ done, total, streak });
+  return PANELS[theme]({ done, total, streak, live });
+}
+
+/**
+ * Haikyuu!! theme only, on a task row: a finished task's set score (25-18 and
+ * the like, from its time against its estimate), or, while its timer runs, the
+ * live points of the set being played. Nothing in other themes.
+ */
+export function SetScore({ done, minutes, estimate, startedAt }: { done: boolean; minutes: number; estimate: number | null; startedAt: string | null }) {
+  const theme = useAnimeTheme();
+  const live = useLiveMinutes(minutes, done ? null : startedAt);
+  if (theme !== "haikyuu") return null;
+  if (done) {
+    const score = setScore(minutes, estimate);
+    return (
+      <span className="set-score" title={score ? "Set score: the other side's points come from the time taken against the estimate" : undefined}>
+        {score ? `${score.us} – ${score.them}` : "Set won"}
+      </span>
+    );
+  }
+  if (!startedAt) return null;
+  return <span className="set-score set-score-live">{focusPoints(live, estimate)} – serving</span>;
 }
