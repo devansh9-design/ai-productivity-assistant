@@ -20,7 +20,7 @@ export function WeekPrioritiesCard({ priorities }: { priorities: PlannedTask[] }
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-xs text-slate-500">Generated plans this week rank these first among otherwise similar work.</p>
+
     </section>
   );
 }

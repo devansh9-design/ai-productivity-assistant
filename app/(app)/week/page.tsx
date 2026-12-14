@@ -166,9 +166,8 @@ export default async function WeekPage({ searchParams }: { searchParams: Promise
   const navClass = "inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50";
   return (
     <section aria-labelledby="page-title" className="mx-auto max-w-5xl">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">{week === current ? "This week" : "Past week"}</p>
-      <h1 id="page-title" className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Week of {formatDay(week)}</h1>
-      <p className="mt-2 text-slate-600">{formatDay(week)} to {formatDay(weekEnd(week))}: whether each goal is on track, day by day.</p>
+      <h1 id="page-title" className="text-3xl font-bold tracking-tight text-slate-900">{week === current ? "This week" : `Week of ${formatDay(week)}`}</h1>
+      <p className="mt-1 text-sm text-slate-500">{formatDay(week)} to {formatDay(weekEnd(week))}</p>
 
       <nav aria-label="Weeks" className="mt-4 flex flex-wrap gap-2">
         {canGoBack && <Link href={`/week?week=${previous}`} className={navClass}><ChevronLeft aria-hidden="true" className="h-4 w-4" />Previous week</Link>}

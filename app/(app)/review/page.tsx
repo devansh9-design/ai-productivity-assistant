@@ -53,9 +53,7 @@ export default async function WeeklyReviewPage({ searchParams }: { searchParams:
 
   const header = (
     <>
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Look back, then plan ahead</p>
-      <h1 id="page-title" className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Weekly review</h1>
-      <p className="mt-2 max-w-2xl text-slate-600">Weeks run Monday to Sunday in your timezone ({timeZone}).</p>
+      <h1 id="page-title" className="text-3xl font-bold tracking-tight text-slate-900">Review</h1>
     </>
   );
 

@@ -140,9 +140,8 @@ export function DSAManager({ goalId, today, deadline, level }: { goalId: string;
 
   if (configured === false) return <p role="status" className="card mt-6 p-6">The DSA service has not been connected yet. Your goals and daily planner still work.</p>;
   return <div className="mt-6 space-y-6">
-    <p role="status" aria-live="polite" className="text-sm text-indigo-800">{notice || (configured === null ? "Loading DSA history…" : "DSA history is ready.")}</p>
-    {progress && <div className="card p-4"><strong>{progress.unique_solved} unique problems solved</strong> · {progress.independently_solved} independently · {progress.attempt_count} attempts across your DSA goals.
-      <p className="mt-1 text-sm text-slate-600">Task completion and study sessions do not add to these counts. Hints and editorials are recorded separately.</p></div>}
+    <p role="status" aria-live="polite" className="text-sm text-indigo-800">{notice || (configured === null ? "Loading…" : "")}</p>
+    {progress && progress.attempt_count > 0 && <p className="text-sm text-slate-600"><strong className="text-slate-900">{progress.unique_solved} solved</strong> · {progress.independently_solved} without help · {progress.attempt_count} attempts</p>}
     <form onSubmit={preview} className="card space-y-5 p-5">
       <div>
         <h2 className="text-xl font-semibold">Build your study plan</h2>
@@ -205,14 +204,26 @@ export function DSAManager({ goalId, today, deadline, level }: { goalId: string;
         const result = await request("confirm", { goal_id: goalId, proposal_id: proposal.proposal_id }); setProposal(result); await refresh(); setNotice("Study plan confirmed. Today's work is available in Today. Generate your daily plan there to place it around other commitments.");
       })}>{proposal.confirmed ? "Confirmed" : "Confirm this study scope"}</button>
     </section>}
-    <section className="card space-y-3 p-5" aria-labelledby="dsa-upcoming"><h2 id="dsa-upcoming" className="text-xl font-semibold">Change confirmed sessions</h2>
-      <p className="text-sm text-slate-600">Cancel or move one confirmed session at a time. You see the change before it is saved. Sessions with a recorded attempt keep their history and cannot be changed, and calendar events are never edited.</p>
-      {!upcoming.length ? <p>No confirmed sessions from today onward for this goal.</p> : <ul className="max-h-80 divide-y overflow-auto">{upcoming.map(s => <li key={s.session_id} className="flex flex-wrap items-center gap-2 py-2 text-sm">
+    <section className="card space-y-3 p-5"><h2 className="text-xl font-semibold">Log today&apos;s practice</h2>
+      {!sessions.length ? <p className="text-sm text-slate-600">Nothing planned for today.</p> : <form onSubmit={logAttempt} className="space-y-3">
+        <label className="block">Session<select name="session" className="input mt-1" required>{sessions.map(s => <option key={s.session_id} value={s.session_id}>{s.title} ({s.kind})</option>)}</select></label>
+        <div className="grid gap-3 sm:grid-cols-2"><label>Outcome<select name="outcome" className="input mt-1"><option value="solved">Solved</option><option value="failed">Attempted, not solved</option><option value="skipped">Skipped</option></select></label>
+          <label>Actual minutes<input name="minutes" className="input mt-1" type="number" min="0" max="1440" defaultValue="25" required /></label></div>
+        <div className="flex gap-4"><label><input type="checkbox" name="hint" /> Used hints</label><label><input type="checkbox" name="editorial" /> Read the editorial</label></div>
+        <button className="btn-primary" disabled={busy}>Save attempt</button>
+        <button type="button" className="ml-3 btn-secondary" disabled={busy} onClick={() => { attemptId.current = null; attemptPayload.current = null; setNotice("Ready for a separate new attempt."); }}>Start a separate attempt</button>
+      </form>}
+      <button type="button" disabled={busy || !configured} className="text-sm text-slate-500 underline hover:text-slate-900" onClick={() => run(async () => { await request("sync", {}); await refresh(); setNotice("Today's confirmed sessions have been synced to Today."); })}>Add confirmed sessions to Today</button>
+    </section>
+    {/* Rarely needed, so folded away; it opens itself while a change is being previewed. */}
+    {upcoming.length > 0 && <details className="card space-y-3 p-5" open={!!change}><summary id="dsa-upcoming" className="cursor-pointer text-lg font-semibold">Move or cancel a session</summary>
+      <p className="text-sm text-slate-600">You see the change before it is saved. Sessions you already logged can&apos;t be changed.</p>
+      <ul className="max-h-80 divide-y overflow-auto">{upcoming.map(s => <li key={s.session_id} className="flex flex-wrap items-center gap-2 py-2 text-sm">
         <span className="min-w-40 flex-1">{s.date} · {s.title} ({s.kind}, {s.estimated_minutes} min)</span>
         <input aria-label={`New date for ${s.title}`} type="date" min={today} className="input w-auto" id={`move-${s.session_id}`} />
         <button type="button" className="btn-secondary" disabled={busy} onClick={() => previewChange(s, "move", (document.getElementById(`move-${s.session_id}`) as HTMLInputElement | null)?.value)}>Preview move</button>
         <button type="button" className="btn-secondary" disabled={busy} onClick={() => previewChange(s, "cancel")}>Preview cancel</button>
-      </li>)}</ul>}
+      </li>)}</ul>
       {change && <div role="region" aria-label="Session change preview" className="rounded border border-indigo-200 bg-indigo-50 p-3 text-sm">
         <p>{change.action === "cancel"
           ? `Cancel ${change.session.title} on ${change.session.date}. It may be proposed again the next time you replan.`
@@ -226,17 +237,6 @@ export function DSAManager({ goalId, today, deadline, level }: { goalId: string;
           <button type="button" className="btn-secondary" disabled={busy} onClick={() => { setChange(null); setNotice("Change discarded. Nothing was saved."); }}>{change.confirmed ? "Close" : "Discard"}</button>
         </div>
       </div>}
-    </section>
-    <section className="card space-y-3 p-5"><h2 className="text-xl font-semibold">Today’s practice and attempts</h2>
-      {!sessions.length ? <p>No confirmed study sessions for this goal today.</p> : <form onSubmit={logAttempt} className="space-y-3">
-        <label className="block">Session<select name="session" className="input mt-1" required>{sessions.map(s => <option key={s.session_id} value={s.session_id}>{s.title} ({s.kind})</option>)}</select></label>
-        <div className="grid gap-3 sm:grid-cols-2"><label>Outcome<select name="outcome" className="input mt-1"><option value="solved">Solved</option><option value="failed">Attempted, not solved</option><option value="skipped">Skipped</option></select></label>
-          <label>Actual minutes<input name="minutes" className="input mt-1" type="number" min="0" max="1440" defaultValue="25" required /></label></div>
-        <div className="flex gap-4"><label><input type="checkbox" name="hint" /> Used hints</label><label><input type="checkbox" name="editorial" /> Read the editorial</label></div>
-        <button className="btn-primary" disabled={busy}>Save attempt / retry save</button>
-        <button type="button" className="ml-3 btn-secondary" disabled={busy} onClick={() => { attemptId.current = null; attemptPayload.current = null; setNotice("Ready for a separate new attempt."); }}>Start a separate attempt</button>
-      </form>}
-      <button type="button" disabled={busy || !configured} className="btn-secondary" onClick={() => run(async () => { await request("sync", {}); await refresh(); setNotice("Today's confirmed sessions have been synced to Today."); })}>Sync confirmed work to Today</button>
-    </section>
+    </details>}
   </div>;
 }
