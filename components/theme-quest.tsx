@@ -35,6 +35,7 @@ const TASKS_LABEL: Partial<Record<AnimeThemeId, string>> = {
   naruto: "Missions",
   "attack-on-titan": "Expedition orders",
   "hunter-x-hunter": "Exam phases",
+  "death-note": "Entries",
 };
 
 /** The Tasks heading: "Tasks", or the anime theme's own word for them. */
@@ -233,6 +234,19 @@ function HunterXHunter(progress: Progress) {
   );
 }
 
+function DeathNote(progress: Progress) {
+  return (
+    <div className="quest-panel card notebook mt-3 p-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="notebook-title">How to use it</p>
+        <p className="text-xs text-slate-500">{progress.done} of {progress.total} {progress.total === 1 ? "entry" : "entries"} struck</p>
+      </div>
+      <p className="notebook-rule mt-2">I. A task written in this notebook will be done today.</p>
+      <Bar progress={progress} label="Entries struck" className="quest-bar mt-3" />
+    </div>
+  );
+}
+
 const PANELS: Record<AnimeThemeId, (progress: Progress) => React.ReactNode> = {
   "solo-leveling": SoloLeveling,
   "dragon-ball": DragonBall,
@@ -241,6 +255,7 @@ const PANELS: Record<AnimeThemeId, (progress: Progress) => React.ReactNode> = {
   naruto: Naruto,
   "attack-on-titan": AttackOnTitan,
   "hunter-x-hunter": HunterXHunter,
+  "death-note": DeathNote,
 };
 
 /** Today's progress in the active anime theme's style; nothing in Light, Dark or System, or when nothing is due. */
@@ -269,4 +284,9 @@ export function SetScore({ done, minutes, estimate, startedAt }: { done: boolean
   }
   if (!startedAt) return null;
   return <span className="set-score set-score-live">{focusPoints(live, estimate)} – serving</span>;
+}
+
+/** The add-task button's label: "Write" in the Death Note theme, else "Add". */
+export function AddTaskLabel() {
+  return useAnimeTheme() === "death-note" ? "Write" : "Add";
 }

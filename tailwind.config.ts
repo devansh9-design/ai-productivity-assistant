@@ -188,6 +188,17 @@ const GON_GREEN: Scale = {
   600: "#1e7a3c", 700: "#186331", 800: "#144f28", 900: "#0f3b1e", 950: "#082312",
 };
 
+const DEATH_NOTE_NEUTRAL: Scale = {
+  50: "#0b0b0b", 100: "#1c1c1c", 200: "#262626", 300: "#333333", 400: "#5c5a56", 500: "#9a958c",
+  600: "#b3ada3", 700: "#cfc9bf", 800: "#ddd8cf", 900: "#ebe7e0", 950: "#f5f2ec",
+};
+const DEATH_NOTE_SURFACE = "#141414";
+/** Red ink; 600 is the button shade, 300 the text shade on black. */
+const INK_RED: Scale = {
+  50: "#fdeced", 100: "#f9d0d2", 200: "#f2a1a5", 300: "#e86a70", 400: "#d93b43", 500: "#c41f28",
+  600: "#b3121b", 700: "#940f17", 800: "#750c12", 900: "#57090e", 950: "#33050a",
+};
+
 const themeVariables = plugin(({ addBase }) => {
   addBase({
     ":root": lightVariables(palette("slate"), "#ffffff"),
@@ -195,6 +206,7 @@ const themeVariables = plugin(({ addBase }) => {
     ".dark.solo-leveling": darkVariables(SOLO_NEUTRAL, SOLO_SURFACE, SOLO_HUES),
     ".dark.demon-slayer": darkVariables(DEMON_SLAYER_NEUTRAL, DEMON_SLAYER_SURFACE, { indigo: HAORI_GREEN }),
     ".dark.attack-on-titan": darkVariables(TITAN_NEUTRAL, TITAN_SURFACE, { indigo: BRICK }),
+    ".dark.death-note": darkVariables(DEATH_NOTE_NEUTRAL, DEATH_NOTE_SURFACE, { indigo: INK_RED }),
     ".dragon-ball": lightVariables(DRAGON_BALL_NEUTRAL, "#ffffff", { indigo: ORANGE }),
     ".dragon-ball .theme-sidebar": darkVariables(DRAGON_BALL_SIDEBAR, "#1f4fa3", { indigo: ORANGE }),
     ".naruto": lightVariables(NARUTO_NEUTRAL, "#fffaf0", { indigo: ORANGE }),
