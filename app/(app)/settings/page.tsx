@@ -59,18 +59,16 @@ export default async function SettingsPage({
 
   return (
     <section aria-labelledby="page-title" className="mx-auto max-w-4xl">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Schedule preferences</p>
-      <h1 id="page-title" className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Settings</h1>
-      <p className="mt-2 max-w-2xl text-slate-600">Set recurring availability and protected time. The daily scheduler only places tasks inside working windows.</p>
+      <h1 id="page-title" className="text-3xl font-bold tracking-tight text-slate-900">Settings</h1>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 card p-5">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">Profile and weekly timetable</h2>
-          <p className="mt-1 text-sm text-slate-600">Your name, year, timezone, classes and study times, the same steps as when you signed up.</p>
+          <h2 className="text-lg font-semibold text-slate-900">Profile and week</h2>
+          <p className="mt-1 text-sm text-slate-600">Name, timezone, classes and study times.</p>
         </div>
         <Link href="/onboarding?edit=1" className="btn-secondary">Edit profile and week</Link>
       </div>
 
-      <ActionForm action={setDSAEnabled} resetOnSuccess={false} className="mt-6 flex flex-wrap items-center justify-between gap-3 card p-5">
+      <ActionForm action={setDSAEnabled} resetOnSuccess={false} className="mt-4 flex flex-wrap items-center justify-between gap-3 card p-5">
         <label className="flex items-center gap-3">
           <input type="checkbox" name="enabled" defaultChecked={dsa.enabled} className="h-5 w-5" />
           <span>
@@ -81,9 +79,27 @@ export default async function SettingsPage({
         <ActionSubmitButton pendingLabel="Saving…" className="btn-secondary">Save</ActionSubmitButton>
       </ActionForm>
 
-      <ActionForm action={createAvailabilityRule} className="mt-8 card p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Recurring schedule rule</h2>
-        <p className="mt-1 text-sm text-slate-600">Use working windows for capacity, high-focus windows for demanding tasks, and the other types to reserve recurring time.</p>
+      <CalendarStatusCard connected={googleConnected} status={calendarStatus} timeZone={timeZone}
+        oauthResult={googleStatus} oauthError={googleError} connectAction={connectGoogleCalendar} />
+
+
+      <div className="mt-4 card p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Your data</h2>
+        <p className="mt-1 text-sm text-slate-600">Download everything you&apos;ve saved as one file.</p>
+        <a href="/api/export" download
+          className="mt-4 inline-block btn-secondary">
+          Download my data
+        </a>
+        <p className="mt-3 text-sm text-slate-600">
+          How your data is used: <Link href="/privacy" className="font-medium text-indigo-700 hover:text-indigo-900">privacy</Link>.
+        </p>
+      </div>
+
+      {/* Rarely needed: the timetable in "Edit profile and week" covers most students. */}
+      <details className="mt-8">
+        <summary className="cursor-pointer text-sm font-semibold text-slate-700">Advanced</summary>
+      <ActionForm action={createAvailabilityRule} className="mt-4 card p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Add a weekly time block</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="text-sm font-medium text-slate-800">Day
             <select name="weekday" defaultValue="1" className="input mt-1">
@@ -102,7 +118,7 @@ export default async function SettingsPage({
       </ActionForm>
 
       <div className="mt-4 card p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Current recurring rules</h2>
+        <h2 className="text-lg font-semibold text-slate-900">Weekly time blocks</h2>
         {rulesError && <p role="alert" className="mt-3 text-sm text-rose-700">Could not load schedule rules: {rulesError.message}</p>}
         {!rulesError && (rules ?? []).length === 0 && <p className="mt-3 text-sm text-slate-600">No working availability yet. Add working hours before generating a plan.</p>}
         <div className="mt-3 space-y-2">
@@ -110,9 +126,8 @@ export default async function SettingsPage({
         </div>
       </div>
 
-      <ActionForm action={savePlanningPreferences} resetOnSuccess={false} className="mt-8 card p-6">
+      <ActionForm action={savePlanningPreferences} resetOnSuccess={false} className="mt-4 card p-6">
         <h2 className="text-lg font-semibold text-slate-900">Planning preferences</h2>
-        <p className="mt-1 text-sm text-slate-600">These apply the next time you generate or replan today&apos;s schedule.</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium text-slate-800">Buffer (% of free working time)
             <input name="buffer_percent" type="number" min={0} max={50} step={1} required defaultValue={preferences.bufferPercent} className="input mt-1" />
@@ -135,9 +150,8 @@ export default async function SettingsPage({
         <ActionSubmitButton pendingLabel="Saving..." className="mt-4 btn-primary">Save preferences</ActionSubmitButton>
       </ActionForm>
 
-      <ActionForm action={createFixedCommitment} className="mt-8 card p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Fixed commitment</h2>
-        <p className="mt-1 text-sm text-slate-600">Commitments are immutable to the scheduler and always block task placement.</p>
+      <ActionForm action={createFixedCommitment} className="mt-4 card p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Add a one-off event</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="text-sm font-medium text-slate-800 lg:col-span-2">Title<input name="title" required maxLength={200} className="input mt-1" /></label>
           <label className="text-sm font-medium text-slate-800">Date<input name="commitment_date" type="date" required className="input mt-1" /></label>
@@ -149,36 +163,21 @@ export default async function SettingsPage({
       </ActionForm>
 
       <div className="mt-4 card p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Fixed commitments</h2>
+        <h2 className="text-lg font-semibold text-slate-900">One-off events</h2>
         {commitmentsError && <p role="alert" className="mt-3 text-sm text-rose-700">Could not load commitments: {commitmentsError.message}</p>}
-        {!commitmentsError && (commitments ?? []).length === 0 && <p className="mt-3 text-sm text-slate-600">No fixed commitments saved.</p>}
+        {!commitmentsError && (commitments ?? []).length === 0 && <p className="mt-3 text-sm text-slate-600">None yet.</p>}
         <div className="mt-3 space-y-2">
           {(commitments ?? []).map((commitment) => <div key={commitment.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700"><span>{commitment.commitment_date} · {shortTime(commitment.start_time)} to {shortTime(commitment.end_time)} · {commitment.title}</span><form action={deleteFixedCommitment}><input type="hidden" name="id" value={commitment.id} /><button className="font-medium text-rose-700 hover:text-rose-800">Remove</button></form></div>)}
         </div>
       </div>
 
-      <CalendarStatusCard connected={googleConnected} status={calendarStatus} timeZone={timeZone}
-        oauthResult={googleStatus} oauthError={googleError} connectAction={connectGoogleCalendar} />
-
-      <div className="mt-8 card p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Your data</h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Download everything you&apos;ve saved (goals, tasks, plans, check-ins, reviews and AI history) as one JSON file. Google sign-in tokens are never included.
-        </p>
-        <a href="/api/export" download
-          className="mt-4 inline-block btn-secondary">
-          Download my data
-        </a>
-        <p className="mt-3 text-sm text-slate-600">
-          How your data is used: <Link href="/privacy" className="font-medium text-indigo-700 hover:text-indigo-900">privacy</Link>.
-        </p>
-      </div>
+      </details>
 
       {user?.email && (
         <div className="mt-8 card border-rose-200 p-6">
           <h2 className="text-lg font-semibold text-slate-900">Delete account</h2>
           <p className="mt-1 text-sm text-slate-600">
-            This permanently deletes your account and everything in it: goals, plans, logs, reviews and AI history. Google Calendar is disconnected, but events already in your calendar stay there. It can&apos;t be undone, so download your data above first if you want a copy.
+            Permanently deletes your account and everything in it. Events already in your Google Calendar stay there. This can&apos;t be undone.
           </p>
           <DeleteAccountForm email={user.email} />
         </div>

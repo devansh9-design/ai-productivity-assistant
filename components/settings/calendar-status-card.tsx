@@ -44,7 +44,7 @@ export function CalendarStatusCard({ connected, status, timeZone, oauthResult, o
     : badge.label;
 
   return (
-    <div className="mt-8 card p-6">
+    <div className="mt-4 card p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-slate-900">Google Calendar</h2>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ${badge.className}`}>
@@ -53,7 +53,7 @@ export function CalendarStatusCard({ connected, status, timeZone, oauthResult, o
         </span>
       </div>
       <p className="mt-1 text-sm text-slate-600">
-        When calendar planning is enabled, the app checks your Google Calendar events to avoid scheduling work during meetings. When publishing is enabled, confirmed plans are added to your separate AI Planner calendar.
+        Plans avoid your calendar events, and can be added to a separate calendar.
       </p>
 
       {!connected && (
@@ -116,14 +116,12 @@ export function CalendarStatusCard({ connected, status, timeZone, oauthResult, o
             <input name="planning_enabled" type="checkbox" defaultChecked={status.planningEnabled} className="mt-0.5" />
             <span>
               Use calendar events when planning
-              <span className="block text-xs text-slate-500">When off, plans are made without reading Google Calendar and say that meetings are not included.</span>
             </span>
           </label>
           <label className="mt-3 flex items-start gap-2 text-sm text-slate-800">
             <input name="publishing_enabled" type="checkbox" defaultChecked={status.publishingEnabled} className="mt-0.5" />
             <span>
               Publish confirmed plans to my calendar
-              <span className="block text-xs text-slate-500">When off, Confirm plan saves the plan without creating or changing any Google Calendar events.</span>
             </span>
           </label>
           <ActionSubmitButton pendingLabel="Saving..." className="mt-4 btn-secondary">
