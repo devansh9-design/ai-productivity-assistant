@@ -286,3 +286,7 @@ button, input, select, textarea { font: inherit; }
 .corps-ladder > span { flex: 1; height: 4px; background: rgb(var(--slate-300)); }
 .corps-ladder > .corps-earned { background: #6fcf9f; }
 .corps-ladder > .corps-hashira { background: #f08a4b; }
+
+/* Haikyuu!!: a task row's set score, or live points while its timer runs. */
+.set-score { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; font-weight: 600; color: #b3530f; }
+.set-score-live { color: rgb(var(--slate-900)); }

@@ -83,3 +83,31 @@ export function corpsRank(streak: number): { name: (typeof CORPS_RANKS)[number];
   const top = level === CORPS_RANKS.length - 1;
   return { name: CORPS_RANKS[level], level, daysToNext: top ? null : (level + 1) * DAYS_PER_CORPS_RANK - Math.max(streak, 0) };
 }
+
+/** Points needed to take a set. */
+export const SET_POINTS = 25;
+
+/**
+ * Haikyuu!! theme: live points in the set a task is being played as. One
+ * point per 1/25 of its estimate (one point a minute when it has none), held
+ * at set point (24) until the task is ticked off.
+ */
+export function focusPoints(minutes: number, estimate: number | null): number {
+  const perPoint = estimate && estimate > 0 ? estimate / SET_POINTS : 1;
+  return Math.min(SET_POINTS - 1, Math.max(0, Math.floor(minutes / perPoint)));
+}
+
+/**
+ * Haikyuu!! theme: the score of a finished task's set, always a win. The other
+ * side's points come from the time it took against its estimate: done in no
+ * time is 25-0 and right on the estimate is 25-23; going over takes the set to
+ * deuce, two points more for each fifth over, up to 35-33. Null without an
+ * estimate or any logged time, when there is nothing to score it by.
+ */
+export function setScore(minutes: number, estimate: number | null): { us: number; them: number } | null {
+  if (!estimate || estimate <= 0 || minutes <= 0) return null;
+  const ratio = minutes / estimate;
+  if (ratio <= 1) return { us: SET_POINTS, them: Math.round((SET_POINTS - 2) * ratio) };
+  const deuces = Math.min(Math.ceil((ratio - 1) * 5), 5);
+  return { us: SET_POINTS + 2 * deuces, them: SET_POINTS - 2 + 2 * deuces };
+}

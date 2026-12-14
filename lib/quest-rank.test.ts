@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CORPS_RANKS, corpsRank, dragonBalls, missionRank, powerLevel, questRank, shouldLevelUp, volleyStage } from "@/lib/quest-rank";
+import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, setScore, missionRank, powerLevel, questRank, shouldLevelUp, volleyStage } from "@/lib/quest-rank";
 
 describe("questRank", () => {
   it("has no rank when nothing is due", () => {
@@ -88,5 +88,37 @@ describe("corpsRank", () => {
   it("reaches Hashira at a 60-day streak and stays there", () => {
     expect(corpsRank(60)).toEqual({ name: "Hashira", level: CORPS_RANKS.length - 1, daysToNext: null });
     expect(corpsRank(400).name).toBe("Hashira");
+  });
+});
+
+describe("focusPoints", () => {
+  it("scores one point per 1/25 of the estimate, held at set point", () => {
+    expect(focusPoints(0, 90)).toBe(0);
+    expect(focusPoints(40, 90)).toBe(11);
+    expect(focusPoints(89, 90)).toBe(24);
+    expect(focusPoints(200, 90)).toBe(24);
+  });
+
+  it("scores a point a minute without an estimate", () => {
+    expect(focusPoints(7, null)).toBe(7);
+    expect(focusPoints(60, 0)).toBe(24);
+  });
+});
+
+describe("setScore", () => {
+  it("wins wider the faster a task beats its estimate", () => {
+    expect(setScore(30, 60)).toEqual({ us: 25, them: 12 });
+    expect(setScore(60, 60)).toEqual({ us: 25, them: 23 });
+  });
+
+  it("goes to deuce when a task runs over, capped at 35-33", () => {
+    expect(setScore(66, 60)).toEqual({ us: 27, them: 25 });
+    expect(setScore(90, 60)).toEqual({ us: 31, them: 29 });
+    expect(setScore(600, 60)).toEqual({ us: 35, them: 33 });
+  });
+
+  it("has no score without an estimate or logged time", () => {
+    expect(setScore(30, null)).toBeNull();
+    expect(setScore(0, 60)).toBeNull();
   });
 });
