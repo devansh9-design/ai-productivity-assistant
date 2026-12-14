@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { LEVEL_UP_STORAGE_KEY, shouldLevelUp } from "@/lib/quest-rank";
-import { SOLO_THEME_CLASS } from "@/lib/theme";
+import { useAnimeTheme } from "@/components/theme-store";
+import type { AnimeThemeId } from "@/lib/theme";
 
 const SHOW_MS = 3600;
 
@@ -22,21 +23,111 @@ function saveLastPlayed(day: string) {
   }
 }
 
+/** Counts up to `target` over about a second (at once when motion is reduced). */
+function useCountUp(target: number) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min((now - start) / 1100, 1);
+      setValue(Math.round(target * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return value;
+}
+
+function SoloLeveling() {
+  return (
+    <div className="level-up-panel">
+      <span aria-hidden="true" className="level-up-ring" />
+      <p className="quest-tag">[ NOTIFICATION ]</p>
+      <p className="mt-2 text-sm text-slate-600">Daily quest complete</p>
+      <p className="level-up-title">LEVEL UP!</p>
+      <p className="quest-rank inline-block">Rank S</p>
+    </div>
+  );
+}
+
+function DragonBall() {
+  const power = useCountUp(9001);
+  return (
+    <div className="over-9000-panel">
+      <span aria-hidden="true" className="over-9000-crack" />
+      <p className="text-[11px] tracking-[0.2em] text-[#86c79c]">ALL 7 DRAGON BALLS GATHERED</p>
+      <p className="mt-1 font-mono text-lg text-[#4ade80]">POWER LEVEL {power.toLocaleString("en-US")}</p>
+      <p className="over-9000-title">IT&apos;S OVER 9000!</p>
+    </div>
+  );
+}
+
+function DemonSlayer({ total }: { total: number }) {
+  return (
+    <div className="sunrise-panel">
+      <span aria-hidden="true" className="sunrise-slash" />
+      <p className="text-[11px] tracking-[0.25em] text-[#6fcf9f]">EVERY FORM COMPLETE</p>
+      <p className="sunrise-title">THE SUN RISES</p>
+      <p className="text-xs text-[#f6c89f]">Total concentration held · {total} {total === 1 ? "form" : "forms"}</p>
+    </div>
+  );
+}
+
+function Haikyuu({ total }: { total: number }) {
+  return (
+    <div className="match-panel">
+      <span aria-hidden="true" className="match-ball" />
+      {Array.from({ length: 12 }, (_, index) => <span key={index} aria-hidden="true" className="confetti" style={{ left: `${(index * 8.3) % 100}%`, animationDelay: `${(index % 4) * 120}ms` }} />)}
+      <p className="match-final">FINAL · {total} – 0</p>
+      <p className="match-title">MATCH WON</p>
+      <p className="match-fly">FLY</p>
+    </div>
+  );
+}
+
+function Naruto() {
+  return (
+    <div className="mission-panel">
+      <span aria-hidden="true" className="smoke smoke-1" /><span aria-hidden="true" className="smoke smoke-2" /><span aria-hidden="true" className="smoke smoke-3" />
+      {Array.from({ length: 8 }, (_, index) => <span key={index} aria-hidden="true" className="leaf" style={{ left: `${10 + index * 11}%`, animationDelay: `${index * 90}ms` }} />)}
+      <p className="text-[11px] font-semibold tracking-[0.25em] text-[#c2410c]">ALL TASKS CLEARED</p>
+      <p className="mission-title">MISSION COMPLETE</p>
+      <p className="mission-rank inline-block">S-rank</p>
+    </div>
+  );
+}
+
+const ANNOUNCEMENTS: Record<AnimeThemeId, string> = {
+  "solo-leveling": "Daily quest complete. Level up!",
+  "dragon-ball": "All seven Dragon Balls gathered. It's over 9000!",
+  "demon-slayer": "Every form complete. The sun rises.",
+  haikyuu: "Match won.",
+  naruto: "Mission complete. S-rank.",
+};
+
 /**
- * Solo Leveling theme only: a "Level up" System notification when the last of
- * today's tasks is done. Plays once a day per browser, closes itself after a
- * few seconds, and closes early on a click or Escape. In the other themes it
- * renders nothing and records nothing, so switching to Solo later still shows it.
+ * Anime themes only: the theme's day-complete moment when the last of today's
+ * tasks is done (Level up, It's over 9000, The sun rises, Match won, Mission
+ * complete). Plays once a day per browser, closes itself after a few seconds,
+ * and closes early on a click or Escape. In Light, Dark and System it renders
+ * nothing and records nothing, so switching to an anime theme later still shows it.
  */
 export function LevelUp({ done, total, today }: { done: number; total: number; today: string }) {
+  const theme = useAnimeTheme();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!document.documentElement.classList.contains(SOLO_THEME_CLASS)) return;
+    if (!theme) return;
     if (!shouldLevelUp(done, total, today, readLastPlayed())) return;
     saveLastPlayed(today);
     setOpen(true);
-  }, [done, total, today]);
+  }, [theme, done, total, today]);
 
   useEffect(() => {
     if (!open) return;
@@ -50,15 +141,16 @@ export function LevelUp({ done, total, today }: { done: number; total: number; t
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!open || !theme) return null;
   return (
-    <div className="level-up-overlay" onClick={() => setOpen(false)}>
-      <div role="status" aria-live="polite" className="level-up-panel">
-        <span aria-hidden="true" className="level-up-ring" />
-        <p className="quest-tag">[ NOTIFICATION ]</p>
-        <p className="mt-2 text-sm text-slate-600">Daily quest complete</p>
-        <p className="level-up-title">LEVEL UP!</p>
-        <p className="quest-rank inline-block">Rank S</p>
+    <div className={`level-up-overlay level-up-${theme}`} onClick={() => setOpen(false)}>
+      <p className="sr-only" role="status" aria-live="polite">{ANNOUNCEMENTS[theme]}</p>
+      <div aria-hidden="true">
+        {theme === "solo-leveling" && <SoloLeveling />}
+        {theme === "dragon-ball" && <DragonBall />}
+        {theme === "demon-slayer" && <DemonSlayer total={total} />}
+        {theme === "haikyuu" && <Haikyuu total={total} />}
+        {theme === "naruto" && <Naruto />}
       </div>
     </div>
   );

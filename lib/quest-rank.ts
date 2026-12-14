@@ -25,3 +25,45 @@ export const LEVEL_UP_STORAGE_KEY = "quest-level-up";
 export function shouldLevelUp(done: number, total: number, today: string, lastPlayed: string | null): boolean {
   return total > 0 && done >= total && lastPlayed !== today;
 }
+
+export type MissionRank = "D" | "C" | "B" | "A" | "S";
+
+/** Naruto theme: today's mission rank, D (under a quarter done) up to S (all done). Null when nothing is due. */
+export function missionRank(done: number, total: number): MissionRank | null {
+  if (total <= 0) return null;
+  const share = Math.min(done, total) / total;
+  if (share >= 1) return "S";
+  if (share >= 0.75) return "A";
+  if (share >= 0.5) return "B";
+  if (share >= 0.25) return "C";
+  return "D";
+}
+
+/**
+ * Dragon Ball Z theme: the scouter's power level. It climbs in hundreds with
+ * the share done and passes 9,000 only on the last task, so "it's over 9000"
+ * always lands when the day is complete.
+ */
+export function powerLevel(done: number, total: number): number {
+  if (total <= 0) return 0;
+  if (done >= total) return 9001;
+  return Math.round((9000 * done) / total / 100) * 100;
+}
+
+/** Dragon Ball Z theme: how many of the 7 Dragon Balls are gathered; all 7 only when the day is complete. */
+export function dragonBalls(done: number, total: number): number {
+  if (total <= 0) return 0;
+  if (done >= total) return 7;
+  return Math.floor((7 * done) / total);
+}
+
+export type VolleyStage = "serve" | "receive" | "set" | "spike";
+
+/** Haikyuu!! theme: where the ball is, from the share done: receive at a third, set at two thirds, spike when complete. */
+export function volleyStage(done: number, total: number): VolleyStage {
+  if (total <= 0) return "serve";
+  if (done >= total) return "spike";
+  if (done * 3 >= total * 2) return "set";
+  if (done * 3 >= total) return "receive";
+  return "serve";
+}

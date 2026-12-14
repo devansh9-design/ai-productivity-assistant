@@ -120,7 +120,7 @@ export function AppSidebar({ email, showDSA = false }: { email: string; showDSA?
       </header>
       {isOpen && <div className="fixed inset-0 z-40 bg-slate-950/40 md:hidden" aria-hidden="true" onClick={() => setIsOpen(false)} />}
       <aside id="mobile-navigation" aria-label="Mobile navigation" inert={!isOpen}
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-white p-5 shadow-xl transition-transform md:hidden ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
+        className={`theme-sidebar fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-white p-5 shadow-xl transition-transform md:hidden ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="flex items-center justify-between">
           <Brand />
           <MenuButton label="Close menu" expanded={isOpen} controls="mobile-navigation" onClick={() => setIsOpen(false)} />
@@ -131,7 +131,7 @@ export function AppSidebar({ email, showDSA = false }: { email: string; showDSA?
 
       {/* Desktop: the ☰ in the sidebar hides it; the ☰ in the corner brings it back. */}
       <aside id="desktop-navigation" aria-label="Sidebar" inert={collapsed}
-        className="app-sidebar fixed inset-y-0 hidden w-64 flex-col border-r border-slate-200 bg-white p-5 md:flex">
+        className="app-sidebar theme-sidebar fixed inset-y-0 hidden w-64 flex-col border-r border-slate-200 bg-white p-5 md:flex">
         <div className="flex items-center justify-between">
           <Brand />
           <MenuButton label="Hide menu" expanded={!collapsed} controls="desktop-navigation" onClick={() => setCollapsed(true)} />
