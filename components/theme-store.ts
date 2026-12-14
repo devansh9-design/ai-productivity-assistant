@@ -42,6 +42,14 @@ export function applyPreference(preference: ThemePreference) {
   const classes = document.documentElement.classList;
   classes.toggle("dark", dark);
   for (const theme of ANIME_THEMES) classes.toggle(theme.id, theme.id === anime);
+  matchStatusBar();
+}
+
+/** Colours the phone's status bar (and the browser's toolbar) like the theme's page. */
+function matchStatusBar() {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const page = getComputedStyle(document.documentElement).getPropertyValue("--slate-50").trim();
+  if (meta && page) meta.content = `rgb(${page})`;
 }
 
 /** The saved theme; "system" while rendering on the server. */
