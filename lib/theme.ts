@@ -10,6 +10,7 @@ export const ANIME_THEMES = [
   { id: "demon-slayer", name: "Demon Slayer", dark: true },
   { id: "haikyuu", name: "Haikyuu!!", dark: false },
   { id: "naruto", name: "Naruto", dark: false },
+  { id: "attack-on-titan", name: "Attack on Titan", dark: true },
 ] as const;
 export type AnimeThemeId = (typeof ANIME_THEMES)[number]["id"];
 export type ThemePreference = "light" | "dark" | "system" | AnimeThemeId;

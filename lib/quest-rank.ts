@@ -111,3 +111,17 @@ export function setScore(minutes: number, estimate: number | null): { us: number
   const deuces = Math.min(Math.ceil((ratio - 1) * 5), 5);
   return { us: SET_POINTS + 2 * deuces, them: SET_POINTS - 2 + 2 * deuces };
 }
+
+/** Attack on Titan theme: the three walls, innermost first, then beyond them. */
+export const WALLS = ["Sina", "Rose", "Maria", "Beyond"] as const;
+
+/**
+ * Attack on Titan theme: how many of WALLS the expedition has passed, from the
+ * share of today done. A wall per quarter, but "Beyond" (4) only when every
+ * task is done.
+ */
+export function wallsPassed(done: number, total: number): number {
+  if (total <= 0) return 0;
+  if (done >= total) return WALLS.length;
+  return Math.min(WALLS.length - 1, Math.floor((WALLS.length * done) / total));
+}

@@ -290,3 +290,32 @@ button, input, select, textarea { font: inherit; }
 /* Haikyuu!!: a task row's set score, or live points while its timer runs. */
 .set-score { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; font-weight: 600; color: #b3530f; }
 .set-score-live { color: rgb(var(--slate-900)); }
+
+/*
+ * Attack on Titan: muted military look (square corners, cloak-green selection,
+ * khaki labels), an expedition that passes the three walls, and an
+ * "Expedition complete" banner behind a rising gate.
+ */
+.attack-on-titan :is(.card, .input, .btn-primary, .btn-secondary) { border-radius: 0.25rem; }
+.dark.attack-on-titan .text-indigo-600 { color: #c8b78e; }
+.dark.attack-on-titan :focus-visible { outline-color: #c8b78e; }
+.attack-on-titan .theme-sidebar [aria-current="page"] { background-color: #3f5a45; color: #ece4cc; border-left: 3px solid #c8b78e; border-radius: 0.25rem; }
+.walls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.wall { display: grid; place-items: center; height: 2.25rem; font-size: 0.6875rem; letter-spacing: 0.05em; color: rgb(var(--slate-500)); border: 1px dashed rgb(var(--slate-400)); }
+.wall-passed { color: #f0d8cf; background: #6e3326; border: 1px solid #8c3b2b; }
+
+.expedition-panel { position: relative; overflow: hidden; min-width: 20rem; padding: 1.5rem 2.5rem; text-align: center; border-radius: 0.25rem; background: #26271f; border: 1px solid #c8b78e; animation: expedition-banner 600ms 0.9s cubic-bezier(0.2, 1, 0.4, 1) both; }
+.expedition-title { margin: 0.25rem 0; font-size: 1.875rem; font-weight: 800; letter-spacing: 0.15em; color: #ece4cc; }
+.expedition-gate {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #3a3b33 0 14px, #1c1d19 14px 18px); border-bottom: 4px solid #5f5d52;
+  animation: expedition-gate 900ms 0.15s ease-in forwards;
+}
+.dust { position: absolute; bottom: 0.5rem; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: rgb(200 183 142 / 0.6); opacity: 0; animation: dust 1.6s ease-out both; }
+@keyframes expedition-banner { 0% { transform: translateX(-2.5rem); } 100% { transform: translateX(0); } }
+@keyframes expedition-gate { 0% { transform: translateY(0); } 100% { transform: translateY(-105%); } }
+@keyframes dust { 0% { opacity: 0.9; transform: translate(0, 0) scale(0.5); } 100% { opacity: 0; transform: translate(1.5rem, -3rem) scale(2.5); } }
+@media (prefers-reduced-motion: reduce) {
+  .expedition-panel { animation: none; }
+  .expedition-gate, .dust { display: none; }
+}

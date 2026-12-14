@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, missionRank, powerLevel, questRank, SET_POINTS, setScore, volleyStage } from "@/lib/quest-rank";
+import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, missionRank, powerLevel, questRank, SET_POINTS, setScore, volleyStage, WALLS, wallsPassed } from "@/lib/quest-rank";
 import { useAnimeTheme } from "@/components/theme-store";
 import type { AnimeThemeId } from "@/lib/theme";
 
@@ -33,6 +33,7 @@ const TASKS_LABEL: Partial<Record<AnimeThemeId, string>> = {
   "demon-slayer": "Breathing forms",
   haikyuu: "Rotation",
   naruto: "Missions",
+  "attack-on-titan": "Expedition orders",
 };
 
 /** The Tasks heading: "Tasks", or the anime theme's own word for them. */
@@ -179,12 +180,33 @@ function Naruto(progress: Progress) {
   );
 }
 
+function AttackOnTitan(progress: Progress) {
+  const passed = wallsPassed(progress.done, progress.total);
+  return (
+    <div className="quest-panel card mt-3 p-4">
+      <div className="flex justify-between text-[11px] tracking-[0.2em]">
+        <span className="font-semibold text-indigo-600">EXPEDITION</span>
+        <span className="text-slate-500">{progress.done} of {progress.total} orders cleared</span>
+      </div>
+      <ol className="walls mt-3" aria-label={passed === 0 ? "Inside the walls" : `Passed ${WALLS.slice(0, passed).join(", ")}`}>
+        {WALLS.map((wall, index) => (
+          <li key={wall} className={index < passed ? "wall wall-passed" : "wall"}>{wall === "Beyond" ? wall : `Wall ${wall}`}</li>
+        ))}
+      </ol>
+      <p className="mt-2 text-xs text-slate-500">
+        {passed === WALLS.length ? "Beyond the walls: every order cleared" : `Next: ${WALLS[passed] === "Beyond" ? "beyond the walls, when every order is cleared" : `Wall ${WALLS[passed]}`}`}
+      </p>
+    </div>
+  );
+}
+
 const PANELS: Record<AnimeThemeId, (progress: Progress) => React.ReactNode> = {
   "solo-leveling": SoloLeveling,
   "dragon-ball": DragonBall,
   "demon-slayer": DemonSlayer,
   haikyuu: Haikyuu,
   naruto: Naruto,
+  "attack-on-titan": AttackOnTitan,
 };
 
 /** Today's progress in the active anime theme's style; nothing in Light, Dark or System, or when nothing is due. */

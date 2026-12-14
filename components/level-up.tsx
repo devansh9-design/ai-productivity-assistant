@@ -105,18 +105,31 @@ function Naruto() {
   );
 }
 
+function AttackOnTitan({ total }: { total: number }) {
+  return (
+    <div className="expedition-panel">
+      <span aria-hidden="true" className="expedition-gate" />
+      {Array.from({ length: 10 }, (_, index) => <span key={index} aria-hidden="true" className="dust" style={{ left: `${5 + index * 9.5}%`, animationDelay: `${600 + (index % 5) * 110}ms` }} />)}
+      <p className="text-[11px] tracking-[0.3em] text-[#c8b78e]">ALL WALLS PASSED</p>
+      <p className="expedition-title">EXPEDITION COMPLETE</p>
+      <p className="text-xs text-[#aaa490]">{total} {total === 1 ? "order" : "orders"} cleared today</p>
+    </div>
+  );
+}
+
 const ANNOUNCEMENTS: Record<AnimeThemeId, string> = {
   "solo-leveling": "Daily quest complete. Level up!",
   "dragon-ball": "All seven Dragon Balls gathered. It's over 9000!",
   "demon-slayer": "Every form complete. The sun rises.",
   haikyuu: "Match won.",
   naruto: "Mission complete. S-rank.",
+  "attack-on-titan": "All walls passed. Expedition complete.",
 };
 
 /**
  * Anime themes only: the theme's day-complete moment when the last of today's
  * tasks is done (Level up, It's over 9000, The sun rises, Match won, Mission
- * complete). Plays once a day per browser, closes itself after a few seconds,
+ * complete, Expedition complete). Plays once a day per browser, closes itself after a few seconds,
  * and closes early on a click or Escape. In Light, Dark and System it renders
  * nothing and records nothing, so switching to an anime theme later still shows it.
  */
@@ -153,6 +166,7 @@ export function LevelUp({ done, total, today, streak }: { done: number; total: n
         {theme === "demon-slayer" && <DemonSlayer total={total} streak={streak} />}
         {theme === "haikyuu" && <Haikyuu total={total} streak={streak} />}
         {theme === "naruto" && <Naruto />}
+        {theme === "attack-on-titan" && <AttackOnTitan total={total} />}
       </div>
     </div>
   );
