@@ -22,6 +22,7 @@ import { ActionSubmitButton } from "@/components/action-submit-button";
 import { TIMEZONE_COOKIE_NAME } from "@/lib/tasks/timezone";
 import { getCompletedToday, getTodayTasks, getTopPriorities } from "@/lib/tasks/filters";
 import { questRank } from "@/lib/quest-rank";
+import { LevelUp } from "@/components/level-up";
 import { DEFAULT_TIMEZONE } from "@/lib/tasks/timezone";
 import { generateDraftPlan } from "@/lib/plans/actions";
 import { parsePlanDay, PLAN_DAY_FIELD, resolvePlanDate } from "@/lib/plans/plan-date";
@@ -262,6 +263,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           <h2 id="tasks-title" className="text-lg font-semibold text-slate-900">Tasks</h2>
           {totalToday > 0 && <span className="text-sm text-slate-500">{completedToday.length} of {totalToday} done</span>}
         </div>
+        <LevelUp done={completedToday.length} total={totalToday} today={todayISODate} />
         {/* Solo Leveling theme only: today's tasks as a "daily quest" with a rank. */}
         {rank && (
           <div className="solo-only">

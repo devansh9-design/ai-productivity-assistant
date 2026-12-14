@@ -14,3 +14,14 @@ export function questRank(done: number, total: number): QuestRank | null {
   if (share >= 0.2) return "D";
   return "E";
 }
+
+/** localStorage key holding the last day (YYYY-MM-DD) the level-up played. */
+export const LEVEL_UP_STORAGE_KEY = "quest-level-up";
+
+/**
+ * Whether to play the level-up: today's quest is complete (at least one task,
+ * all done) and it has not already played today in this browser.
+ */
+export function shouldLevelUp(done: number, total: number, today: string, lastPlayed: string | null): boolean {
+  return total > 0 && done >= total && lastPlayed !== today;
+}
