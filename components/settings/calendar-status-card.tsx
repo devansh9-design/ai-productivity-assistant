@@ -4,6 +4,7 @@ import { disconnectGoogleCalendar } from "@/lib/google/actions";
 import { updateCalendarSwitches } from "@/lib/integrations/actions";
 import { describeCalendarState, isCalendarProblemResolved, type CalendarIntegrationStatus, type CalendarState } from "@/lib/integrations/calendar";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { WebOnly } from "@/components/native-reminders";
 
 const STATE_BADGES: Record<CalendarState | "unknown", { label: string; className: string; dot: string }> = {
   unknown: { label: "Status unavailable", className: "bg-rose-100 text-rose-800", dot: "bg-rose-500" },
@@ -93,12 +94,15 @@ export function CalendarStatusCard({ connected, status, timeZone, oauthResult, o
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
+        {/* Google blocks its sign-in page inside apps, so the Android app sends people to the website for this. */}
         {(!connected || state === "needs_reconnect") && (
-          <ActionForm action={connectAction} resetOnSuccess={false}>
-            <ActionSubmitButton pendingLabel="Connecting..." className="btn-primary">
-              {state === "needs_reconnect" ? "Reconnect Google Calendar" : "Connect Google Calendar"}
-            </ActionSubmitButton>
-          </ActionForm>
+          <WebOnly native={<p className="text-sm text-slate-600">To connect Google Calendar, open Assistant in your phone&apos;s browser and connect it from Settings there. Once connected, it works here too.</p>}>
+            <ActionForm action={connectAction} resetOnSuccess={false}>
+              <ActionSubmitButton pendingLabel="Connecting..." className="btn-primary">
+                {state === "needs_reconnect" ? "Reconnect Google Calendar" : "Connect Google Calendar"}
+              </ActionSubmitButton>
+            </ActionForm>
+          </WebOnly>
         )}
         {(connected || state === "needs_reconnect") && (
           <ActionForm action={disconnectGoogleCalendar} resetOnSuccess={false}>
