@@ -167,17 +167,41 @@ const HAORI_GREEN: Scale = {
   600: "#1c6b4f", 700: "#175a43", 800: "#134836", 900: "#0f392b", 950: "#08201a",
 };
 
+const TITAN_NEUTRAL: Scale = {
+  50: "#1c1d19", 100: "#26271f", 200: "#2f3029", 300: "#3a3b33", 400: "#5f5d52", 500: "#9a9582",
+  600: "#aaa490", 700: "#c9c2ad", 800: "#d9d2bf", 900: "#e6dfcb", 950: "#f1ead6",
+};
+const TITAN_SURFACE = "#2a2b24";
+/** Wall brick; 600 is the button shade, 300 the light text shade on the olive cards. */
+const BRICK: Scale = {
+  50: "#fbf1ee", 100: "#f4dcd5", 200: "#e8b9ab", 300: "#d98f7b", 400: "#c2674f", 500: "#a64a35",
+  600: "#8c3b2b", 700: "#732f22", 800: "#5c261c", 900: "#451c15", 950: "#2b110c",
+};
+
+const HUNTER_NEUTRAL: Scale = {
+  50: "#eef5ea", 100: "#e2ecdc", 200: "#d2dfcb", 300: "#bccdb3", 400: "#8a9a83", 500: "#5c6b57",
+  600: "#46533f", 700: "#2c3529", 800: "#1f261c", 900: "#141a12", 950: "#0b0f0a",
+};
+/** Gon green; 600 is the button shade. */
+const GON_GREEN: Scale = {
+  50: "#ecf8f0", 100: "#d2f0dc", 200: "#a6e0b9", 300: "#6fcb8f", 400: "#3fbf6a", 500: "#2a9a50",
+  600: "#1e7a3c", 700: "#186331", 800: "#144f28", 900: "#0f3b1e", 950: "#082312",
+};
+
 const themeVariables = plugin(({ addBase }) => {
   addBase({
     ":root": lightVariables(palette("slate"), "#ffffff"),
     ".dark": darkVariables(DARK_NEUTRAL, DARK_SURFACE),
     ".dark.solo-leveling": darkVariables(SOLO_NEUTRAL, SOLO_SURFACE, SOLO_HUES),
     ".dark.demon-slayer": darkVariables(DEMON_SLAYER_NEUTRAL, DEMON_SLAYER_SURFACE, { indigo: HAORI_GREEN }),
+    ".dark.attack-on-titan": darkVariables(TITAN_NEUTRAL, TITAN_SURFACE, { indigo: BRICK }),
     ".dragon-ball": lightVariables(DRAGON_BALL_NEUTRAL, "#ffffff", { indigo: ORANGE }),
     ".dragon-ball .theme-sidebar": darkVariables(DRAGON_BALL_SIDEBAR, "#1f4fa3", { indigo: ORANGE }),
     ".naruto": lightVariables(NARUTO_NEUTRAL, "#fffaf0", { indigo: ORANGE }),
     ".naruto .theme-sidebar": darkVariables(NARUTO_SIDEBAR, "#1c2740", { indigo: ORANGE }),
     ".haikyuu": lightVariables(HAIKYUU_NEUTRAL, "#ffffff", { indigo: ORANGE }),
+    ".hunter-x-hunter": lightVariables(HUNTER_NEUTRAL, "#ffffff", { indigo: GON_GREEN }),
+    ".hunter-x-hunter .theme-sidebar": darkVariables(HAIKYUU_SIDEBAR, "#141414", { indigo: GON_GREEN }),
     ".haikyuu .theme-sidebar": darkVariables(HAIKYUU_SIDEBAR, "#141414", { indigo: ORANGE }),
   });
 });

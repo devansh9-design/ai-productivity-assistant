@@ -111,3 +111,31 @@ export function setScore(minutes: number, estimate: number | null): { us: number
   const deuces = Math.min(Math.ceil((ratio - 1) * 5), 5);
   return { us: SET_POINTS + 2 * deuces, them: SET_POINTS - 2 + 2 * deuces };
 }
+
+/** Attack on Titan theme: the three walls, innermost first, then beyond them. */
+export const WALLS = ["Sina", "Rose", "Maria", "Beyond"] as const;
+
+/**
+ * Attack on Titan theme: how many of WALLS the expedition has passed, from the
+ * share of today done. A wall per quarter, but "Beyond" (4) only when every
+ * task is done.
+ */
+export function wallsPassed(done: number, total: number): number {
+  if (total <= 0) return 0;
+  if (done >= total) return WALLS.length;
+  return Math.min(WALLS.length - 1, Math.floor((WALLS.length * done) / total));
+}
+
+/** Hunter x Hunter theme: the four basics of Nen, in the order they're learned. */
+export const NEN_STAGES = ["Ten", "Zetsu", "Ren", "Hatsu"] as const;
+
+/**
+ * Hunter x Hunter theme: the Nen stage the day's aura has reached, from the
+ * share of today done. Ten to start, Zetsu from a third, Ren from two thirds,
+ * and Hatsu only when every task is done.
+ */
+export function nenStage(done: number, total: number): (typeof NEN_STAGES)[number] {
+  if (total > 0 && done >= total) return "Hatsu";
+  if (total <= 0) return "Ten";
+  return NEN_STAGES[Math.min(2, Math.floor((3 * done) / total))];
+}

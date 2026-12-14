@@ -45,7 +45,7 @@ describe("THEME_INIT_SCRIPT", () => {
 
 describe("isThemePreference", () => {
   it("accepts the standard choices and every anime theme", () => {
-    expect(["light", "dark", "system", "solo-leveling", "dragon-ball", "demon-slayer", "haikyuu", "naruto"].every(isThemePreference)).toBe(true);
+    expect(["light", "dark", "system", "solo-leveling", "dragon-ball", "demon-slayer", "haikyuu", "naruto", "attack-on-titan", "hunter-x-hunter"].every(isThemePreference)).toBe(true);
     expect(isThemePreference("auto")).toBe(false);
     expect(isThemePreference(null)).toBe(false);
   });

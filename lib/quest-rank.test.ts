@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, setScore, missionRank, powerLevel, questRank, shouldLevelUp, volleyStage } from "@/lib/quest-rank";
+import { CORPS_RANKS, corpsRank, dragonBalls, focusPoints, setScore, WALLS, wallsPassed, nenStage, missionRank, powerLevel, questRank, shouldLevelUp, volleyStage } from "@/lib/quest-rank";
 
 describe("questRank", () => {
   it("has no rank when nothing is due", () => {
@@ -120,5 +120,34 @@ describe("setScore", () => {
   it("has no score without an estimate or logged time", () => {
     expect(setScore(30, null)).toBeNull();
     expect(setScore(0, 60)).toBeNull();
+  });
+});
+
+describe("wallsPassed", () => {
+  it("passes a wall per quarter of the day", () => {
+    expect(wallsPassed(0, 4)).toBe(0);
+    expect(wallsPassed(1, 4)).toBe(1);
+    expect(wallsPassed(2, 3)).toBe(2);
+    expect(wallsPassed(9, 10)).toBe(3);
+  });
+
+  it("goes beyond the walls only when every task is done", () => {
+    expect(wallsPassed(3, 3)).toBe(WALLS.length);
+    expect(wallsPassed(99, 100)).toBe(WALLS.length - 1);
+    expect(wallsPassed(0, 0)).toBe(0);
+  });
+});
+
+describe("nenStage", () => {
+  it("moves through Ten, Zetsu and Ren by thirds", () => {
+    expect(nenStage(0, 3)).toBe("Ten");
+    expect(nenStage(1, 3)).toBe("Zetsu");
+    expect(nenStage(2, 3)).toBe("Ren");
+    expect(nenStage(9, 10)).toBe("Ren");
+  });
+
+  it("reaches Hatsu only when every task is done", () => {
+    expect(nenStage(4, 4)).toBe("Hatsu");
+    expect(nenStage(0, 0)).toBe("Ten");
   });
 });
