@@ -168,9 +168,13 @@ def create_app(*, data_dir: Path | None = None, api_key: str | None = None, db_p
         if sheet_id not in sheets:
             raise HTTPException(404, "sheet not found")
         sheet = sheets[sheet_id]
+        access = {p["id"]: p["paid_only"] for p in sheet["problems"]}
+        dead = set(sheet.get("not_found", []))
         return {"version": sheet["version"], "entries": [{"entry_id": e["entry_id"], "title": e["title"],
-                "group": " / ".join(e["group_path"]), "problem_id": e["problem_id"]}
-                for e in sheet["entries"] if e["kind"] == "practice"]}
+                "group": " / ".join(e["group_path"]), "problem_id": e["problem_id"],
+                "paid_only": access.get(e["problem_id"])}
+                for e in sheet["entries"] if e["kind"] == "practice"
+                and e["problem_id"] not in dead]}
 
     @app.post("/v1/plans", response_model=PlanResponse, response_model_exclude_none=True, dependencies=auth)
     def custom_plan(body: PlanRequest):

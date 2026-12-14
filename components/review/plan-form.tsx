@@ -32,7 +32,6 @@ export function PlanForm({ planningWeek, reviewWeek, ranked, priorities, shortli
 
       <fieldset>
         <legend className="text-sm font-semibold uppercase tracking-wide text-slate-500">Top {MAX_PRIORITIES} priorities</legend>
-        <p className="mt-1 text-sm text-slate-600">Pick an open task or type a new one for each slot. Leave a slot empty to skip it.</p>
         <div className="mt-3 space-y-3">
           {Array.from({ length: MAX_PRIORITIES }, (_, index) => {
             const slot = index + 1;
@@ -55,7 +54,6 @@ export function PlanForm({ planningWeek, reviewWeek, ranked, priorities, shortli
 
       <fieldset>
         <legend className="text-sm font-semibold uppercase tracking-wide text-slate-500">Shortlist (up to {MAX_SHORTLIST})</legend>
-        <p className="mt-1 text-sm text-slate-600">Other work you would like to get to. It is saved as a list only; no day is filled in automatically.</p>
         {choices.length ? (
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {choices.map((task) => (
@@ -70,7 +68,6 @@ export function PlanForm({ planningWeek, reviewWeek, ranked, priorities, shortli
 
       <div>
         <ActionSubmitButton pendingLabel="Saving..." className="btn-primary">Save priorities and shortlist</ActionSubmitButton>
-        <p className="mt-2 text-xs text-slate-500">Saving never creates or confirms a daily plan, and never changes Google Calendar.</p>
       </div>
     </ActionForm>
   );

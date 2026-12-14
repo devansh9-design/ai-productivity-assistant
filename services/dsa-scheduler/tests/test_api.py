@@ -132,6 +132,23 @@ class APITests(unittest.TestCase):
         self.assertIn("premium", response.json()["detail"])
         self.assertEqual(self.client.post("/v1/plans/sheet", json={**request, "include_paid": True}, headers=self.headers).status_code, 200)
 
+    def test_sheet_entries_report_access_and_hide_dead_links(self):
+        for sheet_id in ("striver-a2z", "love-babbar-450"):
+            sheet = load(f"data/sheets/{sheet_id}.json")
+            access = {p["id"]: p["paid_only"] for p in sheet["problems"]}
+            response = self.client.get(f"/v1/sheets/{sheet_id}/entries", headers=self.headers)
+            self.assertEqual(response.status_code, 200, response.text)
+            entries = response.json()["entries"]
+            self.assertTrue(entries)
+            for entry in entries:
+                self.assertEqual(entry["paid_only"], access[entry["problem_id"]])
+                self.assertNotIn(entry["problem_id"], sheet["not_found"])
+        striver = self.client.get("/v1/sheets/striver-a2z/entries", headers=self.headers).json()["entries"]
+        self.assertIn(True, {e["paid_only"] for e in striver})
+        babbar = load("data/sheets/love-babbar-450.json")
+        listed = {e["problem_id"] for e in self.client.get("/v1/sheets/love-babbar-450/entries", headers=self.headers).json()["entries"]}
+        self.assertTrue(set(babbar["not_found"]) and not set(babbar["not_found"]) & listed)
+
     def test_actual_body_size_limit_including_chunked_requests(self):
         headers = {**self.headers, "Content-Type": "application/json"}
         response = self.client.post("/v1/plans", content=b" " * (MAX_BODY_BYTES + 1), headers=headers)
