@@ -89,3 +89,7 @@ Design notes and plans for each phase are in [`docs/planning/`](docs/planning).
 ## Roadmap
 
 - **Plan tomorrow the evening before** ([#16](https://github.com/devansh9-design/ai-productivity-assistant/issues/16)). Generation and confirmation currently work only on today's date.
+
+## License
+
+Copyright (c) 2026 Devansh. All rights reserved. The source is public for reference only; see [LICENSE](LICENSE).
