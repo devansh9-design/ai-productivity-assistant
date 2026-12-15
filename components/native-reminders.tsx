@@ -69,6 +69,11 @@ async function syncReminders(): Promise<void> {
       title: reminder.title,
       body: reminder.body,
       schedule: { at: reminder.at, allowWhileIdle: true },
+      // The app has no exact-alarm permission (removed in the manifest), so
+      // ask for an inexact alarm. Otherwise the plugin opens Android's
+      // "Alarms & reminders" screen on every schedule, where the switch
+      // can't be turned on.
+      isExactNotification: false,
       channelId: CHANNEL_ID,
       smallIcon: "ic_stat_reminder",
       extra: { url: reminder.url },
